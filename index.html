@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oído de guitarra</title>
+<meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#130c09);--ink:light-dark(#22160f,#f3ebe1);--mut:light-dark(#6b584b,#b9a796);--line:light-dark(#e7ddd0,#382820);--card:light-dark(#fff,#1d130f);--wood:light-dark(#3a2118,#24150f);--ivory:#f7eddd;--acc:#ff5a36;--brass:#dcaa48;--ok:#2f9e6a;--bad:#e0453a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--wood);color:var(--ivory);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.top h1{font-size:18px;font-weight:800;margin-inline-end:auto}
+.top h1 span{color:var(--brass)}
+nav{display:flex;gap:4px}
+nav a{color:var(--ivory);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--acc);color:#fff}
+#nota{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px #ffffff40;font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+<h1>Oído de <span>guitarra</span></h1>
+<nav><a href="#acordes">Acordes</a><a href="#aprende">Aprende</a><a href="#entrena">Entrena</a><a href="#tocar">Tocar</a></nav>
+<button id="nota" title="Cambiar notación">C D E</button>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.band{background:var(--wood);color:var(--ivory);padding:24px 0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:12px}.hero .dia{max-width:260px;margin:0 auto}}
+.cd{width:100%;height:auto;display:block}
+.cd .s{stroke:var(--sc,var(--ivory));stroke-opacity:.85}.cd .f{stroke:var(--brass)}.cd .n{stroke:var(--sc,var(--ivory));stroke-width:7}
+.cd .d{fill:var(--acc)}.cd text{fill:var(--sc,var(--ivory));font:600 13px Archivo,sans-serif;text-anchor:middle}
+.cd .o{fill:none;stroke:var(--sc,var(--ivory));stroke-width:2}
+#cname{font-size:clamp(48px,9vw,88px);font-weight:800;letter-spacing:-.02em}
+#cfull{font-size:20px;color:var(--brass);font-weight:600;margin:6px 0 14px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0 0 18px;font-size:16px}
+.facts dt{color:#f7eddda0}.facts dd{margin:0;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pri{background:var(--acc);color:#fff;box-shadow:none;font-weight:600}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.pick{padding:24px 0}
+.pick h3{font-size:14px;color:var(--mut);font-weight:600;margin:18px 0 8px}
+.roots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+@media(max-width:640px){.roots{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.roots button{padding:0 2px;font-weight:600}
+.chips button{font-size:15px}
+.roots button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.hint{font-size:14px;color:var(--mut)}
+</style>
+<section class="view" id="v-acordes">
+<div class="band"><div class="wrap hero">
+<div class="dia" id="cdia"></div>
+<div>
+<h2 id="cname">C</h2>
+<p id="cfull">Do mayor</p>
+<dl class="facts"><dt>Notas</dt><dd id="cnotes"></dd><dt>Fórmula</dt><dd id="cform"></dd><dt>Cómo suena</dt><dd id="cfeel"></dd></dl>
+<div class="row"><button class="pri" id="bstrum">Rasgueo</button><button class="ghost" id="barp">Arpegio</button><button class="ghost" id="bnotes">Nota a nota (graves → agudas)</button></div>
+</div>
+</div></div>
+<div class="wrap pick">
+<h3>Tónica</h3><div class="roots" id="roots"></div>
+<div id="qgroups"></div>
+<p class="hint">Las posturas usan acordes abiertos cuando existen y, si no, la cejilla con forma de Mi (tónica en la 6ª cuerda) o de La (tónica en la 5ª), la que quede más cerca del clavijero. X = cuerda que no se toca, O = al aire.</p>
+</div>
+</section>
+
+<style>
+.learn{padding:28px 0 40px}
+.learn h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.learn h3{font-size:22px;margin:32px 0 12px}
+.lead{font-size:18px;max-width:68ch;color:var(--mut);margin:0 0 8px}
+.steps{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.qc{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.qc h4{margin:0;font-size:18px}.qc .fm{font-weight:600;color:var(--acc)}.qc p{margin:0;font-size:15px;color:var(--mut);flex:1}
+.qc .row{margin-top:6px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cmp .qc .row button{flex:1}
+</style>
+<section class="view" id="v-aprende"><div class="wrap learn">
+<h2>Cómo sacar un acorde de oído</h2>
+<p class="lead">Sacar acordes no es adivinar el nombre: es escuchar en capas. Primero el bajo, luego el color, luego la función dentro de la canción.</p>
+<ol class="steps">
+<li><b>Encuentra la tonalidad</b>Tararea la nota en la que la canción "descansa" y búscala en la guitarra. Ese es tu acorde I.</li>
+<li><b>Sigue la nota más grave</b>Canta el bajo de cada cambio y búscalo en las cuerdas 6ª y 5ª. Casi siempre es la tónica del acorde.</li>
+<li><b>Decide mayor o menor</b>Sobre ese bajo, prueba el acorde mayor y el menor. El que "encaja" sin roce es el bueno. Es la decisión más importante.</li>
+<li><b>Busca el color extra</b>Si suena con más tensión o más suave de lo esperado, prueba 7, maj7, m7, sus4 o add9.</li>
+<li><b>Piensa en grados</b>En una tonalidad mayor, los acordes naturales son I, ii, iii, IV, V, vi y vii°. Si sabes la tonalidad, solo hay siete candidatos.</li>
+</ol>
+
+<h3>Compara de oído</h3>
+<p class="lead">Escucha cada pareja varias veces sobre la misma tónica. Fíjate en qué cambia, no en el nombre.</p>
+<div class="cmp" id="pairs"></div>
+
+<h3>Todos los tipos de acorde</h3>
+<p class="lead">Cada botón toca el acorde sobre una tónica al azar, para que aprendas el color y no la altura.</p>
+<div id="qcards"></div>
+</div></section>
+
+<style>
+.tband{background:var(--wood);color:var(--ivory);padding:22px 0 28px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modes button{background:#ffffff14;color:var(--ivory);box-shadow:none;font-weight:600;padding:8px}
+.modes button[aria-pressed=true]{background:var(--acc);color:#fff}
+#mdesc{color:#f7eddda8;margin:14px 0 6px;max-width:70ch}
+.score{display:flex;gap:20px;flex-wrap:wrap;margin:8px 0 18px;font-size:14px;color:#f7eddda8}
+.score b{display:block;font-size:30px;color:var(--ivory);line-height:1.1}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}}
+#play{width:132px;height:132px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 0 0 8px #ff5a3630;font-size:17px;font-weight:800;line-height:1.15;padding:0 10px}
+@media(max-width:640px){#play{width:100%;height:64px;border-radius:14px}}
+#qtext{font-size:22px;font-weight:600;margin:0 0 10px}
+.tband .row button{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px #ffffff50}
+.body{padding:22px 0 40px}
+#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#opts button{min-height:56px;font-weight:600;font-size:17px}
+#opts button.ok{background:var(--ok);color:#fff;box-shadow:none}
+#opts button.bad{background:var(--bad);color:#fff;box-shadow:none}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.slots div{height:60px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-size:22px;font-weight:800;text-align:center;line-height:1.1}
+.slots div.ok{border:0;background:var(--ok);color:#fff}.slots div.bad{border:0;background:var(--bad);color:#fff}
+.slots small{display:block;font-size:13px;font-weight:600}
+#fb{margin-top:18px}
+.fbbox{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;--sc:var(--ink)}
+.fbbox.nodia{grid-template-columns:minmax(0,1fr)}
+.fbbox h4{margin:0 0 4px;font-size:22px}.fbbox h4.y{color:var(--ok)}.fbbox h4.n{color:var(--bad)}
+.fbbox p{margin:0 0 10px}
+.set{margin:0 0 18px}
+.set h3{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+#reset{margin-top:28px;font-size:14px}
+</style>
+<section class="view" id="v-entrena">
+<div class="tband"><div class="wrap">
+<div class="modes" id="modes"></div>
+<p id="mdesc"></p>
+<div class="score"><span><b id="sok">0</b>aciertos</span><span><b id="spct">–</b>precisión</span><span><b id="sstr">0</b>racha</span><span><b id="sbest">0</b>mejor racha</span></div>
+<div class="stage">
+<button id="play">Empezar</button>
+<div><p id="qtext">Pulsa empezar y escucha.</p>
+<div class="row"><button id="rep" disabled>Repetir</button><button id="rarp" disabled>Arpegiado</button><button id="next" disabled>Siguiente</button></div></div>
+</div>
+</div></div>
+<div class="wrap body">
+<div class="set" id="settings"></div>
+<div id="slots"></div>
+<div id="opts"></div>
+<div id="fb"></div>
+<button id="reset" class="ghost">Reiniciar estadísticas de este modo</button>
+</div>
+</section>
+
+<style>
+#lv{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:640px){#lv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tstage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:700px){.tstage{grid-template-columns:minmax(0,1fr)}}
+.meter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:170px;align-items:end}
+.meter div{background:#ffffff12;border-radius:6px 6px 0 0;height:100%;display:flex;align-items:flex-end}
+.meter i{display:block;width:100%;background:var(--brass);border-radius:6px 6px 0 0;height:0}
+.meter i.hot{background:var(--acc)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;text-align:center;color:#f7eddda8;margin-top:6px}
+.lvl{height:6px;background:#ffffff14;border-radius:3px;margin-top:10px;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:var(--ok)}
+#tstat{font-size:26px;font-weight:800;margin:0 0 6px;line-height:1.15}
+#tsub{margin:0 0 14px;color:#f7eddda8}
+.tband #tgo{background:var(--acc);color:#fff;box-shadow:none;font-weight:700}
+#tmsg{margin-top:12px;font-size:15px}
+#tmsg p{margin:0;background:#00000040;border-radius:10px;padding:12px}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.opt{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:12px 14px;--sc:var(--ink);text-align:center}
+.opt b{font-size:30px;display:block;line-height:1.1}
+.opt.hit{box-shadow:inset 0 0 0 3px var(--acc)}
+.keyline{font-size:20px;font-weight:600;margin:0}
+.tips{margin-top:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:12px 16px}
+.tips summary{cursor:pointer;font-weight:600;min-height:32px}
+.tips li{margin:4px 0}
+</style>
+<section class="view" id="v-tocar">
+<div class="tband"><div class="wrap">
+<div class="modes" id="lv"></div>
+<p id="ldesc"></p>
+<div class="score"><span><b id="tok">0</b>aciertos</span><span><b id="tpct">–</b>a la primera</span><span><b id="tstr">0</b>racha</span><span><b id="tbest">0</b>mejor racha</span></div>
+<div class="tstage">
+<div><div class="meter" id="bars"></div><div class="mlab" id="mlab"></div><div class="lvl"><i id="lvlb"></i></div></div>
+<div>
+<p id="tstat">Activa el micrófono</p>
+<p id="tsub">Afina la guitarra antes de empezar. Toca cerca del dispositivo, rasguea una vez y deja que suene.</p>
+<div class="row"><button id="tgo">Activar micrófono y empezar</button><button id="trep" disabled>Repetir sonido</button><button id="tagain" disabled>Volver a tocar</button><button id="tnext" disabled>Siguiente</button></div>
+<div id="tmsg"></div>
+</div>
+</div>
+</div></div>
+<div class="wrap body">
+<div id="tops"></div>
+<div id="tfb"></div>
+<details class="tips"><summary>Consejos para que te reconozca bien</summary><ul>
+<li>La guitarra tiene que estar afinada (Mi La Re Sol Si Mi).</li>
+<li>Espera a que acabe el sonido de ejemplo: cuando ponga "Tu turno", da un solo rasgueo limpio y deja sonar las cuerdas.</li>
+<li>Silencia las cuerdas que llevan una X en el diagrama; sobre todo, que el bajo sea la tónica.</li>
+<li>Si no reconoce lo que tocas, usa "Detector" para ver qué notas le llegan: las barras naranjas son las que más suenan.</li>
+<li>Mejor sin auriculares Bluetooth y en una habitación sin ruido.</li>
+</ul></details>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const X=null;
+const NO=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const LA=['Do','Do#','Re','Mib','Mi','Fa','Fa#','Sol','Lab','La','Sib','Si'];
+const OPEN=[40,45,50,55,59,64];
+const Q=[
+{id:'maj',sym:'',n:'Mayor',iv:[0,4,7],f:'1 · 3 · 5',feel:'Estable y luminoso: el sonido "alegre" de referencia.',E:[0,2,2,1,0,0],A:[X,0,2,2,2,0],g:'Tríadas'},
+{id:'min',sym:'m',n:'Menor',iv:[0,3,7],f:'1 · ♭3 · 5',feel:'Estable pero oscuro, melancólico.',E:[0,2,2,0,0,0],A:[X,0,2,2,1,0],g:'Tríadas'},
+{id:'dim',sym:'dim',n:'Disminuido',iv:[0,3,6],f:'1 · ♭3 · ♭5',feel:'Tenso e inestable, pide resolver.',E:[0,1,2,0,X,X],A:[X,0,1,2,1,X],g:'Tríadas'},
+{id:'aug',sym:'aug',n:'Aumentado',iv:[0,4,8],f:'1 · 3 · ♯5',feel:'Misterioso, flotante, como de sueño.',E:[0,3,2,1,1,0],A:[X,0,3,2,2,1],g:'Tríadas'},
+{id:'sus2',sym:'sus2',n:'Suspendido 2',iv:[0,2,7],f:'1 · 2 · 5',feel:'Abierto y aireado, ni mayor ni menor.',E:null,A:[X,0,2,2,0,0],g:'Tríadas'},
+{id:'sus4',sym:'sus4',n:'Suspendido 4',iv:[0,5,7],f:'1 · 4 · 5',feel:'Tensión suave que quiere volver al mayor.',E:[0,2,2,2,0,0],A:[X,0,2,2,3,0],g:'Tríadas'},
+{id:'5',sym:'5',n:'Quinta (power chord)',iv:[0,7],f:'1 · 5',feel:'Hueco y potente, sin tercera. Típico del rock.',E:[0,2,2,X,X,X],A:[X,0,2,2,X,X],g:'Tríadas'},
+{id:'7',sym:'7',n:'Séptima de dominante',iv:[0,4,7,10],f:'1 · 3 · 5 · ♭7',feel:'Mayor con picante de blues; empuja hacia otro acorde.',E:[0,2,0,1,0,0],A:[X,0,2,0,2,0],g:'Cuatriadas'},
+{id:'maj7',sym:'maj7',n:'Séptima mayor',iv:[0,4,7,11],f:'1 · 3 · 5 · 7',feel:'Suave y soñador, muy jazz y bossa.',E:[0,2,1,1,0,0],A:[X,0,2,1,2,0],g:'Cuatriadas'},
+{id:'m7',sym:'m7',n:'Menor séptima',iv:[0,3,7,10],f:'1 · ♭3 · 5 · ♭7',feel:'Menor relajado y cálido, de soul y pop.',E:[0,2,0,0,0,0],A:[X,0,2,0,1,0],g:'Cuatriadas'},
+{id:'m7b5',sym:'m7♭5',n:'Semidisminuido',iv:[0,3,6,10],f:'1 · ♭3 · ♭5 · ♭7',feel:'Oscuro e inquieto; aparece antes del V en tonos menores.',E:[0,1,0,0,X,X],A:[X,0,1,0,1,X],g:'Cuatriadas'},
+{id:'dim7',sym:'dim7',n:'Disminuido séptima',iv:[0,3,6,9],f:'1 · ♭3 · ♭5 · ♭♭7',feel:'Muy tenso y dramático, de cine de suspense.',E:[0,1,2,0,2,0],A:[X,0,1,2,1,2],g:'Cuatriadas'},
+{id:'6',sym:'6',n:'Sexta',iv:[0,4,7,9],f:'1 · 3 · 5 · 6',feel:'Mayor dulce y vintage.',E:[0,2,2,1,2,0],A:[X,0,2,2,2,2],g:'Cuatriadas'},
+{id:'m6',sym:'m6',n:'Menor sexta',iv:[0,3,7,9],f:'1 · ♭3 · 5 · 6',feel:'Menor con un toque misterioso, a lo gitano o bossa.',E:[0,2,2,0,2,0],A:[X,0,2,2,1,2],g:'Cuatriadas'},
+{id:'add9',sym:'add9',n:'Novena añadida',iv:[0,4,7,14],f:'1 · 3 · 5 · 9',feel:'Mayor brillante y moderno, muy pop.',E:[0,2,2,1,0,2],A:[X,0,2,4,2,0],g:'Color y tensión'},
+{id:'9',sym:'9',n:'Novena (dominante)',iv:[0,4,7,10,14],f:'1 · 3 · 5 · ♭7 · 9',feel:'Dominante rico y funky.',E:[0,2,0,1,0,2],A:[X,0,2,4,2,3],g:'Color y tensión'},
+{id:'7sus4',sym:'7sus4',n:'Séptima sus4',iv:[0,5,7,10],f:'1 · 4 · 5 · ♭7',feel:'Dominante en espera; suena a "casi".',E:[0,2,0,2,0,0],A:[X,0,2,0,3,0],g:'Color y tensión'}
+];
+const QI=Object.fromEntries(Q.map(q=>[q.id,q]));
+const OP={'0:maj':[X,3,2,0,1,0],'0:7':[X,3,2,3,1,0],'0:maj7':[X,3,2,0,0,0],'0:add9':[X,3,2,0,3,0],'2:maj':[X,X,0,2,3,2],'2:min':[X,X,0,2,3,1],'2:7':[X,X,0,2,1,2],'2:maj7':[X,X,0,2,2,2],'2:m7':[X,X,0,2,1,1],'2:sus2':[X,X,0,2,3,0],'2:sus4':[X,X,0,2,3,3],'7:maj':[3,2,0,0,0,3],'7:7':[3,2,0,0,0,1],'7:maj7':[3,2,0,0,0,2],'11:7':[X,2,1,2,0,2],'5:maj7':[X,X,3,2,1,0]};
+
+let lat=false;
+try{lat=localStorage.getItem('og-lat')==='1'}catch(e){}
+const nm=r=>(lat?LA:NO)[r];
+const cn=(r,q)=>nm(r)+QI[q].sym;
+
+function voicing(r,qid){
+ const q=QI[qid],o=OP[r+':'+qid];
+ if(o)return{fr:o,barre:null};
+ const c=[];
+ if(q.E)c.push({s:q.E,b:(r+8)%12,st:0});
+ if(q.A)c.push({s:q.A,b:(r+3)%12,st:1});
+ c.sort((a,b)=>a.b-b.b);
+ const v=c[0];
+ return{fr:v.s.map(x=>x==null?null:x+v.b),barre:v.b>0?{f:v.b,st:v.st}:null};
+}
+
+function dia(v,lbl){
+ const fr=v.fr,pos=fr.filter(f=>f>0),mx=pos.length?Math.max(...pos):0;
+ const base=mx>4?Math.min(...pos):1;
+ const x=i=>34+i*28,y0=44,dy=36;
+ let s=`<svg class="cd" viewBox="0 0 200 248" role="img" aria-label="${lbl||'Diagrama de acorde'}">`;
+ for(let k=0;k<=5;k++)s+=`<line class="f" x1="34" x2="174" y1="${y0+k*dy}" y2="${y0+k*dy}" stroke-width="2"/>`;
+ if(base===1)s+=`<line class="n" x1="32" x2="176" y1="${y0-2}" y2="${y0-2}"/>`;
+ else s+=`<text x="14" y="${y0+dy/2+5}">${base}</text>`;
+ for(let i=0;i<6;i++)s+=`<line class="s" x1="${x(i)}" x2="${x(i)}" y1="${y0}" y2="${y0+5*dy}" stroke-width="${2.6-i*.3}"/>`;
+ if(v.barre&&v.barre.f>=base){
+  let last=5;while(last>0&&fr[last]==null)last--;
+  const yy=y0+(v.barre.f-base+.5)*dy;
+  s+=`<rect class="d" x="${x(v.barre.st)-11}" y="${yy-11}" width="${x(last)-x(v.barre.st)+22}" height="22" rx="11"/>`;
+ }
+ fr.forEach((f,i)=>{
+  if(f==null)s+=`<text x="${x(i)}" y="${y0-14}">✕</text>`;
+  else if(f===0)s+=`<circle class="o" cx="${x(i)}" cy="${y0-19}" r="6"/>`;
+  else s+=`<circle class="d" cx="${x(i)}" cy="${y0+(f-base+.5)*dy}" r="11"/>`;
+  if(f!=null)s+=`<text x="${x(i)}" y="${y0+5*dy+24}" style="font-size:12px;opacity:.8">${nm((OPEN[i]+f)%12)}</text>`;
+ });
+ return s+'</svg>';
+}
+
+/* ---------- Audio: cuerda pulsada (Karplus-Strong) ---------- */
+let ctx,master,live=[];
+const cache={};
+function ac(){
+ if(!ctx){
+  ctx=new(window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=.55;
+  const comp=ctx.createDynamicsCompressor();
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+  master.connect(lp).connect(comp).connect(ctx.destination);
+ }
+ if(ctx.state==='suspended')ctx.resume();
+ return ctx;
+}
+function buf(m){
+ if(cache[m])return cache[m];
+ const sr=ctx.sampleRate,f=440*2**((m-69)/12),len=Math.floor(sr*2.8),N=Math.max(2,Math.round(sr/f));
+ const b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
+ for(let i=0;i<N;i++)d[i]=Math.random()*2-1;
+ for(let i=1;i<N;i++)d[i]=.5*(d[i]+d[i-1]);
+ const dec=f>400?.993:f>200?.995:.997;
+ for(let i=N;i<len;i++)d[i]=dec*.5*(d[i-N]+d[i-N+1<i?i-N+1:i-N]);
+ const fade=Math.floor(sr*.25);
+ for(let i=0;i<fade;i++)d[len-1-i]*=i/fade;
+ return cache[m]=b;
+}
+function note(m,t,vel){
+ const s=ctx.createBufferSource();s.buffer=buf(m);
+ const g=ctx.createGain();g.gain.value=vel;
+ s.connect(g).connect(master);s.start(t);live.push(s);
+}
+function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live=[]}
+function chordAt(v,t,mode){
+ let k=0;const gap=mode==='arp'?.2:mode==='slow'?.5:.028;
+ v.fr.forEach((f,i)=>{if(f==null)return;note(OPEN[i]+f,t+k*gap,mode==='s'?.42:.6);k++});
+}
+function playSeq(list,gap,mode){
+ ac();stopAll();
+ const t0=ctx.currentTime+.06;
+ list.forEach((v,k)=>chordAt(v,t0+k*gap,mode||'s'));
+}
+
+/* ---------- Biblioteca ---------- */
+const lib={r:0,q:'maj'};
+function renderLib(){
+ const v=voicing(lib.r,lib.q),q=QI[lib.q];
+ $('#cname').textContent=cn(lib.r,lib.q);
+ $('#cfull').textContent=LA[lib.r]+' '+q.n.toLowerCase()+(lat?'':'  ·  '+NO[lib.r]+(q.sym||' mayor'));
+ $('#cnotes').textContent=q.iv.map(i=>nm((lib.r+i)%12)).join(' · ');
+ $('#cform').textContent=q.f;
+ $('#cfeel').textContent=q.feel;
+ $('#cdia').innerHTML=dia(v,'Diagrama de '+cn(lib.r,lib.q));
+ $('#roots').innerHTML=NO.map((_,r)=>`<button data-r="${r}" aria-pressed="${r===lib.r}">${nm(r)}</button>`).join('');
+ const groups=[...new Set(Q.map(q=>q.g))];
+ $('#qgroups').innerHTML=groups.map(g=>`<h3>${g}</h3><div class="row chips">${Q.filter(q=>q.g===g).map(q=>`<button data-q="${q.id}" aria-pressed="${q.id===lib.q}">${nm(lib.r)}${q.sym||''} <span class="hint">${q.sym?'':'· mayor'}</span></button>`).join('')}</div>`).join('');
+}
+$('#roots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lib.r=+b.dataset.r;renderLib();playSeq([voicing(lib.r,lib.q)],0)});
+$('#qgroups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lib.q=b.dataset.q;renderLib();playSeq([voicing(lib.r,lib.q)],0)});
+$('#bstrum').onclick=()=>playSeq([voicing(lib.r,lib.q)],0,'s');
+$('#barp').onclick=()=>playSeq([voicing(lib.r,lib.q)],0,'arp');
+$('#bnotes').onclick=()=>playSeq([voicing(lib.r,lib.q)],0,'slow');
+
+/* ---------- Aprende ---------- */
+const PAIRS=[['maj','min','La diferencia es una sola nota: la tercera.'],['7','maj7','Las dos tienen séptima; la de dominante "tira", la mayor "flota".'],['min','m7','La séptima menor suaviza el acorde menor.'],['sus2','sus4','Sin tercera: el sus4 tiene más tensión.'],['dim','aug','Las dos tríadas inestables: una se encoge, la otra se estira.'],['maj','add9','La novena añade brillo sin cambiar el carácter.'],['7','9','El 9 es un 7 con más color.'],['m7b5','dim7','Dos tipos de disminuido: el dim7 es aún más tenso.']];
+let pr=9;
+$('#pairs').innerHTML=PAIRS.map(([a,b,t],i)=>`<div class="qc"><h4>${QI[a].n} vs ${QI[b].n.toLowerCase()}</h4><p>${t}</p><div class="row"><button data-p="${i}" data-w="a">${QI[a].n}</button><button data-p="${i}" data-w="b">${QI[b].n}</button><button class="pri" data-p="${i}" data-w="ab">Los dos</button></div></div>`).join('');
+$('#pairs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const [qa,qb]=PAIRS[+b.dataset.p],w=b.dataset.w;
+ if(w==='ab'){pr=Math.floor(Math.random()*12);playSeq([voicing(pr,qa),voicing(pr,qb),voicing(pr,qa),voicing(pr,qb)],1.6)}
+ else playSeq([voicing(pr,w==='a'?qa:qb)],0);
+});
+function renderLearn(){
+ const groups=[...new Set(Q.map(q=>q.g))];
+ $('#qcards').innerHTML=groups.map(g=>`<h3>${g}</h3><div class="grid">${Q.filter(q=>q.g===g).map(q=>`<div class="qc"><h4>${q.n} <span class="hint">(${nm(0)}${q.sym})</span></h4><span class="fm">${q.f}</span><p>${q.feel}</p><div class="row"><button class="pri" data-q="${q.id}">Escuchar</button><span class="hint" data-l="${q.id}"></span></div></div>`).join('')}</div>`).join('');
+}
+$('#qcards').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-q]');if(!b)return;
+ const r=Math.floor(Math.random()*12);
+ playSeq([voicing(r,b.dataset.q)],0);
+ const l=document.querySelector(`[data-l="${b.dataset.q}"]`);if(l)l.textContent='Ha sonado '+cn(r,b.dataset.q);
+});
+
+/* ---------- Entrena ---------- */
+const DEG=['I','ii','iii','IV','V','vi','vii°'],DOF=[0,2,4,5,7,9,11],DQ=['maj','min','min','maj','maj','min','dim'];
+const FAMOUS=[[0,4,5,3],[0,5,3,4],[5,3,0,4],[0,3,4,0],[1,4,0,0],[0,3,5,4],[0,2,3,4],[0,3,0,4],[5,4,3,4],[0,4,3,4],[3,0,4,5],[0,5,1,4]];
+const MODES=[
+ {id:'mm',n:'Mayor o menor',d:'Suena un acorde. ¿Es mayor o menor? Es la base de todo: si dominas esto, ya sacas la mitad de las canciones.'},
+ {id:'tipo',n:'Tipo de acorde',d:'Identifica el tipo de acorde, sea cual sea la tónica. Elige abajo qué tipos entran; empieza con pocos y ve añadiendo.'},
+ {id:'grado',n:'Grados',d:'Primero suena el acorde I de la tonalidad (la referencia) y después otro. ¿Qué grado es? Así es como se sacan canciones de verdad.'},
+ {id:'prog',n:'Progresiones',d:'Suena el I como referencia y luego una progresión de 4 acordes. Toca los grados en orden. Muchas son progresiones famosas del pop.'}
+];
+let st={},cfg={tipo:['maj','min','7','maj7','m7'],grado:'basic'};
+try{const s=JSON.parse(localStorage.getItem('og-stats')||'{}');st=s.st||{};if(s.cfg)cfg=Object.assign(cfg,s.cfg)}catch(e){}
+const save=()=>{try{localStorage.setItem('og-stats',JSON.stringify({st,cfg}))}catch(e){}};
+let mode='mm',cur=null,ans=[];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const S=()=>st[mode]||(st[mode]={ok:0,n:0,s:0,b:0});
+const degPool=()=>cfg.grado==='all'?[0,1,2,3,4,5,6]:[0,3,4,5];
+const dv=(k,d)=>voicing((k+DOF[d])%12,DQ[d]);
+const dname=(k,d)=>cn((k+DOF[d])%12,DQ[d]);
+
+function renderStats(){const s=S();$('#sok').textContent=s.ok;$('#spct').textContent=s.n?Math.round(100*s.ok/s.n)+'%':'–';$('#sstr').textContent=s.s;$('#sbest').textContent=s.b}
+function renderModes(){
+ $('#modes').innerHTML=MODES.map(m=>`<button data-m="${m.id}" aria-pressed="${m.id===mode}">${m.n}</button>`).join('');
+ $('#mdesc').textContent=MODES.find(m=>m.id===mode).d;
+ let h='';
+ if(mode==='tipo')h=`<h3>Tipos incluidos (mínimo 2)</h3><div class="row chips">${Q.map(q=>`<button data-t="${q.id}" aria-pressed="${cfg.tipo.includes(q.id)}">${q.n}</button>`).join('')}</div>`;
+ if(mode==='grado'||mode==='prog')h=`<h3>Grados incluidos</h3><div class="row chips"><button data-g="basic" aria-pressed="${cfg.grado==='basic'}">Básicos: I, IV, V, vi</button><button data-g="all" aria-pressed="${cfg.grado==='all'}">Todos: I a vii°</button></div>`;
+ $('#settings').innerHTML=h;
+ renderStats();
+}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;cur=null;renderModes();idle()});
+$('#settings').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){const t=b.dataset.t,i=cfg.tipo.indexOf(t);if(i>=0){if(cfg.tipo.length>2)cfg.tipo.splice(i,1)}else cfg.tipo.push(t)}
+ if(b.dataset.g)cfg.grado=b.dataset.g;
+ save();renderModes();cur=null;idle();
+});
+function idle(){
+ $('#play').textContent='Empezar';$('#qtext').textContent='Pulsa empezar y escucha.';
+ ['#rep','#rarp','#next'].forEach(s=>$(s).disabled=true);
+ $('#opts').innerHTML='';$('#slots').innerHTML='';$('#fb').innerHTML='';
+}
+function newQ(){
+ ans=[];$('#fb').innerHTML='';
+ if(mode==='mm'||mode==='tipo'){
+  const pool=mode==='mm'?['maj','min']:cfg.tipo.filter(t=>QI[t]);
+  cur={r:rnd(12),q:pick(pool),pool};
+  $('#qtext').textContent=mode==='mm'?'¿Mayor o menor?':'¿Qué tipo de acorde es?';
+  $('#opts').innerHTML=Q.filter(q=>pool.includes(q.id)).map(q=>`<button data-a="${q.id}">${q.n}</button>`).join('');
+ }else if(mode==='grado'){
+  const pool=degPool();
+  cur={k:rnd(12),d:pick(pool.slice(1)),pool};
+  $('#qtext').textContent='Referencia I, y después… ¿qué grado?';
+  $('#opts').innerHTML=pool.map(d=>`<button data-a="${d}">${DEG[d]}</button>`).join('');
+ }else{
+  const pool=degPool(),fam=FAMOUS.filter(p=>p.every(d=>pool.includes(d)));
+  let seq=Math.random()<.6&&fam.length?pick(fam):[0,pick(pool),pick(pool),pick(pool)];
+  cur={k:rnd(12),seq,pool};
+  $('#qtext').textContent='Referencia I, y luego 4 acordes. Márcalos en orden.';
+  renderSlots();
+  $('#opts').innerHTML=pool.map(d=>`<button data-a="${d}">${DEG[d]}</button>`).join('')+'<button data-a="del">Borrar</button>';
+ }
+ $('#play').textContent='Escuchar';['#rep','#rarp'].forEach(s=>$(s).disabled=false);$('#next').disabled=true;
+ playQ();
+}
+function renderSlots(done){
+ $('#slots').innerHTML=`<div class="slots">${[0,1,2,3].map(i=>{
+  const a=ans[i];let c='',t=a==null?'':DEG[a];
+  if(done){c=a===cur.seq[i]?'ok':'bad';t=`${DEG[cur.seq[i]]}<small>${dname(cur.k,cur.seq[i])}</small>`}
+  return `<div class="${c}">${t}</div>`}).join('')}</div>`;
+}
+function playQ(m){
+ if(!cur)return;
+ if(cur.q)playSeq([voicing(cur.r,cur.q)],0,m||'s');
+ else if(cur.seq!=null)playSeq([dv(cur.k,0),...cur.seq.map(d=>dv(cur.k,d))],1.35,m);
+ else playSeq([dv(cur.k,0),dv(cur.k,cur.d)],1.7,m);
+}
+function score(ok){const s=S();s.n++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;save();renderStats()}
+function done(){cur.done=true;$('#next').disabled=false;$('#play').textContent='Siguiente'}
+$('#opts').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!cur||cur.done)return;
+ const a=b.dataset.a;
+ if(mode==='prog'){
+  if(a==='del'){ans.pop();renderSlots();return}
+  ans.push(+a);
+  if(ans.length<4){renderSlots();return}
+  const ok=ans.every((d,i)=>d===cur.seq[i]);score(ok);renderSlots(true);done();
+  const n=ans.filter((d,i)=>d===cur.seq[i]).length;
+  $('#fb').innerHTML=`<div class="fbbox nodia"><div><h4 class="${ok?'y':'n'}">${ok?'¡Perfecto!':n+' de 4'}</h4><p>Tonalidad de ${nm(cur.k)} mayor: ${cur.seq.map(d=>dname(cur.k,d)).join(' → ')} (${cur.seq.map(d=>DEG[d]).join(' – ')}).</p><div class="row"><button data-c="ok">Oír la correcta</button>${ok?'':'<button data-c="mine">Oír la tuya</button>'}</div></div></div>`;
+  return;
+ }
+ let ok,right,mine,fbt;
+ if(cur.q){
+  ok=a===cur.q;right=voicing(cur.r,cur.q);mine=voicing(cur.r,a);
+  fbt=`Era <b>${cn(cur.r,cur.q)}</b>: ${QI[cur.q].n.toLowerCase()}. ${QI[cur.q].feel}`;
+ }else{
+  const d=+a;ok=d===cur.d;right=dv(cur.k,cur.d);mine=dv(cur.k,d);
+  fbt=`Era el <b>${DEG[cur.d]}</b>: <b>${dname(cur.k,cur.d)}</b> en ${nm(cur.k)} mayor (el I era ${dname(cur.k,0)}).`;
+ }
+ [...$('#opts').children].forEach(x=>{if(x.dataset.a===String(cur.q??cur.d))x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+ score(ok);done();cur.right=right;cur.mine=mine;
+ $('#fb').innerHTML=`<div class="fbbox"><div>${dia(right,'Diagrama del acorde correcto')}</div><div><h4 class="${ok?'y':'n'}">${ok?'¡Correcto!':'Casi'}</h4><p>${fbt}</p><div class="row"><button data-c="ok">Oír la correcta</button>${ok?'':'<button data-c="mine">Oír tu respuesta</button>'}</div></div></div>`;
+});
+$('#fb').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-c]');if(!b||!cur)return;
+ const own=b.dataset.c==='mine';
+ if(cur.seq!=null){const s=own?ans:cur.seq;playSeq([dv(cur.k,0),...s.map(d=>dv(cur.k,d))],1.35)}
+ else if(cur.q)playSeq([own?cur.mine:cur.right],0);
+ else playSeq([dv(cur.k,0),own?cur.mine:cur.right],1.7);
+});
+$('#play').onclick=()=>{if(!cur||cur.done)newQ();else playQ()};
+$('#rep').onclick=()=>playQ();
+$('#rarp').onclick=()=>playQ('arp');
+$('#next').onclick=newQ;
+$('#reset').onclick=()=>{st[mode]={ok:0,n:0,s:0,b:0};save();renderStats()};
+
+/* ---------- Tocar con micrófono ---------- */
+const LV=[
+ {id:0,n:'Detector',d:'Toca cualquier acorde mayor, menor o de séptima y te digo cuál he oído. Úsalo para comprobar que el micrófono te escucha bien.'},
+ {id:1,n:'Entre 2',d:'Suena uno de estos dos acordes. Tócalo en la guitarra y te digo si aciertas.'},
+ {id:2,n:'Entre 4',d:'Cuatro acordes de la misma tonalidad (I, IV, V y vi). Escucha cuál suena y tócalo.'},
+ {id:3,n:'Tonalidad',d:'Te digo la tonalidad y suena su acorde I como referencia. Después suena otro acorde de esa tonalidad: búscalo sin opciones.'},
+ {id:4,n:'Sin pistas',d:'Suena cualquier acorde mayor o menor, en cualquier tónica. Encuéntralo en la guitarra.'}
+];
+const KEYS=[0,7,2,9,4];
+const MM=[];for(let r=0;r<12;r++)MM.push({r,q:'maj'},{r,q:'min'});
+const ALL7=MM.concat(NO.map((_,r)=>({r,q:'7'})),NO.map((_,r)=>({r,q:'m7'})));
+const chd=(k,d)=>({r:(k+DOF[d])%12,q:DQ[d]});
+const same=(a,b)=>a.r===b.r&&a.q===b.q;
+let lv=1,tq=null,tst={};
+try{tst=JSON.parse(localStorage.getItem('og-tocar')||'{}')}catch(e){}
+const TS=()=>tst[lv]||(tst[lv]={ok:0,n:0,s:0,b:0});
+const tsave=()=>{try{localStorage.setItem('og-tocar',JSON.stringify(tst))}catch(e){}};
+const tc={};
+function tmpl(c){
+ const k=c.r+':'+c.q;if(tc[k])return tc[k];
+ const e=new Array(12).fill(0);
+ voicing(c.r,c.q).fr.forEach((f,i)=>{
+  if(f==null)return;const f0=440*2**((OPEN[i]+f-69)/12);
+  for(let h=1;h<=6;h++){const fh=f0*h;if(fh>1500)break;e[((Math.round(69+12*Math.log2(fh/440))%12)+12)%12]+=1/h}
+ });
+ return tc[k]=e;
+}
+function corr(a,b){
+ const ma=a.reduce((x,y)=>x+y)/12,mb=b.reduce((x,y)=>x+y)/12;let n=0,da=0,db=0;
+ for(let i=0;i<12;i++){const x=a[i]-ma,y=b[i]-mb;n+=x*y;da+=x*x;db+=y*y}
+ return da&&db?n/Math.sqrt(da*db):0;
+}
+const rank=(c,pool)=>pool.map(x=>({c:x,s:corr(c,tmpl(x))})).sort((a,b)=>b.s-a.s);
+
+let mic=null,an,an2,td,fd,floor=.005,mstate='off',cap=null,armT=null,nextT=null;
+function micHelp(){return `<p>El navegador no me deja usar el micrófono aquí. Dentro de la vista de Claude el micrófono está bloqueado: descarga el archivo <b>oido-guitarra.html</b> y ábrelo en Chrome, Edge o Firefox. Cuando te pida permiso para el micrófono, acéptalo. Para usarlo en el móvil, la página tiene que estar en una web con https.</p>`}
+async function startMic(){
+ if(mic)return true;
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
+  ac();
+  const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  mic=s;const src=ctx.createMediaStreamSource(s);
+  an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0;src.connect(an);
+  an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
+  td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
+  mstate='idle';setInterval(tick,40);$('#tmsg').innerHTML='';
+  return true;
+ }catch(e){setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
+}
+function frameChroma(){
+ an.getFloatFrequencyData(fd);
+ const bw=ctx.sampleRate/an.fftSize,c=new Array(12).fill(0),hi=Math.ceil(1500/bw);
+ for(let i=Math.floor(70/bw);i<hi;i++){
+  const v=fd[i];if(v<-95||v<=fd[i-1]||v<fd[i+1])continue;
+  const m=69+12*Math.log2(i*bw/440),r=Math.round(m),dv=Math.abs(m-r);if(dv>.4)continue;
+  c[((r%12)+12)%12]+=10**(v/20)*(1-dv*2);
+ }
+ return c;
+}
+const barEls=[];
+function buildBars(){
+ $('#bars').innerHTML=NO.map(()=>'<div><i></i></div>').join('');
+ document.querySelectorAll('#bars i').forEach(e=>barEls.push(e));
+}
+function drawBars(c,rms){
+ const mx=Math.max(...c)||1,srt=[...c].sort((a,b)=>b-a);
+ c.forEach((v,i)=>{const h=rms>.004?v/mx:0;barEls[i].style.height=(h*100).toFixed(0)+'%';barEls[i].classList.toggle('hot',h>0&&v>=srt[2])});
+ $('#lvlb').style.width=Math.min(100,rms*600)+'%';
+}
+function tick(){
+ an2.getFloatTimeDomainData(td);let s=0;for(const x of td)s+=x*x;
+ const rms=Math.sqrt(s/td.length),c=frameChroma(),now=performance.now();
+ drawBars(c,rms);
+ if(mstate==='armed'&&rms>Math.max(.012,floor*3.5)){mstate='cap';cap={t:now,acc:new Array(12).fill(0)};setStat('Escuchando…')}
+ else if(mstate==='cap'){
+  const dt=now-cap.t;
+  if(dt>120)for(let i=0;i<12;i++)cap.acc[i]+=c[i];
+  if(dt>1100){mstate='idle';judge(cap.acc)}
+ }else floor=rms<floor?rms:floor*.97+rms*.03;
+}
+function setStat(a,b){$('#tstat').textContent=a;if(b!=null)$('#tsub').textContent=b}
+function arm(){if(mstate==='off')return;mstate='armed';setStat('Tu turno: toca el acorde',lv===0?'Rasguea una vez y deja sonar.':'Un solo rasgueo limpio, y deja sonar.');$('#tagain').disabled=false}
+
+function renderLv(){
+ $('#lv').innerHTML=LV.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===lv}">${l.n}</button>`).join('');
+ $('#ldesc').textContent=LV[lv].d;
+ $('#mlab').innerHTML=NO.map((_,i)=>`<span>${nm(i)}</span>`).join('');
+ const s=TS();$('#tok').textContent=s.ok;$('#tpct').textContent=s.n?Math.round(100*s.ok/s.n)+'%':'–';$('#tstr').textContent=s.s;$('#tbest').textContent=s.b;
+}
+function renderT(){
+ if(!barEls.length)buildBars();
+ renderLv();
+ if(!tq){$('#tops').innerHTML='';return}
+ if(tq.opts)$('#tops').innerHTML=`<div class="tops">${tq.opts.map((c,i)=>`<div class="opt" data-i="${i}"><b>${cn(c.r,c.q)}</b>${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div>`).join('')}</div>`;
+ else if(tq.k!=null)$('#tops').innerHTML=`<p class="keyline">Tonalidad: ${nm(tq.k)} mayor. Primero suena el I (${cn(tq.k,'maj')}) y luego el acorde que tienes que buscar.</p>`;
+ else $('#tops').innerHTML=`<p class="keyline">Puede ser cualquier acorde mayor o menor. Pista: busca primero el bajo.</p>`;
+}
+$('#lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;tq=null;$('#tfb').innerHTML='';clearTimeout(armT);clearTimeout(nextT);renderT();if(mic)newT();});
+function newT(){
+ clearTimeout(nextT);$('#tfb').innerHTML='';$('#tnext').disabled=true;
+ if(lv===0){tq=null;renderT();$('#trep').disabled=true;arm();return}
+ const k=pick(KEYS),B=[0,3,4,5];
+ if(lv===1){const a=pick(B),b=pick(B.filter(d=>d!==a));const o=[chd(k,Math.min(a,b)),chd(k,Math.max(a,b))];tq={opts:o,pool:o,target:pick(o)}}
+ else if(lv===2){const o=B.map(d=>chd(k,d));tq={opts:o,pool:o,target:pick(o)}}
+ else if(lv===3)tq={k,pool:[0,1,2,3,4,5,6].map(d=>chd(k,d)),target:chd(k,pick([1,2,3,4,5]))};
+ else tq={pool:MM,target:pick(MM)};
+ tq.tries=0;renderT();$('#trep').disabled=false;playT();
+}
+function playT(){
+ if(!tq)return;
+ mstate='idle';clearTimeout(armT);
+ const l=tq.k!=null?[voicing(tq.k,'maj'),voicing(tq.target.r,tq.target.q)]:[voicing(tq.target.r,tq.target.q)];
+ playSeq(l,1.7);setStat('Escucha…');
+ armT=setTimeout(arm,(l.length-1)*1700+2000);
+}
+function judge(acc){
+ const tot=acc.reduce((a,b)=>a+b,0);
+ if(lv===0){
+  const r=rank(acc,ALL7);
+  if(!tot||r[0].s<.3){setStat('No lo he oído claro','Prueba otra vez, un poco más fuerte.');setTimeout(arm,600);return}
+  setStat('He oído '+cn(r[0].c.r,r[0].c.q),'También se parece a: '+r.slice(1,3).map(x=>cn(x.c.r,x.c.q)).join(', ')+'. Toca otro cuando quieras.');
+  $('#tfb').innerHTML=`<div class="fbbox"><div>${dia(voicing(r[0].c.r,r[0].c.q),'Diagrama')}</div><div><h4>${cn(r[0].c.r,r[0].c.q)}</h4><p>Coincidencia: ${Math.round(r[0].s*100)}%</p></div></div>`;
+  setTimeout(arm,700);return;
+ }
+ const rp=rank(acc,tq.pool)[0],rg=rank(acc,ALL7.concat(tq.pool))[0];
+ if(!tot||rp.s<.3){setStat('No te he oído claro','Rasguea otra vez y deja sonar las cuerdas.');setTimeout(arm,600);return}
+ const out=!!tq.opts&&!tq.pool.some(c=>same(c,rg.c))&&rg.s-rp.s>.12;
+ const heard=out?rg.c:rp.c,ok=same(heard,tq.target),T=tq.target,tn=cn(T.r,T.q),hn=cn(heard.r,heard.q);
+ document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('hit',!out&&same(tq.opts[+o.dataset.i],heard)));
+ if(tq.tries===0){const s=TS();s.n++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;tsave();renderLv()}
+ tq.tries++;
+ if(ok){
+  setStat(tq.tries>1?'¡Ahora sí! Era '+tn:'¡Bien! Era '+tn,'Siguiente ejercicio en un momento…');
+  $('#tfb').innerHTML=`<div class="fbbox"><div>${dia(voicing(T.r,T.q),'Diagrama')}</div><div><h4 class="y">Correcto: ${tn}</h4><p>${tq.k!=null?'Es el '+DEG[DOF.indexOf((T.r-tq.k+12)%12)]+' de '+nm(tq.k)+' mayor. ':''}${QI[T.q].feel}</p></div></div>`;
+  $('#tnext').disabled=false;nextT=setTimeout(newT,2600);
+ }else{
+  setStat('He oído '+hn+(out?' (no está entre las opciones)':''),'No es ese. Vuelve a escuchar y prueba otra vez, o pasa al siguiente.');
+  $('#tfb').innerHTML=`<div class="fbbox nodia"><div><h4 class="n">Has tocado algo parecido a ${hn}</h4><p>Compara: escucha la correcta e inténtalo de nuevo. Si te rindes, pulsa "Ver solución".</p><div class="row"><button data-t="ok">Oír la correcta</button><button data-t="mine">Oír lo que he tocado</button><button data-t="sol">Ver solución</button></div></div></div>`;
+  $('#tnext').disabled=false;setTimeout(arm,900);
+ }
+}
+$('#tfb').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-t]');if(!b||!tq)return;
+ const T=tq.target;
+ if(b.dataset.t==='sol'){$('#tfb').innerHTML=`<div class="fbbox"><div>${dia(voicing(T.r,T.q),'Diagrama')}</div><div><h4>Era ${cn(T.r,T.q)}</h4><p>${QI[T.q].n}. Tócalo un par de veces escuchando cómo suena y pasa al siguiente.</p></div></div>`;return}
+ if(b.dataset.t==='ok')playT();
+ else{mstate='idle';const h=$('#tstat').textContent.match(/He oído (\S+)/);const c=ALL7.concat(tq.pool).find(x=>h&&cn(x.r,x.q)===h[1]);if(c){playSeq([voicing(c.r,c.q)],0);armT=setTimeout(arm,2300)}}
+});
+$('#tgo').onclick=async()=>{if(await startMic()){$('#tgo').textContent='Nuevo ejercicio';newT()}};
+$('#trep').onclick=playT;
+$('#tagain').onclick=()=>{clearTimeout(nextT);arm()};
+$('#tnext').onclick=newT;
+
+/* ---------- Notación y navegación ---------- */
+function renderAll(){$('#nota').textContent=lat?'Do Re Mi':'C D E';renderLib();renderLearn();renderT()}
+$('#nota').onclick=()=>{lat=!lat;try{localStorage.setItem('og-lat',lat?'1':'0')}catch(e){}renderAll()};
+function route(){
+ const h=(location.hash||'#acordes').slice(1),v=['acordes','aprende','entrena','tocar'].includes(h)?h:'acordes';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ window.scrollTo(0,0);
+ if(v!=='tocar'&&mstate!=='off')mstate='idle';
+}
+addEventListener('hashchange',route);
+renderLv();renderAll();renderModes();idle();route();
+}
+</script>
+</body>
+</html>
