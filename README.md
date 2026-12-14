@@ -9,6 +9,7 @@ Web gratuita en español para aprender a sacar acordes de guitarra de oído.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 - **Afinar**: afinador por micrófono, automático o cuerda a cuerda, con sonido de referencia.
+- **Ajustes** (⚙︎): elige tu guitarra (Española, Country, Surf, Rock, Blues) y su acabado, y la app toma sus colores. También tema claro/oscuro, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/o-do-guitarra/ (también en el móvil).
@@ -27,4 +28,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - [x] Lecciones con progreso: de acordes fáciles a difíciles, con más opciones en cada nivel
 - [ ] Probar en el móvil las pestañas nuevas (Lecciones y Afinar)
 - [x] Publicar en GitHub Pages (https, necesario para el micrófono en el móvil)
+- [x] Ajustes de personalización y pestañas abajo en el móvil
+- [x] Rediseño visual estilo app con temas de guitarra (5 modelos, 16 acabados)
+- [ ] Revisar el rediseño en el móvil
 - [ ] Convertir en PWA (instalable en el móvil)
