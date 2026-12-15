@@ -187,6 +187,10 @@ html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:no
 .tops.nod .opt{padding:22px 14px}.tops.nod .opt b{font-size:38px}
 @media(max-width:640px){.uprog{width:44px}.unit summary .rt small{display:none}.unit summary{gap:10px}}
 /* ---------- Detalles generales ---------- */
+/* iPhone: dejar sitio a la isla/notch y a la barra de estado */
+.top{padding-top:env(safe-area-inset-top)}
+.top .wrap,.band .wrap,.tband .wrap,.wrap.body,.wrap.learn,.wrap.pick{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#cfg{margin-top:max(12px,env(safe-area-inset-top))}
 .view.on{animation:vin .28s ease both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
 .learn h3::after,.lhero h2::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--acc);margin-top:10px}
 .lhero h2::after{background:var(--hl)}
@@ -550,6 +554,7 @@ function applyCfg(){
  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=getComputedStyle(h).getPropertyValue('--top').trim()||'#121110';
  h.classList.toggle('lefty',!!cfgS.left);h.classList.toggle('big',!!cfgS.big);
  if(master)master.gain.value=.55*cfgS.vol/70;
+ setTone();
  drawNecks();if(typeof renderLes==='function'&&lprogReady)renderLes();
  try{localStorage.setItem('og-cfg',JSON.stringify(cfgS))}catch(e){}
 }
@@ -591,41 +596,65 @@ function dia(v,lbl){
 }
 
 /* ---------- Audio: cuerda pulsada (Karplus-Strong) ---------- */
-let ctx,master,live=[];
+let ctx,master,live=[],tone=null;
 const cache={};
+/* Cadena de sonido: guitarra → resonancias de la caja → sala (reverberación suave) → altavoz */
 function ac(){
  if(!ctx){
   ctx=new(window.AudioContext||window.webkitAudioContext)();
   master=ctx.createGain();master.gain.value=.55*cfgS.vol/70;
-  const comp=ctx.createDynamicsCompressor();
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
-  master.connect(lp).connect(comp).connect(ctx.destination);
+  const pk=(f,g,q)=>{const b=ctx.createBiquadFilter();b.type='peaking';b.frequency.value=f;b.gain.value=g;b.Q.value=q;return b};
+  tone={air:pk(105,5,1.4),top:pk(215,3,2),box:pk(450,-2.5,1),pres:pk(2600,2,.8),lp:ctx.createBiquadFilter()};
+  tone.lp.type='lowpass';tone.lp.Q.value=.5;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;
+  master.connect(tone.air).connect(tone.top).connect(tone.box).connect(tone.pres).connect(tone.lp);
+  tone.lp.connect(comp);
+  const sr=ctx.sampleRate,L=Math.floor(sr*1.7),ir=ctx.createBuffer(2,L,sr);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const t=i/sr;lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.exp(-t/.38)*(t<.012?t/.012:1)}}
+  const cv=ctx.createConvolver();cv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.17;
+  tone.lp.connect(cv).connect(wet).connect(comp);
+  comp.connect(ctx.destination);
+  setTone();
  }
  if(ctx.state==='suspended')ctx.resume();
  return ctx;
 }
-function buf(m){
- if(cache[m])return cache[m];
- const sr=ctx.sampleRate,f=440*2**((m-69)/12),len=Math.floor(sr*2.8),N=Math.max(2,Math.round(sr/f));
+function setTone(){ // nylon (Clásica) o acero (Vintage y Rock)
+ if(!tone)return;const ny=cfgS.style==='clasica';
+ tone.lp.frequency.value=ny?3600:6800;tone.pres.gain.value=ny?0:2.5;tone.air.gain.value=ny?6:4.5;
+}
+function buf(m,v){
+ const ny=cfgS.style==='clasica',key=(ny?'n':'s')+m+':'+v;
+ if(cache[key])return cache[key];
+ const sr=ctx.sampleRate,f=440*2**((m-69)/12),len=Math.floor(sr*(ny?2.8:3.6)),N=Math.max(4,Math.round(sr/f)-1);
  const b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
- for(let i=0;i<N;i++)d[i]=Math.random()*2-1;
- for(let i=1;i<N;i++)d[i]=.5*(d[i]+d[i-1]);
- const dec=f>400?.993:f>200?.995:.997;
- for(let i=N;i<len;i++)d[i]=dec*.5*(d[i-N]+d[i-N+1<i?i-N+1:i-N]);
- const fade=Math.floor(sr*.25);
- for(let i=0;i<fade;i++)d[len-1-i]*=i/fade;
- b.rate=f*(N+.5)/sr; // corrige el redondeo del periodo para que suene afinado
- return cache[m]=b;
+ // 1) Pulsación: ruido suavizado (púa = brillante, dedo = suave) y punto de pulsación en la cuerda
+ const e=new Float32Array(N),c=ny?.62:.28;let lp=0,mean=0;
+ for(let i=0;i<N;i++){lp=c*lp+(1-c)*(Math.random()*2-1);e[i]=lp;mean+=lp}
+ mean/=N;const D=Math.max(1,Math.round(N*(ny?.2:.13)));let pk=0;
+ for(let i=0;i<N;i++){d[i]=(e[i]-mean)-(e[(i+D)%N]-mean);pk=Math.max(pk,Math.abs(d[i]))}
+ for(let i=0;i<N;i++)d[i]/=pk||1;
+ d[N]=d[0];d[N+1]=d[1];
+ // 2) La cuerda: retardo + filtro de pérdidas (los agudos se apagan antes que los graves)
+ const T60=ny?Math.max(2.5,7-f/120):Math.max(3.5,12-f/70),g=10**(-3/(T60*f)),w=(ny?.13:.06)+Math.min(.06,f/12000);
+ for(let i=N+2;i<len;i++)d[i]=g*(w*d[i-N]+(1-2*w)*d[i-N-1]+w*d[i-N-2]);
+ // 3) Ataque de la púa: un clic muy corto
+ if(!ny){const A=Math.floor(sr*.006);for(let i=0;i<A;i++)d[i]+=(Math.random()*2-1)*.18*(1-i/A)}
+ const fade=Math.floor(sr*.3);for(let i=0;i<fade;i++)d[len-1-i]*=i/fade;
+ b.rate=f*(N+1)/sr; // ajusta la afinación exacta
+ return cache[key]=b;
 }
 function note(m,t,vel){
- const s=ctx.createBufferSource();s.buffer=buf(m);s.playbackRate.value=s.buffer.rate||1;
+ const s=ctx.createBufferSource();s.buffer=buf(m,Math.random()<.5?0:1);
+ s.playbackRate.value=(s.buffer.rate||1)*2**((Math.random()-.5)*.04/12);
  const g=ctx.createGain();g.gain.value=vel;
  s.connect(g).connect(master);s.start(t);live.push(s);
 }
 function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live=[]}
-function chordAt(v,t,mode){
- let k=0;const gap=mode==='arp'?.2:mode==='slow'?.5:.028;
- v.fr.forEach((f,i)=>{if(f==null)return;note(OPEN[i]+f,t+k*gap,mode==='s'?.42:.6);k++});
+function chordAt(v,t,mode){ // rasgueo humano: tiempos y fuerza ligeramente irregulares
+ let k=0,tt=t;const base=mode==='arp'?.2:mode==='slow'?.5:.024+Math.random()*.012;
+ v.fr.forEach((f,i)=>{if(f==null)return;const vel=(mode==='s'?.42:.6)*(.85+Math.random()*.25)*(i<2?1.08:1);
+  note(OPEN[i]+f,tt,vel);tt+=base*(mode==='s'||!mode?(.75+Math.random()*.5):1);k++});
 }
 function playSeq(list,gap,mode){
  ac();stopAll();

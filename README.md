@@ -26,7 +26,7 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 
 ## Técnica
 - La app es un solo archivo HTML, sin dependencias externas.
-- Sonido de guitarra sintetizado (Karplus-Strong).
+- Sonido de guitarra sintetizado (Karplus-Strong mejorado: punto de pulsación, pérdidas por frecuencia, resonancia de caja, reverberación suave y rasgueo humanizado). Nylon en el estilo Clásica, acero en Vintage y Rock.
 - Reconocimiento de acordes: cromagrama del micrófono comparado con varias plantillas por acorde (abierto, cejilla en forma de Mi y de La, teórica), con corrección automática de afinación y pista del bajo.
 
 ## Pendiente
@@ -43,5 +43,7 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Tipografías alojadas en la web (sin Google Fonts) y página de privacidad
 - [x] Interfaz más limpia: listas y desplegables en Aprende y Lecciones en lugar de cajas
 - [x] 35 lecciones en 7 unidades, tarjetas de lección y detalles de diseño
+- [x] Arreglado: en iPhone instalada, la cabecera quedaba debajo de la barra de estado
+- [x] Sonido de guitarra más realista
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
