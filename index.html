@@ -2,12 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#1e0f08">
+<meta name="theme-color" content="#121110">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oído de guitarra</title>
 <meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oído guitarra">
+<meta name="description" content="Aprende a sacar acordes de guitarra de oído: lecciones con micrófono, entrenamiento auditivo y afinador. Gratis y en español.">
 <style>
 :root{--band:radial-gradient(120% 90% at 30% 40%,#e9a23b 0,#b94a1a 45%,#2a1208 95%);--bink:#fff;--hl:#ffd27a;--top:#1e0f08;--hw:#d7dde2;--bink2:color-mix(in srgb,var(--bink) 72%,transparent);--bpanel:color-mix(in srgb,var(--bink) 12%,transparent);color-scheme:light dark;--bg:light-dark(#fbf8f4,#130c09);--ink:light-dark(#22160f,#f3ebe1);--mut:light-dark(#6b584b,#b9a796);--line:light-dark(#e7ddd0,#382820);--card:light-dark(#fff,#1d130f);--wood:light-dark(#3a2118,#24150f);--ivory:#f7eddd;--acc:#ff5a36;--brass:#dcaa48;--ok:#2f9e6a;--bad:#e0453a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -46,41 +53,75 @@ html.big body{zoom:1.15}
 </style>
 
 <style>
-/* ---------- Estilo app ---------- */
-body{-webkit-tap-highlight-color:transparent}
-button{border-radius:12px;transition:transform .08s,background .15s}
-button:active{transform:scale(.97)}
-.top{box-shadow:0 2px 12px #0003}
-.top h1{display:flex;align-items:center;gap:8px;font-size:19px}
-.top h1 span:not(.logo){color:var(--hw)}
-.logo svg{height:34px;width:auto;transform:rotate(28deg);display:block;filter:drop-shadow(0 2px 3px #0006)}
-nav a{gap:8px}nav a svg{width:20px;height:20px;flex:none}
-#cfgb{display:flex;align-items:center;gap:8px;border-radius:999px}#cfgb svg{width:20px;height:20px}
-.band,.tband{background:var(--band);color:var(--bink);--sc:var(--bink);border-radius:0 0 28px 28px;box-shadow:0 8px 24px #0002}
+/* ---------- Estilos: base común ---------- */
+html[data-style]{--accink:#fff}
+html[data-style] body{font-family:var(--bfont);-webkit-tap-highlight-color:transparent}
+html[data-style] :is(h1,h2,h3,h4,#cname,#tstat,.keyline,.score b,#tnn,#tustat,.opt b,.eyebrow,#cfg h2){font-family:var(--hfont);font-weight:var(--hw,700);letter-spacing:var(--hls,0)}
+button{transition:transform .08s,filter .15s}button:active{transform:scale(.97)}
+.top{background:var(--top);color:var(--topink,var(--ivory));box-shadow:0 2px 14px #0004}
+.top h1{font-size:20px}.top h1 span{color:var(--hl)}
+nav a{color:var(--topink,var(--ivory));gap:8px}nav a svg{width:20px;height:20px;flex:none}
+nav a[aria-current]{background:var(--navact,var(--acc));color:var(--navactink,var(--accink))}
+#cfgb{display:flex;align-items:center;gap:8px;border-radius:999px;color:var(--topink,var(--ivory))}#cfgb svg{width:20px;height:20px}
+.pri,.modes button[aria-pressed=true],.seg button[aria-pressed=true],.strs button[aria-pressed=true]{color:var(--accink)}
+.band,.tband{background:var(--band);color:var(--bink);--sc:var(--bink);position:relative;padding-bottom:86px!important}
 .band .cd .f,.tband .cd .f{stroke:var(--hl)}
-.qc,.lc,.opt,.fbbox,.tips{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line),0 6px 20px #0000000f}
+.fbstrip{position:absolute;left:0;right:0;bottom:0;height:46px;overflow:hidden;box-shadow:0 8px 16px #0003}
+.fbstrip svg,.lneck svg{display:block;width:100%;height:100%}
+.band::after,.tband::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:var(--edgeh,0);background:var(--edge,none)}
 .wrap.learn{padding:28px 16px 40px}
-.lhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;align-items:center}
-.lhero h2{font-size:clamp(34px,7vw,52px);margin:2px 0 8px}
-.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700;color:var(--hl)}
-.lsub{margin:0 0 14px;color:var(--bink2);max-width:52ch}
-.lhero .lbar{background:var(--bpanel);margin:6px 0 16px}.lhero .lbar i{background:var(--hl)}
-.lhero #lsum p{margin:0}
+.lhero .wrap{display:block}
+.lhero h2{font-size:clamp(38px,8vw,60px);margin:2px 0 8px;line-height:1}
+.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--hl)}
+.lsub{margin:0 0 16px;color:var(--bink2);max-width:56ch}
+.lneck{height:74px;border-radius:6px;overflow:hidden;margin:6px 0 10px;box-shadow:0 6px 18px #0005,0 0 0 1px #0004}
+.lneck .nkn{font:700 20px var(--bfont);fill:#fff;opacity:.75;text-anchor:middle}
+.lneck .nkd{font:700 20px var(--bfont);fill:var(--accink);text-anchor:middle}
+.nkc{animation:nkp 1.6s ease-in-out infinite}@keyframes nkp{50%{opacity:.35}}
+.lhero #lsum p{margin:0 0 4px}.lhero .lbar{display:none}
 .lhero #lchg{background:var(--bpanel);color:var(--bink);box-shadow:none}
-.lart{text-align:center}.lart svg{height:300px;width:auto;transform:rotate(-14deg);filter:drop-shadow(0 16px 20px #0007)}
-.mygn{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--bink2)}
-@media(max-width:640px){.lhero .wrap{grid-template-columns:minmax(0,1fr) 108px;gap:8px}.lart svg{height:200px}.lhero .row button{flex:1}.top .wrap{padding-block:8px}#cfgb span{display:none}#cfgb{padding:0 12px}
- nav a{flex-direction:column;gap:2px;font-size:11px;border-radius:14px;padding:6px 2px}nav a[aria-current]{background:color-mix(in srgb,var(--acc) 28%,transparent);color:#fff}}
-.gms{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.gms button{height:auto;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.gms svg{height:96px;width:auto;margin-bottom:4px}.gms small{font-size:11px;color:var(--mut);line-height:1.25}
-.gms button[aria-pressed=true],.fins button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
-.fins{display:flex;flex-wrap:wrap;gap:6px}.fins button{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 12px}
-.fins i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003;flex:none}
-#cfg{max-height:90vh;overflow:auto}
+.stys{display:grid;gap:10px}
+.stys button{height:auto;padding:0;display:grid;grid-template-columns:96px minmax(0,1fr);text-align:left;overflow:hidden;align-items:stretch}
+.stys .pv{height:100%;min-height:88px}.stys .pv svg{width:100%;height:100%;display:block}
+.stys .tx{padding:10px 12px}.stys b{display:block;font-size:22px;line-height:1.1}.stys small{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:3px}
+.stys button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--acc)}
+#cfg{max-height:90vh;overflow:auto;background:var(--card);color:var(--ink)}
+@media(max-width:640px){.top .wrap{padding-block:8px}#cfgb span{display:none}#cfgb{padding:0 12px}
+ nav{background:var(--top)!important}nav a{flex-direction:column;gap:2px;font-size:11px;border-radius:12px;padding:6px 2px}}
+
+/* ---------- Clásica ---------- */
+html[data-style=clasica]{color-scheme:light;--bg:#f5ead6;--ink:#2a1a10;--mut:#7a6048;--line:#dcc8a6;--card:#fffaf0;--band:linear-gradient(160deg,#7a4322,#4a2614 60%,#341a0d);--bink:#fbeedb;--hl:#f2c98a;--acc:#9c4a1f;--top:#2a170e;--topink:#f1e2c6;--navact:#efe3c6;--navactink:#2a170e;
+ --hfont:'Fraunces',Georgia,serif;--bfont:'Source Sans 3',system-ui,sans-serif;--hw:700;
+ --edgeh:12px;--edge:repeating-linear-gradient(90deg,#1b120c 0 4px,#efe2c4 4px 6px,#8a2f1b 6px 10px,#efe2c4 10px 12px,#2f5a3a 12px 16px,#efe2c4 16px 18px,#1b120c 18px 22px,#c79a4a 22px 25px)}
+html[data-style=clasica] body{background-image:repeating-linear-gradient(90deg,#0000 0 9px,#8a5a2a0a 9px 10px,#0000 10px 23px,#8a5a2a06 23px 24px)}
+html[data-style=clasica] :is(.qc,.lc,.opt,.fbbox,.tips){border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px #c9a77a,inset 0 0 0 4px var(--card),inset 0 0 0 5px #8a5a35,0 6px 18px #5a3a1a18}
+html[data-style=clasica] button{border-radius:8px}
+html[data-style=clasica] .pri{background:linear-gradient(#a8562a,#7f3d1b);box-shadow:inset 0 1px 0 #ffffff30,0 2px 6px #5a2a1040}
+html[data-style=clasica] .lc .ln{font-family:var(--hfont);font-style:italic;text-transform:none;letter-spacing:0;font-size:15px}
+
+/* ---------- Vintage ---------- */
+html[data-style=vintage]{color-scheme:light;--bg:#f2ede2;--ink:#1c1a17;--mut:#6c655a;--line:#ddd3bf;--card:#fffdf7;--band:radial-gradient(120% 140% at 20% 0,#2a2826,#121110 60%,#0b0a0a);--bink:#f3ebdb;--hl:#f6c35b;--acc:#d2381e;--top:#121110;--topink:#efe6d2;
+ --hfont:'Righteous',system-ui,sans-serif;--bfont:'DM Sans',system-ui,sans-serif;--hw:400;--hls:.01em;
+ --edgeh:7px;--edge:linear-gradient(#fbfcfd,#aeb5bb 55%,#e9ecee)}
+html[data-style=vintage] :is(.qc,.lc,.opt,.fbbox,.tips){border-radius:14px;box-shadow:inset 0 0 0 1px var(--line),0 4px 14px #00000012;
+ background:radial-gradient(circle,#e8ebee 0 2px,#7d858c 2.6px,#0000 3.4px) left 7px top 7px/10px 10px no-repeat,radial-gradient(circle,#e8ebee 0 2px,#7d858c 2.6px,#0000 3.4px) right 7px top 7px/10px 10px no-repeat,radial-gradient(circle,#e8ebee 0 2px,#7d858c 2.6px,#0000 3.4px) left 7px bottom 7px/10px 10px no-repeat,radial-gradient(circle,#e8ebee 0 2px,#7d858c 2.6px,#0000 3.4px) right 7px bottom 7px/10px 10px no-repeat,var(--card)}
+html[data-style=vintage] .pri{background:linear-gradient(#ffffff,#d5dade 50%,#aab1b7);color:#1a1a1a;box-shadow:inset 0 1px 0 #fff,0 1px 0 #5f676d,0 3px 8px #0004;font-family:var(--hfont);letter-spacing:.04em;text-transform:uppercase}
+html[data-style=vintage] .band .pri,html[data-style=vintage] .tband .pri{box-shadow:inset 0 1px 0 #fff,0 2px 0 #000,0 4px 12px #0008}
+html[data-style=vintage] nav a[aria-current]{background:none;color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+html[data-style=vintage] .lc .ln{color:var(--acc)}
+
+/* ---------- Rock ---------- */
+html[data-style=rock]{color-scheme:dark;--bg:#140e0d;--ink:#f1e7dc;--mut:#b9a693;--line:#3c2c26;--card:#211816;--band:radial-gradient(130% 120% at 30% 10%,#c4261d,#7a1410 45%,#3a0807);--bink:#fff3e6;--hl:#f0c96a;--acc:#e3b34c;--accink:#1a0f05;--top:#0c0807;--topink:#e6d6bd;
+ --hfont:'Anton',Impact,sans-serif;--bfont:'Barlow',system-ui,sans-serif;--hw:400;--hls:.02em;
+ --edgeh:8px;--edge:linear-gradient(#efe4c8 0 2px,#2a0907 2px 5px,#efe4c8 5px 7px,#0006 7px)}
+html[data-style=rock] :is(h2,h3,.eyebrow,.lc h4,#tstat){text-transform:uppercase}
+html[data-style=rock] :is(.qc,.lc,.opt,.fbbox,.tips){border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px #efe4c8aa,inset 0 0 0 3px var(--card),inset 0 0 0 4px #efe4c833,0 8px 22px #0008}
+html[data-style=rock] button{border-radius:6px}
+html[data-style=rock] .pri{background:linear-gradient(#f6dc8c,#d3a23e 55%,#a8781f);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #5a3a08,0 4px 10px #0007;font-family:var(--hfont);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+html[data-style=rock] nav a[aria-current]{background:none;color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
 </style>
 <header class="top"><div class="wrap">
-<h1><span class="logo myg" aria-hidden="true"></span>Oído de <span>guitarra</span></h1>
+<h1>Oído de <span>guitarra</span></h1>
 <nav><a href="#lecciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span>Lecciones</span></a><a href="#tocar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tocar</span></a><a href="#entrena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v6H5a1 1 0 0 1-1-1zM20 15h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>Entrena</span></a><a href="#acordes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#aprende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Aprende</span></a><a href="#afinar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinar</span></a></nav>
 <button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
@@ -179,9 +220,9 @@ nav a{gap:8px}nav a svg{width:20px;height:20px;flex:none}
 <h2>Lecciones</h2>
 <p class="lsub">De acordes fáciles a difíciles. En cada lección suenan 10 acordes y los tocas en tu guitarra. Acierta 8 a la primera para desbloquear la siguiente.</p>
 <div id="lsum"></div>
-<div class="row"><button class="pri" id="lgo">Continuar</button><button id="lchg">Cambiar guitarra</button></div>
+<div class="lneck" id="lneck" aria-hidden="true"></div>
+<div class="row"><button class="pri" id="lgo">Continuar</button><button id="lchg">Cambiar estilo</button></div>
 </div>
-<div class="lart"><div class="myg"></div><p class="mygn"></p></div>
 </div></div>
 <div class="wrap learn"><div class="lgrid" id="lgrid"></div></div>
 </section>
@@ -333,16 +374,17 @@ nav a{gap:8px}nav a svg{width:20px;height:20px;flex:none}
 </section>
 
 
-<dialog id="cfg"><div class="in">
-<h2>Ajustes</h2><p class="hint" style="margin:0">La app toma los colores de la guitarra que elijas.</p>
-<h3>Tema</h3><div class="seg" id="c-theme"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div>
-<h3>Tu guitarra</h3><div class="gms" id="c-gm"></div>
-<h3>Acabado</h3><div class="fins" id="c-fin"></div>
+<dialog id="cfg"><div class="in" tabindex="-1" style="outline:none">
+<h2>Ajustes</h2><p class="hint" style="margin:0">Cada estilo cambia los colores, la tipografía y los detalles de la app.</p>
+<h3>Estilo</h3><div class="stys" id="c-sty"></div>
 <h3>Nombres de las notas</h3><div class="seg" id="c-lat"><button data-v="1">Do Re Mi</button><button data-v="0">C D E</button></div>
 <h3>Mano</h3><div class="seg" id="c-left"><button data-v="0">Diestro</button><button data-v="1">Zurdo (diagramas al revés)</button></div>
 <h3>Tamaño del texto</h3><div class="seg" id="c-big"><button data-v="0">Normal</button><button data-v="1">Grande</button></div>
 <h3>Volumen de la guitarra</h3><input type="range" id="c-vol" min="0" max="100" aria-label="Volumen">
+<div id="c-inst" hidden><h3>Instalar</h3><button id="c-instb" class="pri" style="width:100%">Instalar la app en este dispositivo</button></div>
+<p id="c-ios" class="hint" hidden style="margin-top:14px">Para instalarla en iPhone: pulsa Compartir y luego "Añadir a pantalla de inicio".</p>
 <div class="foot"><button id="c-reset" class="ghost">Borrar mi progreso</button><button id="c-ok" class="pri">Hecho</button></div>
+<p class="hint" style="margin:14px 0 0;text-align:center"><a href="privacidad.html" style="color:inherit">Privacidad</a> · El micrófono se analiza en tu dispositivo y no se envía nada.</p>
 </div></dialog>
 
 <script>
@@ -377,81 +419,61 @@ const OP={'0:maj':[X,3,2,0,1,0],'0:7':[X,3,2,3,1,0],'0:maj7':[X,3,2,0,0,0],'0:ad
 let lat=false;
 try{lat=localStorage.getItem('og-lat')==='1'}catch(e){}
 /* ---------- Ajustes ---------- */
-const BOARD={maple:'#e6c48a',rosewood:'#4a2a1c',ebony:'#1c1512'};
-const HW={chrome:'#d7dde2',gold:'#d9b45a',nickel:'#bdbdb4'};
-const GM=[
- {id:'espanola',n:'Española',d:'Clásica de cuerdas de nylon',board:'rosewood',hw:'gold',fin:[
-  {id:'natural',n:'Abeto natural',body:'#e6c28a',band:'linear-gradient(160deg,#efd3a0,#d8ac6a)',ink:'#2a1a0c',hl:'#7a3b12',acc:'#b5541c',top:'#3a2418'},
-  {id:'cedro',n:'Cedro',body:'#a5622f',band:'linear-gradient(160deg,#a8653a,#6e3a1c)',ink:'#fbefe0',hl:'#ffd28a',acc:'#e0782f',top:'#2b170e'},
-  {id:'negra',n:'Negra',body:'#1b1917',band:'linear-gradient(160deg,#27231f,#0f0d0c)',ink:'#f3ebe1',hl:'#e0bf6a',acc:'#c98a1e',top:'#0c0b0a'}]},
- {id:'country',n:'Country',d:'Eléctrica plana de un corte, sonido brillante',board:'maple',hw:'chrome',fin:[
-  {id:'rubia',n:'Rubia vintage',body:'#e8bb6c',band:'linear-gradient(160deg,#f0cb85,#d99f4c)',ink:'#2a1a0c',hl:'#8a2c0e',acc:'#c9401b',top:'#2b2420',guard:'#161616'},
-  {id:'negra',n:'Negra',body:'#1b1c1f',band:'linear-gradient(160deg,#26282c,#101113)',ink:'#f2f2f2',hl:'#ffd27a',acc:'#e5482a',top:'#0d0d0e',guard:'#f3f0e8'},
-  {id:'azul',n:'Azul lago',body:'#6a9bc9',band:'linear-gradient(160deg,#6c9fcf,#3d6c9b)',ink:'#ffffff',hl:'#fff1b8',acc:'#e2562f',top:'#1b2a3a',guard:'#f4f1ea'}]},
- {id:'surf',n:'Surf',d:'Eléctrica de doble corte, la más versátil',board:'rosewood',hw:'chrome',fin:[
-  {id:'sunburst',n:'Sunburst',body:'#c4561c',burst:['#f3b53f','#c4561c','#2a1208'],band:'radial-gradient(120% 90% at 30% 40%,#e9a23b 0,#b94a1a 45%,#2a1208 95%)',ink:'#ffffff',hl:'#ffd27a',acc:'#ff5a36',top:'#1e0f08',guard:'#f3efe6'},
-  {id:'blanca',n:'Blanco vintage',body:'#efe8d6',band:'linear-gradient(160deg,#f4eedf,#ddd2b8)',ink:'#1f1d1a',hl:'#a8231a',acc:'#c8301f',top:'#252320',guard:'#2a2a2a'},
-  {id:'roja',n:'Rojo fiesta',body:'#df4b3a',band:'linear-gradient(160deg,#e45a47,#b32f22)',ink:'#ffffff',hl:'#ffe7a8',acc:'#8f1d14',top:'#2a0d0a',guard:'#f3efe6'},
-  {id:'verde',n:'Verde surf',body:'#86cdb9',band:'linear-gradient(160deg,#9ad8c6,#5fae98)',ink:'#0f2e27',hl:'#0a5a48',acc:'#d4462c',top:'#16302a',guard:'#f3efe6'}]},
- {id:'rock',n:'Rock',d:'Eléctrica ligera con cuernos puntiagudos',board:'rosewood',hw:'chrome',fin:[
-  {id:'cereza',n:'Cereza',body:'#8e1a1a',band:'linear-gradient(160deg,#a3231f,#560e0f)',ink:'#ffffff',hl:'#ffb9a8',acc:'#ff4b3a',top:'#240909',guard:'#111111'},
-  {id:'negra',n:'Negra',body:'#151515',band:'linear-gradient(160deg,#242424,#0a0a0a)',ink:'#f0f0f0',hl:'#ff8a6a',acc:'#e33b2e',top:'#070707',guard:'#f2efe8'},
-  {id:'blanca',n:'Blanca',body:'#f1eee6',band:'linear-gradient(160deg,#f6f3ec,#dcd6c8)',ink:'#1b1b1b',hl:'#b3241a',acc:'#c62f22',top:'#1e1e1e',guard:'#111111'}]},
- {id:'blues',n:'Blues',d:'Eléctrica de un corte con tapa curvada',board:'rosewood',hw:'gold',fin:[
-  {id:'dorada',n:'Dorada',body:'#cfae4e',band:'linear-gradient(160deg,#dcbc60,#a8852f)',ink:'#2a1f08',hl:'#5a2b06',acc:'#7a3b10',top:'#2a2010',guard:'#efe2c4'},
-  {id:'cherry',n:'Cherry sunburst',body:'#b42a1e',burst:['#f0a23a','#b42a1e','#3a0909'],band:'radial-gradient(120% 90% at 30% 40%,#e98f35 0,#a82419 45%,#3a0909 95%)',ink:'#ffffff',hl:'#ffd27a',acc:'#ff5a36',top:'#2a0a08',guard:'#efe2c4'},
-  {id:'negra',n:'Negra custom',body:'#131211',band:'linear-gradient(160deg,#24211d,#0b0a09)',ink:'#f6efe0',hl:'#e0bf6a',acc:'#b8821a',top:'#080807',guard:'#131211'}]}
+/* ---------- Estilos ---------- */
+const STY=[
+ {id:'clasica',n:'Clásica',d:'Cedro, palisandro y mosaico de roseta. Tipografía con serifa.',wood:['#4a2a1c','#2e1910'],frets:'#cfc9bd',inl:null,str:'nylon',font:'Fraunces'},
+ {id:'vintage',n:'Vintage',d:'Mástil de arce, puntos negros, golpeador negro y cromados.',wood:['#ecca8c','#d6a962'],frets:'#d9dcdf',inl:'dot',str:'steel',font:'Righteous'},
+ {id:'rock',n:'Rock',d:'Palisandro oscuro, incrustaciones de nácar, caoba cereza y dorados.',wood:['#2b1a13','#170e0a'],frets:'#d8cfb8',inl:'trap',str:'steel',font:'Anton'}
 ];
-const SH={
- espanola:{body:'M60 110C40 110 31 118 31 135C31 151 40 158 38 170C36 181 23 190 23 215C23 245 43 256 60 256C77 256 97 245 97 215C97 190 84 181 82 170C80 158 89 151 89 135C89 118 80 110 60 110Z',
-  head:'M52 2H68V30H52Z',extra:(c)=>`<circle cx="60" cy="150" r="13" fill="none" stroke="${c.hw}" stroke-width="2.5" opacity=".7"/><circle cx="60" cy="150" r="10" fill="#1a0f08"/><rect x="45" y="211" width="30" height="7" rx="2" fill="#3a2014"/><rect x="55.5" y="8" width="2" height="18" fill="#1a0f08"/><rect x="62.5" y="8" width="2" height="18" fill="#1a0f08"/>`,neckW:14,end:211},
- country:{body:'M53 112H46C34 112 28 118 28 132C28 150 32 158 31 170C30 182 24 192 24 214C24 244 40 254 60 254C80 254 96 244 96 214C96 192 90 182 89 170C88 160 89 150 85 141C81 132 73 131 69 112Z',
-  guard:'M52 118H68C70 128 76 132 80 138C84 146 82 156 76 162C68 170 58 176 50 182C42 188 34 184 34 174C34 162 42 152 46 142C49 134 50 126 52 118Z',
-  head:'M54 32V6C54 1 59 -1 63 1L72 5C76 7 76 12 73 15L67 32Z',
-  extra:(c)=>`<rect x="54" y="146" width="12" height="7" rx="3" fill="${c.hw}"/><rect x="44" y="196" width="30" height="24" rx="4" fill="${c.hw}"/><rect x="52" y="200" width="14" height="6" rx="2" fill="#222" transform="rotate(-8 59 203)"/><rect x="79" y="188" width="8" height="36" rx="4" fill="${c.hw}" transform="rotate(-28 83 206)"/><circle cx="83" cy="198" r="3" fill="#333"/><circle cx="88" cy="210" r="3" fill="#333"/>`,end:206},
- surf:{body:'M54 124C50 116 46 100 40 96C34 92 28 98 28 110C28 126 34 140 33 160C32 176 22 188 24 215C26 243 42 254 60 254C78 254 96 243 96 215C96 192 86 180 88 160C90 140 96 128 94 114C92 104 84 103 79 109C73 117 70 123 66 124Z',
-  guard:'M52 124H68C74 116 82 112 86 118C88 124 84 136 84 150C84 170 90 186 84 200C78 210 66 212 58 206C50 200 44 196 38 196C32 192 34 182 38 172C42 160 44 150 46 140C48 132 50 126 52 124Z',
-  head:'M54 32L52 6C52 0 58 -2 64 1L75 6C81 9 79 16 73 18L66 32Z',
-  extra:(c)=>`<rect x="53" y="140" width="14" height="6" rx="3" fill="#f4f1ea" stroke="#999" stroke-width=".5"/><rect x="53" y="162" width="14" height="6" rx="3" fill="#f4f1ea" stroke="#999" stroke-width=".5"/><rect x="53" y="186" width="14" height="6" rx="3" fill="#f4f1ea" stroke="#999" stroke-width=".5" transform="rotate(-10 60 189)"/><rect x="50" y="202" width="20" height="8" rx="1.5" fill="${c.hw}"/><circle cx="76" cy="196" r="3.5" fill="#f4f1ea"/><circle cx="80" cy="207" r="3.5" fill="#f4f1ea"/><circle cx="82" cy="219" r="3.5" fill="#f4f1ea"/>`,end:204},
- rock:{body:'M54 128C50 118 44 104 34 97C31 110 30 125 33 140C35 152 30 160 28 175C24 200 26 240 60 252C94 240 96 200 92 175C90 160 85 152 87 140C90 125 89 110 86 97C76 104 70 118 66 128Z',
-  guard:'M52 140C46 148 40 160 40 172C40 182 48 186 54 182L66 174C76 168 82 158 80 150C78 144 72 140 66 140Z',
-  head:'M53 32L50 6C50 1 56 -1 60 3C64 -1 70 1 70 6L67 32Z',
-  extra:(c)=>`<rect x="52" y="152" width="16" height="10" rx="2" fill="#111" stroke="${c.hw}" stroke-width="1.2"/><rect x="52" y="190" width="16" height="10" rx="2" fill="#111" stroke="${c.hw}" stroke-width="1.2"/><rect x="51" y="206" width="18" height="3" rx="1.5" fill="${c.hw}"/><rect x="49" y="216" width="22" height="4" rx="2" fill="${c.hw}"/><circle cx="76" cy="212" r="3.5" fill="${c.hw}"/><circle cx="84" cy="206" r="3.5" fill="${c.hw}"/><circle cx="78" cy="226" r="3.5" fill="${c.hw}"/><circle cx="86" cy="220" r="3.5" fill="${c.hw}"/>`,end:207},
- blues:{body:'M54 120C44 114 30 116 28 132C26 148 36 156 34 168C32 180 22 190 22 214C22 242 40 254 60 254C80 254 98 242 98 214C98 192 88 182 88 168C88 152 96 140 92 126C89 116 80 116 76 124C72 128 68 126 66 120Z',
-  guard:'M66 136C74 136 82 146 84 160C86 174 82 186 76 184C70 182 68 168 66 156Z',
-  head:'M53 32L50 6C50 1 56 -1 60 3C64 -1 70 1 70 6L67 32Z',
-  extra:(c)=>`<rect x="52" y="148" width="16" height="10" rx="2" fill="#151515" stroke="${c.hw}" stroke-width="1.2"/><rect x="52" y="186" width="16" height="10" rx="2" fill="#151515" stroke="${c.hw}" stroke-width="1.2"/><rect x="51" y="204" width="18" height="3" rx="1.5" fill="${c.hw}"/><rect x="49" y="214" width="22" height="4" rx="2" fill="${c.hw}"/><circle cx="78" cy="214" r="4" fill="${c.hw}"/><circle cx="86" cy="204" r="4" fill="${c.hw}"/><circle cx="80" cy="230" r="4" fill="${c.hw}"/><circle cx="88" cy="221" r="4" fill="${c.hw}"/>`,end:205}
-};
-let gid=0;
-function gsvg(mi,fi,cls){
- const M=GM[mi]||GM[0],F=M.fin[fi]||M.fin[0],S=SH[M.id],c={hw:HW[M.hw]},id='gb'+(++gid);
- const fill=F.burst?`url(#${id})`:F.body,nw=S.neckW||12,nx=60-nw/2,hf=M.board==='maple'?BOARD.maple:M.id==='espanola'?'#3a2014':'#141414';
- let s=`<svg class="${cls||'gtr'}" viewBox="-4 -4 128 266" role="img" aria-label="Guitarra ${M.n} ${F.n}">`;
- if(F.burst)s+=`<defs><radialGradient id="${id}" cx=".45" cy=".62" r=".6"><stop offset="0" stop-color="${F.burst[0]}"/><stop offset=".55" stop-color="${F.burst[1]}"/><stop offset="1" stop-color="${F.burst[2]}"/></radialGradient></defs>`;
- s+=`<path d="${S.head}" fill="${hf}"/>`;
- if(M.id==='country'||M.id==='surf')for(let k=0;k<6;k++)s+=`<circle cx="${56+k*0.4}" cy="${27-k*4.4}" r="2" fill="${c.hw}"/>`;
- else for(let k=0;k<3;k++)s+=`<circle cx="49" cy="${8+k*8}" r="2.4" fill="${c.hw}"/><circle cx="71" cy="${8+k*8}" r="2.4" fill="${c.hw}"/>`;
- s+=`<path d="${S.body}" fill="${fill}" stroke="#0005" stroke-width="1"/>`;
- if(S.guard)s+=`<path d="${S.guard}" fill="${F.guard||M.guard||'#111'}" opacity=".95"/>`;
- s+=`<rect x="${nx}" y="28" width="${nw}" height="${(M.id==='espanola'?112:122)-28}" rx="1.5" fill="${BOARD[M.board]}"/>`;
- for(let k=0;k<9;k++){const y=34+k*(9.5-k*.45);s+=`<line x1="${nx}" x2="${nx+nw}" y1="${y}" y2="${y}" stroke="${c.hw}" stroke-width=".8" opacity=".8"/>`}
- s+=S.extra(c);
- for(let k=0;k<6;k++){const x=56.5+k*1.4;s+=`<line x1="${x}" x2="${x}" y1="6" y2="${S.end}" stroke="#eee" stroke-width=".45" opacity=".8"/>`}
+let nkid=0,lprogReady=false;
+function neck(si,o){
+ o=o||{};const S=STY[si]||STY[0],H=120,W=Math.max(240,Math.round(o.w||1000)),nf=o.frets||15,x0=o.nut===false?0:26;
+ const K=(W-x0)/(1-2**(-nf/12)),fx=n=>x0+K*(1-2**(-n/12)),id='nk'+(++nkid);
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" class="nk"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.wood[0]}"/><stop offset="1" stop-color="${S.wood[1]}"/></linearGradient>`;
+ s+=`<linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset=".5" stop-color="#d9d2c6"/><stop offset="1" stop-color="#f1ece2"/></linearGradient></defs>`;
+ s+=`<rect width="${W}" height="${H}" fill="url(#${id})"/>`;
+ if(S.id==='vintage')for(let k=0;k<14;k++)s+=`<path d="M0 ${8+k*8.5} Q${W*.3} ${4+k*8.5+(k%3)*2} ${W*.6} ${9+k*8.5} T${W} ${7+k*8.5}" stroke="#b9843f" stroke-opacity=".18" fill="none"/>`;
+ else for(let k=0;k<10;k++)s+=`<path d="M0 ${10+k*11} Q${W*.4} ${6+k*11+(k%2)*4} ${W} ${11+k*11}" stroke="#000" stroke-opacity=".18" fill="none"/>`;
+ if(x0)s+=`<rect x="0" y="0" width="${x0}" height="${H}" fill="#efe6cf"/><rect x="${x0-3}" y="0" width="3" height="${H}" fill="#0003"/>`;
+ const inl=[3,5,7,9,12,15,17,19,21];
+ for(let n=1;n<=nf;n++){
+  const a=fx(n-1),b=fx(n),c=(a+b)/2;
+  if(S.inl&&inl.includes(n)&&!o.prog){
+   if(S.inl==='dot'){if(n===12||n===24)s+=`<circle cx="${c}" cy="${H*.3}" r="7" fill="#151210"/><circle cx="${c}" cy="${H*.7}" r="7" fill="#151210"/>`;else s+=`<circle cx="${c}" cy="${H/2}" r="7" fill="#151210"/>`}
+   else{const w=(b-a)*.62,t=w*.8;s+=`<polygon points="${c-t/2},14 ${c+t/2},14 ${c+w/2},${H-14} ${c-w/2},${H-14}" fill="url(#${id}p)" opacity=".92"/>`}
+  }
+  s+=`<rect x="${b-2.5}" y="0" width="5" height="${H}" fill="${S.frets}"/><rect x="${b-2.5}" y="0" width="1.6" height="${H}" fill="#fff" opacity=".55"/><rect x="${b+2.5}" y="0" width="2" height="${H}" fill="#000" opacity=".25"/>`;
+ }
+ if(o.prog){
+  o.prog.forEach((p,i)=>{const n=i+1;if(n>nf)return;const c=(fx(n-1)+fx(n))/2;
+   s+=`<text x="${c}" y="22" class="nkn">${n}</text>`;
+   if(p==='done')s+=`<circle cx="${c}" cy="${H/2+8}" r="17" fill="var(--acc)" stroke="#0005" stroke-width="2"/><text x="${c}" y="${H/2+14}" class="nkd">✓</text>`;
+   else if(p==='cur')s+=`<circle cx="${c}" cy="${H/2+8}" r="17" fill="none" stroke="var(--acc)" stroke-width="5" class="nkc"/>`;
+   else s+=`<circle cx="${c}" cy="${H/2+8}" r="5" fill="#fff" opacity=".25"/>`;});
+ }else{
+  for(let k=0;k<6;k++){const y=12+k*19.2,w=S.str==='nylon'?(k<3?2.6+k*.4:3.6+(k-3)*.6):1.2+k*.55,col=S.str==='nylon'&&k<3?'#f3ead6':k>=3||S.str==='nylon'?'#c8c3b8':'#dde1e4';
+   const lt=S.id==='vintage',c2=lt?'#62676b':col;
+   s+=`<rect x="0" y="${y+w*.6+1}" width="${W}" height="${w}" fill="#000" opacity="${lt?.18:.3}"/><rect x="0" y="${y}" width="${W}" height="${w}" fill="${c2}"/>${lt?`<rect x="0" y="${y}" width="${W}" height="${w*.35}" fill="#fff" opacity=".6"/>`:''}`;
+   if(k>=3||(S.str!=='nylon'&&k>=2))s+=`<rect x="0" y="${y}" width="${W}" height="${w}" fill="url(#${id}w)" opacity=".35"/>`;}
+  s=s.replace('</defs>',`<pattern id="${id}w" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="1.2" height="6" fill="#000"/></pattern></defs>`);
+ }
  return s+'</svg>';
 }
+function drawNecks(){
+ const si=STY.findIndex(x=>x.id===cfgS.style);
+ document.querySelectorAll('.fbstrip').forEach(e=>{const w=e.clientWidth||400,h=e.clientHeight||44;e.innerHTML=neck(si,{w:w/h*120,frets:Math.max(6,Math.round(w/h*120/80))})});
+}
+let cfgS={style:'vintage',left:0,big:0,vol:70};
 
-let cfgS={theme:'auto',g:2,f:0,left:0,big:0,vol:70};
 try{Object.assign(cfgS,JSON.parse(localStorage.getItem('og-cfg')||'{}'))}catch(e){}
 function applyCfg(){
  const h=document.documentElement;
- if(cfgS.theme==='auto')delete h.dataset.theme;else h.dataset.theme=cfgS.theme;
- const M=GM[cfgS.g]||GM[0],F=M.fin[cfgS.f]||M.fin[0];
- [['--band',F.band],['--bink',F.ink],['--hl',F.hl],['--acc',F.acc],['--top',F.top],['--hw',HW[M.hw]]].forEach(([k,v])=>h.style.setProperty(k,v));
- const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=F.top;
- document.querySelectorAll('.myg').forEach(e=>e.innerHTML=gsvg(cfgS.g,cfgS.f));
- document.querySelectorAll('.mygn').forEach(e=>e.textContent=M.n+' · '+F.n);
+ if(!STY.some(x=>x.id===cfgS.style))cfgS.style='vintage';
+ h.dataset.style=cfgS.style;delete h.dataset.theme;
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=getComputedStyle(h).getPropertyValue('--top').trim()||'#121110';
  h.classList.toggle('lefty',!!cfgS.left);h.classList.toggle('big',!!cfgS.big);
  if(master)master.gain.value=.55*cfgS.vol/70;
+ drawNecks();if(typeof renderLes==='function'&&lprogReady)renderLes();
  try{localStorage.setItem('og-cfg',JSON.stringify(cfgS))}catch(e){}
 }
 const nm=r=>(lat?LA:NO)[r];
@@ -902,11 +924,12 @@ function renderLes(){
  const done=LES.filter((_,i)=>(lprog[i]||0)>=1).length;
  $('#lgo').textContent=done?'Continuar':'Empezar la lección 1';
  $('#lsum').innerHTML=`<p><b>${done} de ${LES.length}</b> lecciones superadas</p><div class="lbar"><i style="width:${100*done/LES.length}%"></i></div>`;
+ {const e=$('#lneck'),st=LES.map((_,k)=>(lprog[k]||0)>=1?'done':lopen(k)?'cur':'lock');const w=e.clientWidth||360,hh=e.clientHeight||74;e.innerHTML=neck(STY.findIndex(x=>x.id===cfgS.style),{w:w/hh*120,frets:LES.length,prog:st})}
  $('#lgrid').innerHTML=LES.map((L,i)=>{const op=lopen(i),st=lprog[i]||0,ch=L.c==='MM'?'Los 24 mayores y menores':lchords(L).map(c=>cn(c.r,c.q)).join(' · ');
   return `<div class="lc${op?'':' lock'}"><span class="ln">Lección ${i+1}${op?'':' · bloqueada'}</span><h4>${L.n}</h4><p>${L.d}</p><p class="lch">${ch}</p><div class="stars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><div class="row"><button class="${op?'pri':''}" data-les="${i}" ${op?'':'disabled'}>${st?'Repetir':'Empezar'}</button></div></div>`}).join('');
 }
 $('#lgo').onclick=()=>{let i=LES.findIndex((_,k)=>lopen(k)&&!(lprog[k]>=1));if(i<0)i=LES.length-1;startLes(i)};
-$('#lchg').onclick=()=>{renderCfg();$('#cfg').showModal()};
+$('#lchg').onclick=()=>$('#cfgb').click();
 $('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-les]');if(!b)return;startLes(+b.dataset.les)});
 function startLes(i){
  les=i;lrun={n:0,ok:0};tq=null;$('#tfb').innerHTML='';clearTimeout(armT);clearTimeout(nextT);
@@ -987,22 +1010,27 @@ $('#tref').onclick=()=>{const s=tsel>=0?STR[tsel]:null;ac();stopAll();const t=ct
 function renderAll(){renderLib();renderLearn();renderT();renderStrs();renderLes()}
 function renderCfg(){
  const pr=(id,v)=>document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
- pr('#c-theme',cfgS.theme);pr('#c-lat',lat?1:0);pr('#c-left',cfgS.left);pr('#c-big',cfgS.big);
- $('#c-gm').innerHTML=GM.map((M,i)=>`<button data-v="${i}" aria-pressed="${i===cfgS.g}">${gsvg(i,i===cfgS.g?cfgS.f:0,'gmini')}<b>${M.n}</b><small>${M.d}</small></button>`).join('');
- $('#c-fin').innerHTML=GM[cfgS.g].fin.map((F,j)=>`<button data-v="${j}" aria-pressed="${j===cfgS.f}"><i style="background:${F.burst?'radial-gradient('+F.burst.join(',')+')':F.body}"></i>${F.n}</button>`).join('');
+ pr('#c-lat',lat?1:0);pr('#c-left',cfgS.left);pr('#c-big',cfgS.big);
+ $('#c-sty').innerHTML=STY.map((x,i)=>`<button data-v="${x.id}" aria-pressed="${x.id===cfgS.style}"><span class="pv">${neck(i,{w:240,frets:4})}</span><span class="tx"><b style="font-family:'${x.font}'">${x.n}</b><small>${x.d}</small></span></button>`).join('');
  $('#c-vol').value=cfgS.vol;
 }
-$('#cfgb').onclick=()=>{renderCfg();$('#cfg').showModal()};
+$('#cfgb').onclick=()=>{renderCfg();$('#cfg').showModal();$('#cfg .in').focus()};
 $('#c-ok').onclick=()=>$('#cfg').close();
 $('#cfg').addEventListener('click',e=>{
  if(e.target===$('#cfg')){$('#cfg').close();return}
  const b=e.target.closest('button[data-v]');if(!b)return;const g=b.closest('[id]').id,v=b.dataset.v;
- if(g==='c-theme')cfgS.theme=v;else if(g==='c-gm'){cfgS.g=+v;cfgS.f=0}else if(g==='c-fin')cfgS.f=+v;else if(g==='c-left')cfgS.left=+v;else if(g==='c-big')cfgS.big=+v;
+ if(g==='c-sty')cfgS.style=v;else if(g==='c-left')cfgS.left=+v;else if(g==='c-big')cfgS.big=+v;
  else if(g==='c-lat'){lat=v==='1';try{localStorage.setItem('og-lat',lat?'1':'0')}catch(e){}renderAll()}
  applyCfg();renderCfg();
 });
 $('#c-vol').oninput=e=>{cfgS.vol=+e.target.value;applyCfg()};
 $('#c-vol').onchange=()=>{if(typeof ac==='function'){ac();stopAll();note(57,ctx.currentTime+.03,.6)}};
+/* Instalación y modo sin conexión */
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#c-inst').hidden=false});
+$('#c-instb').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('#c-inst').hidden=true};
+if(/iphone|ipad|ipod/i.test(navigator.userAgent||'')&&!navigator.standalone)$('#c-ios').hidden=false;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.target;if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
  clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();
@@ -1012,10 +1040,14 @@ function route(){
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
  window.scrollTo(0,0);
+ if(lprogReady){drawNecks();if(v==='lecciones')renderLes()}
  if(v!=='tocar'&&mstate!=='off')mstate='idle';
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
 }
 addEventListener('hashchange',route);
+document.querySelectorAll('.band,.tband').forEach(b=>b.insertAdjacentHTML('beforeend','<div class="fbstrip"></div>'));
+lprogReady=true;
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{drawNecks();renderLes()},150)});
 applyCfg();renderLv();renderAll();renderModes();idle();route();
 }
 </script>

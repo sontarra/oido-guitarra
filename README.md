@@ -9,15 +9,23 @@ Web gratuita en español para aprender a sacar acordes de guitarra de oído.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 - **Afinar**: afinador por micrófono, automático o cuerda a cuerda, con sonido de referencia.
-- **Ajustes** (⚙︎): elige tu guitarra (Española, Country, Surf, Rock, Blues) y su acabado, y la app toma sus colores. También tema claro/oscuro, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/o-do-guitarra/ (también en el móvil).
 
 En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono.
 
+## Archivos
+- `index.html`: toda la app (HTML + CSS + JS).
+- `manifest.webmanifest`, `sw.js`, `icons/`: para instalarla como app (PWA) y usarla sin conexión.
+- `fonts.css`, `fonts/`: tipografías alojadas en la propia web.
+- `privacidad.html`: política de privacidad.
+
+Sube siempre **todos** estos archivos y carpetas a GitHub.
+
 ## Técnica
-- Un solo archivo HTML, sin dependencias.
+- La app es un solo archivo HTML, sin dependencias externas.
 - Sonido de guitarra sintetizado (Karplus-Strong).
 - Reconocimiento de acordes: cromagrama del micrófono comparado con varias plantillas por acorde (abierto, cejilla en forma de Mi y de La, teórica), con corrección automática de afinación y pista del bajo.
 
@@ -29,6 +37,9 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - [ ] Probar en el móvil las pestañas nuevas (Lecciones y Afinar)
 - [x] Publicar en GitHub Pages (https, necesario para el micrófono en el móvil)
 - [x] Ajustes de personalización y pestañas abajo en el móvil
-- [x] Rediseño visual estilo app con temas de guitarra (5 modelos, 16 acabados)
+- [x] Rediseño visual: 3 estilos con tipografía propia y detalles de guitarra (el progreso de lecciones se ve como un mástil)
 - [ ] Revisar el rediseño en el móvil
-- [ ] Convertir en PWA (instalable en el móvil)
+- [x] Convertir en PWA (instalable en el móvil y sin conexión)
+- [x] Tipografías alojadas en la web (sin Google Fonts) y página de privacidad
+- [ ] Probar la instalación en Android y en iPhone
+- [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
