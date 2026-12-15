@@ -74,7 +74,7 @@ nav a[aria-current]{background:var(--navact,var(--acc));color:var(--navactink,va
 .lhero h2{font-size:clamp(38px,8vw,60px);margin:2px 0 8px;line-height:1}
 .eyebrow{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--hl)}
 .lsub{margin:0 0 16px;color:var(--bink2);max-width:56ch}
-.lneck{height:74px;border-radius:6px;overflow:hidden;margin:6px 0 10px;box-shadow:0 6px 18px #0005,0 0 0 1px #0004}
+.lneck{max-width:720px;height:74px;border-radius:6px;overflow:hidden;margin:6px 0 10px;box-shadow:0 6px 18px #0005,0 0 0 1px #0004}
 .lneck .nkn{font:700 20px var(--bfont);fill:#fff;opacity:.75;text-anchor:middle}
 .lneck .nkd{font:700 20px var(--bfont);fill:var(--accink);text-anchor:middle}
 .nkc{animation:nkp 1.6s ease-in-out infinite}@keyframes nkp{50%{opacity:.35}}
@@ -119,9 +119,86 @@ html[data-style=rock] :is(.qc,.lc,.opt,.fbbox,.tips){border-radius:8px;backgroun
 html[data-style=rock] button{border-radius:6px}
 html[data-style=rock] .pri{background:linear-gradient(#f6dc8c,#d3a23e 55%,#a8781f);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #5a3a08,0 4px 10px #0007;font-family:var(--hfont);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
 html[data-style=rock] nav a[aria-current]{background:none;color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+
+/* ---------- Listas limpias ---------- */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows>li{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column}.rt b{font-size:17px;line-height:1.3}.rt b span{color:var(--mut);font-weight:400}
+.rt small{color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.segp{display:inline-flex;flex:none;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);padding:3px;gap:2px}
+.segp button{min-height:38px;padding:0 12px;border-radius:999px;box-shadow:none;background:none;font-size:14px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.segp button svg,.playb svg{width:14px;height:14px}
+.segp button.on{background:var(--acc);color:var(--accink)}
+.segp{width:270px}.segp button{flex:1;justify-content:center}
+.playb{border-radius:50%!important}
+@media(max-width:640px){#pairs>li{flex-direction:column;align-items:stretch;gap:8px}.segp{display:flex}.segp button{flex:1;justify-content:center;padding:0 6px}}
+.grp{margin:22px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.acc details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.acc .fm{color:var(--acc);font-weight:600}
+.playb{width:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accink);box-shadow:none;flex:none}
+.accb{padding:0 2px 14px}.accb p{margin:0 0 4px;color:var(--ink);max-width:60ch}
+.steps{gap:0;position:relative}
+.steps li{background:none!important;box-shadow:none!important;border-radius:0;padding:4px 0 18px 52px}
+.steps li::before{top:0;left:0;width:34px;height:34px;color:var(--accink)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.steps li{position:relative}
+.lrows li{gap:12px}
+.lnum{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-family:var(--hfont);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--mut)}
+.lrows li.done .lnum{background:var(--acc);color:var(--accink);box-shadow:none}
+.lrows li:not(.lock):not(.done) .lnum{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.lrows .stars{color:var(--acc);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.lrows li.lock{opacity:.5}.lrows li.lock .stars{display:none}
+.lrows button{min-height:40px;padding:0 14px;flex:none}
+@media(max-width:640px){.lrows .stars{display:none}.lrows li.done .stars{display:inline;font-size:12px}}
+html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:none}
+
+/* ---------- Unidades y tarjetas de lección ---------- */
+.units{border-top:1px solid var(--line);margin-top:4px}
+.unit{border-bottom:1px solid var(--line)}
+.unit summary{display:flex;align-items:center;gap:14px;padding:18px 2px;cursor:pointer;list-style:none}
+.unit summary::-webkit-details-marker{display:none}
+.unit summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 6px 4px 4px;transition:transform .2s;flex:none}
+.unit[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.uno{font-family:var(--hfont);font-size:30px;line-height:1;color:var(--acc);width:30px;text-align:center;flex:none}
+.uprog{width:90px;height:5px;border-radius:3px;background:var(--line);overflow:hidden;flex:none}.uprog i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.ucount{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;width:34px;text-align:right;flex:none}
+.ulock summary{opacity:.55}
+.unit .lgrid{padding:2px 0 22px;margin-top:0}
+.lc{padding:16px 16px 14px;gap:8px;position:relative;transition:transform .15s}
+@media(hover:hover){.lc:not(.lock):hover{transform:translateY(-3px)}}
+.lc.cur{outline:2px solid var(--acc);outline-offset:3px}
+.lctop{display:flex;justify-content:space-between;align-items:center}
+.lnum{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-family:var(--hfont);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--mut)}
+.lc.done .lnum{background:var(--acc);color:var(--accink);box-shadow:none}
+.lc.cur .lnum{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.lc .stars{font-size:16px;letter-spacing:1px}
+.lc.lock .stars{visibility:hidden}
+.chips2{display:flex;flex-wrap:wrap;gap:5px}
+.chips2 span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 11%,transparent)}
+.chips2 .tag{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut);font-weight:500}
+.lc button{margin-top:6px;align-self:flex-start;min-width:120px}
+.lc.lock button{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+.lunit{margin:0;font-size:15px}.lnext{margin:2px 0 8px;color:var(--bink2);font-size:15px}.lcount{margin:10px 0 0;font-size:14px;color:var(--bink2)}
+.tops.nod .opt{padding:22px 14px}.tops.nod .opt b{font-size:38px}
+@media(max-width:640px){.uprog{width:44px}.unit summary .rt small{display:none}.unit summary{gap:10px}}
+/* ---------- Detalles generales ---------- */
+.view.on{animation:vin .28s ease both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.learn h3::after,.lhero h2::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--acc);margin-top:10px}
+.lhero h2::after{background:var(--hl)}
+.top{border-bottom:1px solid color-mix(in srgb,var(--hl) 22%,transparent)}
+.top h1{display:flex;align-items:center;gap:10px;letter-spacing:.01em}
+.top h1 img{width:28px;height:28px;border-radius:7px;box-shadow:0 2px 6px #0006}
+.score{gap:8px}.score span{background:var(--bpanel);padding:8px 14px;border-radius:14px;min-width:84px}
+.score b{font-family:var(--hfont)}
+.lead,.lsub{text-wrap:pretty}h2,h3,h4{text-wrap:balance}
 </style>
 <header class="top"><div class="wrap">
-<h1>Oído de <span>guitarra</span></h1>
+<h1><img src="icons/icon-192.png" alt="">Oído de <span>guitarra</span></h1>
 <nav><a href="#lecciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span>Lecciones</span></a><a href="#tocar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tocar</span></a><a href="#entrena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v6H5a1 1 0 0 1-1-1zM20 15h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>Entrena</span></a><a href="#acordes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#aprende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Aprende</span></a><a href="#afinar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinar</span></a></nav>
 <button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
@@ -197,10 +274,10 @@ html[data-style=rock] nav a[aria-current]{background:none;color:var(--acc);box-s
 
 <h3>Compara de oído</h3>
 <p class="lead">Escucha cada pareja varias veces sobre la misma tónica. Fíjate en qué cambia, no en el nombre.</p>
-<div class="cmp" id="pairs"></div>
+<ul class="rows" id="pairs"></ul>
 
 <h3>Todos los tipos de acorde</h3>
-<p class="lead">Cada botón toca el acorde sobre una tónica al azar, para que aprendas el color y no la altura.</p>
+<p class="lead">El botón ▶ toca el acorde sobre una tónica al azar, para que aprendas el color y no la altura. Toca el nombre para ver cómo suena.</p>
 <div id="qcards"></div>
 </div></section>
 
@@ -224,7 +301,7 @@ html[data-style=rock] nav a[aria-current]{background:none;color:var(--acc);box-s
 <div class="row"><button class="pri" id="lgo">Continuar</button><button id="lchg">Cambiar estilo</button></div>
 </div>
 </div></div>
-<div class="wrap learn"><div class="lgrid" id="lgrid"></div></div>
+<div class="wrap learn"><div class="units" id="lgrid"></div></div>
 </section>
 
 
@@ -446,7 +523,7 @@ function neck(si,o){
  }
  if(o.prog){
   o.prog.forEach((p,i)=>{const n=i+1;if(n>nf)return;const c=(fx(n-1)+fx(n))/2;
-   s+=`<text x="${c}" y="22" class="nkn">${n}</text>`;
+   s+=`<text x="${c}" y="22" class="nkn">${o.lab?o.lab[i]:n}</text>`;
    if(p==='done')s+=`<circle cx="${c}" cy="${H/2+8}" r="17" fill="var(--acc)" stroke="#0005" stroke-width="2"/><text x="${c}" y="${H/2+14}" class="nkd">✓</text>`;
    else if(p==='cur')s+=`<circle cx="${c}" cy="${H/2+8}" r="17" fill="none" stroke="var(--acc)" stroke-width="5" class="nkc"/>`;
    else s+=`<circle cx="${c}" cy="${H/2+8}" r="5" fill="#fff" opacity=".25"/>`;});
@@ -579,7 +656,8 @@ $('#bnotes').onclick=()=>playSeq([voicing(lib.r,lib.q)],0,'slow');
 /* ---------- Aprende ---------- */
 const PAIRS=[['maj','min','La diferencia es una sola nota: la tercera.'],['7','maj7','Las dos tienen séptima; la de dominante "tira", la mayor "flota".'],['min','m7','La séptima menor suaviza el acorde menor.'],['sus2','sus4','Sin tercera: el sus4 tiene más tensión.'],['dim','aug','Las dos tríadas inestables: una se encoge, la otra se estira.'],['maj','add9','La novena añade brillo sin cambiar el carácter.'],['7','9','El 9 es un 7 con más color.'],['m7b5','dim7','Dos tipos de disminuido: el dim7 es aún más tenso.']];
 let pr=9;
-$('#pairs').innerHTML=PAIRS.map(([a,b,t],i)=>`<div class="qc"><h4>${QI[a].n} vs ${QI[b].n.toLowerCase()}</h4><p>${t}</p><div class="row"><button data-p="${i}" data-w="a">${QI[a].n}</button><button data-p="${i}" data-w="b">${QI[b].n}</button><button class="pri" data-p="${i}" data-w="ab">Los dos</button></div></div>`).join('');
+const sn=q=>q==='maj'?'Mayor':q==='min'?'Menor':QI[q].sym;
+$('#pairs').innerHTML=PAIRS.map(([a,b,t],i)=>`<li><div class="rt"><b>${QI[a].n} <span>vs</span> ${QI[b].n.toLowerCase()}</b><small>${t}</small></div><div class="segp" role="group" aria-label="Escuchar"><button data-p="${i}" data-w="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>${sn(a)}</button><button data-p="${i}" data-w="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>${sn(b)}</button><button data-p="${i}" data-w="ab" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Los dos</button></div></li>`).join('');
 $('#pairs').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const [qa,qb]=PAIRS[+b.dataset.p],w=b.dataset.w;
@@ -588,10 +666,10 @@ $('#pairs').addEventListener('click',e=>{
 });
 function renderLearn(){
  const groups=[...new Set(Q.map(q=>q.g))];
- $('#qcards').innerHTML=groups.map(g=>`<h3>${g}</h3><div class="grid">${Q.filter(q=>q.g===g).map(q=>`<div class="qc"><h4>${q.n} <span class="hint">(${nm(0)}${q.sym})</span></h4><span class="fm">${q.f}</span><p>${q.feel}</p><div class="row"><button class="pri" data-q="${q.id}">Escuchar</button><span class="hint" data-l="${q.id}"></span></div></div>`).join('')}</div>`).join('');
+ $('#qcards').innerHTML=groups.map(g=>`<h4 class="grp">${g}</h4><div class="acc">${Q.filter(q=>q.g===g).map(q=>`<details><summary><span class="rt"><b>${q.n} <span class="hint">${nm(0)}${q.sym}</span></b><small class="fm">${q.f}</small></span><button class="playb" data-q="${q.id}" aria-label="Escuchar ${q.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></summary><div class="accb"><p>${q.feel}</p><p class="hint" data-l="${q.id}"></p></div></details>`).join('')}</div>`).join('');
 }
 $('#qcards').addEventListener('click',e=>{
- const b=e.target.closest('button[data-q]');if(!b)return;
+ const b=e.target.closest('button[data-q]');if(!b)return;e.preventDefault();
  const r=Math.floor(Math.random()*12);
  playSeq([voicing(r,b.dataset.q)],0);
  const l=document.querySelector(`[data-l="${b.dataset.q}"]`);if(l)l.textContent='Ha sonado '+cn(r,b.dataset.q);
@@ -832,7 +910,7 @@ function renderT(){
  if(!barEls.length)buildBars();
  renderLv();
  if(!tq){$('#tops').innerHTML='';return}
- if(tq.opts)$('#tops').innerHTML=`<div class="tops">${tq.opts.map((c,i)=>`<div class="opt" data-i="${i}"><b>${cn(c.r,c.q)}</b>${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div>`).join('')}</div>`;
+ if(tq.opts)$('#tops').innerHTML=`<div class="tops${tq.nodia?' nod':''}">${tq.opts.map((c,i)=>`<div class="opt" data-i="${i}"><b>${cn(c.r,c.q)}</b>${tq.nodia?'':dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div>`).join('')}</div>`;
  else if(tq.k!=null)$('#tops').innerHTML=`<p class="keyline">Tonalidad: ${nm(tq.k)} mayor. Primero suena el I (${cn(tq.k,'maj')}) y luego el acorde que tienes que buscar.</p>`;
  else $('#tops').innerHTML=`<p class="keyline">Puede ser cualquier acorde mayor o menor. Pista: busca primero el bajo.</p>`;
 }
@@ -898,37 +976,73 @@ $('#tnext').onclick=newT;
 
 
 /* ---------- Lecciones ---------- */
-const LES=[
- {n:'Primeros acordes',d:'Dos acordes muy distintos para empezar.',c:['4:maj','9:maj'],o:2},
- {n:'Entra el Re',d:'Tres acordes mayores abiertos.',c:['2:maj','4:maj','9:maj'],o:3},
- {n:'Primeros menores',d:'Dos acordes menores abiertos.',c:['9:min','4:min','2:min'],o:2},
- {n:'¿Mayor o menor?',d:'El mismo acorde en mayor y en menor: fíjate en el color.',c:['9:maj','9:min','4:maj','4:min','2:maj','2:min'],pair:1},
- {n:'Do y Sol',d:'Los dos acordes que más se usan en canciones.',c:['0:maj','7:maj','2:maj'],o:2},
- {n:'Los cinco abiertos',d:'Do, La, Sol, Mi y Re mayor.',c:['0:maj','9:maj','7:maj','4:maj','2:maj'],o:3},
- {n:'Mayores y menores',d:'Todos los acordes abiertos básicos.',c:['0:maj','2:maj','4:maj','7:maj','9:maj','9:min','4:min','2:min'],o:4},
- {n:'Una canción en Sol',d:'Sol, Do, Re y Mim: la base de cientos de canciones.',c:['7:maj','0:maj','2:maj','4:min'],o:4},
- {n:'Séptimas',d:'El acorde mayor contra su séptima: escucha el picante.',c:['4:7','9:7','2:7','7:7','4:maj','9:maj','2:maj','7:maj'],pair:2},
- {n:'Primera cejilla',d:'Fa y Sim mezclados con acordes abiertos.',c:['5:maj','11:min','0:maj','7:maj','9:min'],o:4},
- {n:'Cejillas',d:'Fa, Sib, Si, Sim, Fa#m y Do#m.',c:['5:maj','10:maj','11:maj','11:min','6:min','1:min'],o:4},
- {n:'Todo mezclado',d:'Cualquier acorde mayor o menor, entre 6 opciones.',c:'MM',o:6},
- {n:'Sin pistas',d:'Cualquier acorde mayor o menor, sin opciones. El examen final.',c:'MM'}
+const UNITS=[
+ {n:'Primeros acordes mayores',d:'Mi, La y Re: tres acordes abiertos que suenan muy distintos.',les:[
+  {n:'Mi y La',d:'Dos acordes muy distintos para empezar.',c:['4:maj','9:maj'],o:2},
+  {n:'Re y La',d:'El Re suena más agudo y brillante.',c:['2:maj','9:maj'],o:2},
+  {n:'Mi y Re',d:'El Mi es el más grave de los tres.',c:['4:maj','2:maj'],o:2},
+  {n:'Mi, La y Re',d:'Los tres juntos, con tres opciones.',c:['4:maj','9:maj','2:maj'],o:3},
+  {n:'Sin mirar los diagramas',d:'Las mismas opciones, pero solo con el nombre.',c:['4:maj','9:maj','2:maj'],o:3,nodia:1}]},
+ {n:'Acordes menores',d:'El color oscuro: La menor, Mi menor y Re menor.',les:[
+  {n:'La menor y Mi menor',d:'Dos menores abiertos.',c:['9:min','4:min'],o:2},
+  {n:'La menor y Re menor',d:'El Rem es el más agudo.',c:['9:min','2:min'],o:2},
+  {n:'Tres menores',d:'Lam, Mim y Rem juntos.',c:['9:min','4:min','2:min'],o:3},
+  {n:'¿La o La menor?',d:'Mismo bajo, distinto color: solo cambia una nota.',c:['9:maj','9:min'],pair:1},
+  {n:'¿Mayor o menor?',d:'La misma pregunta con La, Mi y Re.',c:['9:maj','9:min','4:maj','4:min','2:maj','2:min'],pair:1}]},
+ {n:'Do y Sol',d:'Los acordes más usados en canciones.',les:[
+  {n:'Do y Sol',d:'Dos acordes imprescindibles.',c:['0:maj','7:maj'],o:2},
+  {n:'Do, Sol y Re',d:'El trío de muchas canciones.',c:['0:maj','7:maj','2:maj'],o:3},
+  {n:'¿Sol o Mi menor?',d:'Comparten dos notas: escucha el bajo.',c:['7:maj','4:min'],o:2},
+  {n:'Los cinco abiertos',d:'Do, La, Sol, Mi y Re, con tres opciones.',c:['0:maj','9:maj','7:maj','4:maj','2:maj'],o:3},
+  {n:'Mayores y menores',d:'Todos los abiertos básicos, con cuatro opciones.',c:['0:maj','2:maj','4:maj','7:maj','9:maj','9:min','4:min','2:min'],o:4}]},
+ {n:'Acordes que van juntos',d:'Tonalidades: los acordes que aparecen juntos en las canciones.',les:[
+  {n:'Canción en Sol',d:'Sol, Do y Re.',c:['7:maj','0:maj','2:maj'],o:3},
+  {n:'Sol con Mi menor',d:'Sol, Do, Re y Mim: cientos de canciones.',c:['7:maj','0:maj','2:maj','4:min'],o:4},
+  {n:'Canción en Do',d:'Do, Sol, Lam y Mim.',c:['0:maj','7:maj','9:min','4:min'],o:4},
+  {n:'Canción en Re',d:'Re, Sol, La y Mim.',c:['2:maj','7:maj','9:maj','4:min'],o:4},
+  {n:'Canción en La, sin diagramas',d:'La, Re y Mi, solo con el nombre.',c:['9:maj','2:maj','4:maj'],o:3,nodia:1}]},
+ {n:'Séptimas',d:'El picante del blues: el acorde mayor contra su séptima.',les:[
+  {n:'¿Mi o Mi7?',d:'Escucha la nota que "tira" hacia otro acorde.',c:['4:maj','4:7'],pair:2},
+  {n:'La o La7, Re o Re7',d:'La misma idea con otros dos acordes.',c:['9:maj','9:7','2:maj','2:7'],pair:2},
+  {n:'Sol o Sol7, Do o Do7',d:'Ahora con Sol y Do.',c:['7:maj','7:7','0:maj','0:7'],pair:2},
+  {n:'Séptimas entre sí',d:'Mi7, La7, Re7, Sol7 y Do7.',c:['4:7','9:7','2:7','7:7','0:7'],o:3},
+  {n:'Mayor, menor o séptima',d:'Tres colores sobre el mismo bajo.',c:['9:maj','9:min','9:7','4:maj','4:min','4:7','2:maj','2:min','2:7'],pair:3}]},
+ {n:'Cejillas',d:'Fa, Si menor y compañía: los acordes con cejilla.',les:[
+  {n:'Fa y Do',d:'Tu primera cejilla.',c:['5:maj','0:maj'],o:2},
+  {n:'Fa con amigos',d:'Fa, Do, Sol y Lam.',c:['5:maj','0:maj','7:maj','9:min'],o:4},
+  {n:'Si menor',d:'Sim, Re, Sol y La.',c:['11:min','2:maj','7:maj','9:maj'],o:4},
+  {n:'Fa# menor y Do# menor',d:'Con La y Mi como referencia.',c:['6:min','1:min','9:maj','4:maj'],o:4},
+  {n:'Cejillas mayores',d:'Fa, Sib, Si y Sol.',c:['5:maj','10:maj','11:maj','7:maj'],o:4},
+  {n:'Todas las cejillas',d:'Fa, Sib, Si, Sim, Fa#m y Do#m.',c:['5:maj','10:maj','11:maj','11:min','6:min','1:min'],o:4}]},
+ {n:'Maestría',d:'Cualquier acorde mayor o menor, cada vez con menos ayuda.',les:[
+  {n:'Mezcla con 4 opciones',d:'Los 24 mayores y menores.',c:'MM',o:4},
+  {n:'Mezcla con 6 opciones',d:'Más opciones entre las que elegir.',c:'MM',o:6},
+  {n:'6 opciones sin diagramas',d:'Solo los nombres.',c:'MM',o:6,nodia:1},
+  {n:'Sin pistas',d:'Sin opciones: el examen final.',c:'MM'}]}
 ];
+const LES=[];UNITS.forEach((U,u)=>U.les.forEach(L=>{L.u=u;LES.push(L)}));
 const LN=10;
 let les=null,lrun=null,lprog={};
-try{lprog=JSON.parse(localStorage.getItem('og-lec')||'{}')}catch(e){}
-const lsave=()=>{try{localStorage.setItem('og-lec',JSON.stringify(lprog))}catch(e){}};
+try{lprog=JSON.parse(localStorage.getItem('og-lec2')||'{}')}catch(e){}
+const lsave=()=>{try{localStorage.setItem('og-lec2',JSON.stringify(lprog))}catch(e){}};
 const lchords=L=>L.c==='MM'?MM:L.c.map(k=>{const[r,q]=k.split(':');return{r:+r,q}});
 const lopen=i=>i===0||(lprog[i-1]||0)>=1;
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const curLes=()=>{const i=LES.findIndex((_,k)=>lopen(k)&&!(lprog[k]>=1));return i<0?LES.length-1:i};
+let lOpenU=null;
 function renderLes(){
- const done=LES.filter((_,i)=>(lprog[i]||0)>=1).length;
- $('#lgo').textContent=done?'Continuar':'Empezar la lección 1';
- $('#lsum').innerHTML=`<p><b>${done} de ${LES.length}</b> lecciones superadas</p><div class="lbar"><i style="width:${100*done/LES.length}%"></i></div>`;
- {const e=$('#lneck'),st=LES.map((_,k)=>(lprog[k]||0)>=1?'done':lopen(k)?'cur':'lock');const w=e.clientWidth||360,hh=e.clientHeight||74;e.innerHTML=neck(STY.findIndex(x=>x.id===cfgS.style),{w:w/hh*120,frets:LES.length,prog:st})}
- $('#lgrid').innerHTML=LES.map((L,i)=>{const op=lopen(i),st=lprog[i]||0,ch=L.c==='MM'?'Los 24 mayores y menores':lchords(L).map(c=>cn(c.r,c.q)).join(' · ');
-  return `<div class="lc${op?'':' lock'}"><span class="ln">Lección ${i+1}${op?'':' · bloqueada'}</span><h4>${L.n}</h4><p>${L.d}</p><p class="lch">${ch}</p><div class="stars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><div class="row"><button class="${op?'pri':''}" data-les="${i}" ${op?'':'disabled'}>${st?'Repetir':'Empezar'}</button></div></div>`}).join('');
+ const done=LES.filter((_,i)=>(lprog[i]||0)>=1).length,ci=curLes(),CU=LES[ci].u,U=UNITS[CU];
+ if(lOpenU==null)lOpenU=CU;
+ $('#lgo').textContent=done?'Continuar con la lección '+(ci+1):'Empezar la lección 1';
+ $('#lsum').innerHTML=`<p class="lunit">Unidad ${CU+1} de ${UNITS.length} · <b>${U.n}</b></p><p class="lnext">Siguiente: lección ${ci+1}, ${LES[ci].n}</p><p class="lcount"><b>${done}</b> de ${LES.length} lecciones superadas</p>`;
+ {const e=$('#lneck'),idx=LES.map((L,k)=>k).filter(k=>LES[k].u===CU),st=idx.map(k=>(lprog[k]||0)>=1?'done':lopen(k)?'cur':'lock');const w=e.clientWidth||360,hh=e.clientHeight||74;e.innerHTML=neck(STY.findIndex(x=>x.id===cfgS.style),{w:w/hh*120,frets:Math.max(5,idx.length),prog:st,lab:idx.map(k=>k+1)})}
+ $('#lgrid').innerHTML=UNITS.map((U,u)=>{
+  const idx=LES.map((L,k)=>k).filter(k=>LES[k].u===u),dn=idx.filter(k=>(lprog[k]||0)>=1).length,uo=lopen(idx[0]);
+  return `<details class="unit${uo?'':' ulock'}" data-u="${u}" ${u===lOpenU?'open':''}><summary><span class="uno">${u+1}</span><span class="rt"><b>${U.n}</b><small>${U.d}</small></span><span class="uprog"><i style="width:${100*dn/idx.length}%"></i></span><span class="ucount">${dn}/${idx.length}</span></summary><div class="lgrid">${idx.map(i=>{const L=LES[i],op=lopen(i),st=lprog[i]||0,ch=L.c==='MM'?['Los 24 mayores y menores']:lchords(L).map(c=>cn(c.r,c.q));
+   return `<div class="lc${op?'':' lock'}${st?' done':''}${i===ci?' cur':''}"><div class="lctop"><span class="lnum">${i+1}</span><span class="stars" aria-label="${st} de 3 estrellas">${starTxt(st)}</span></div><h4>${L.n}</h4><p>${L.d}</p><div class="chips2">${ch.map(x=>`<span>${x}</span>`).join('')}${L.nodia?'<span class="tag">sin diagramas</span>':''}</div><button class="${op&&!st?'pri':''}" data-les="${i}" ${op?'':'disabled'}>${op?(st?'Repetir':'Empezar'):'Bloqueada'}</button></div>`}).join('')}</div></details>`}).join('');
 }
-$('#lgo').onclick=()=>{let i=LES.findIndex((_,k)=>lopen(k)&&!(lprog[k]>=1));if(i<0)i=LES.length-1;startLes(i)};
+$('#lgo').onclick=()=>startLes(curLes());
+$('#lgrid').addEventListener('toggle',e=>{if(e.target.open){lOpenU=+e.target.dataset.u;document.querySelectorAll('#lgrid details.unit').forEach(d=>{if(d!==e.target)d.open=false})}},true);
 $('#lchg').onclick=()=>$('#cfgb').click();
 $('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-les]');if(!b)return;startLes(+b.dataset.les)});
 function startLes(i){
@@ -937,12 +1051,11 @@ function startLes(i){
  if(mic)newT();else setStat('Lección '+(i+1)+': '+LES[i].n,'Pulsa "Activar micrófono y empezar".');
 }
 function lesQ(){
- const L=LES[les],all=lchords(L),t=pick(all);
- if(L.pair===1)return{opts:[{r:t.r,q:'maj'},{r:t.r,q:'min'}],target:t};
- if(L.pair===2){const o=[{r:t.r,q:'maj'},{r:t.r,q:'7'}];return{opts:o,target:t}}
+ const L=LES[les],all=lchords(L),t=pick(all),nd=!!L.nodia;
+ if(L.pair)return{opts:(L.pair===1?['maj','min']:L.pair===2?['maj','7']:['maj','min','7']).map(q=>({r:t.r,q})),target:t,nodia:nd};
  if(!L.o)return{target:t,pool:all};
  const rest=all.filter(c=>!same(c,t)).sort(()=>Math.random()-.5).slice(0,L.o-1);
- return{opts:[t,...rest].sort((a,b)=>a.r-b.r||a.q.localeCompare(b.q)),target:t};
+ return{opts:[t,...rest].sort((a,b)=>a.r-b.r||a.q.localeCompare(b.q)),target:t,nodia:nd};
 }
 function lesEnd(){
  const ok=lrun.ok,st=ok>=10?3:ok>=9?2:ok>=8?1:0,prev=lprog[les]||0;
@@ -1033,7 +1146,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent||'')&&!navigator.standalone)$('#
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.target;if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
- clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();
+ clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();
 };
 function route(){
  const h=(location.hash||'#lecciones').slice(1),v=['acordes','aprende','lecciones','entrena','tocar','afinar'].includes(h)?h:'lecciones';

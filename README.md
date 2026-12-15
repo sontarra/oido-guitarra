@@ -5,7 +5,7 @@ Web gratuita en español para aprender a sacar acordes de guitarra de oído.
 ## Qué tiene
 - **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
-- **Lecciones**: 13 lecciones con micrófono, de Mi y La hasta cejillas y "sin pistas". Se desbloquean acertando 8 de 10; progreso y estrellas guardados en el navegador.
+- **Lecciones**: 35 lecciones con micrófono en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría), con saltos de dificultad pequeños. Se desbloquean acertando 8 de 10; el progreso de la unidad se ve en un mástil.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 - **Afinar**: afinador por micrófono, automático o cuerda a cuerda, con sonido de referencia.
@@ -41,5 +41,7 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [ ] Revisar el rediseño en el móvil
 - [x] Convertir en PWA (instalable en el móvil y sin conexión)
 - [x] Tipografías alojadas en la web (sin Google Fonts) y página de privacidad
+- [x] Interfaz más limpia: listas y desplegables en Aprende y Lecciones en lugar de cajas
+- [x] 35 lecciones en 7 unidades, tarjetas de lección y detalles de diseño
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
