@@ -702,7 +702,7 @@ html[data-style=vintage]{--dot:#1f1d1a;--dotink:#f3ebdb}
 .lsub2{color:var(--bink2);max-width:62ch;margin:0 0 14px}
 .lband .row button:not(.pri){background:var(--bpanel);color:var(--bink);box-shadow:none}
 .ebm{font-size:18px;font-weight:700;margin:14px 0 10px}.ebm.y{color:var(--ok)}.ebm.n{color:var(--bad)}
-.lneckS{max-width:430px;margin:0 auto}.lneckS svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.lneckS{max-width:560px;margin:0 auto}.lneckS svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .sneckw:has(.lneckS){overflow:visible;margin:0;padding:4px 0 8px}
 .scn.lnv .nd text{font-size:17px}.scn.lnv .fn{font-size:15px}
 .scn.lnv.tmode .nd.rt circle,.scn.lnv.tmode .nd.bl circle{fill:var(--dot,#f7eddd)}.scn.lnv.tmode .nd.rt text,.scn.lnv.tmode .nd.bl text{fill:var(--dotink,#1c1a17)}
@@ -1568,24 +1568,23 @@ function stepA(){
  if(LS.c==='e')drawLNeck('#lneckA');
 }
 function drawLNeck(sel,tm){const L=curL();$(sel).innerHTML=lnNeck(SCI[L.sc],L.r,lesCells(L),tm)}
-/* Mástil vertical de lección: solo los trastes de la posición, notas grandes para tocarlas en el móvil */
+/* Mástil de lección: horizontal como en Escalas, pero solo con los trastes de la posición para que las notas se vean grandes en el móvil */
 function lnNeck(s,r,cells,tm){
  const S=STY.find(x=>x.id===cfgS.style)||STY[0],L=!!cfgS.left,fr=cells.map(c=>c[1]),lo=Math.min(...fr),hi=Math.max(...fr);
  const op=lo===0,fa=Math.max(1,lo),fb=Math.min(NF,Math.max(hi,fa+3)),n=fb-fa+1;
- const SPc=64,RH=82,OH=op?70:0,x0=L?44:58,W=x0+5*SPc+(L?72:44),y0=18+OH,H=y0+n*RH+16,xs=st=>x0+(L?5-st:st)*SPc,yf=f=>y0+(f-fa+.5)*RH,id='ln'+(++nkid);
- let o=`<svg viewBox="0 0 ${W} ${H}" class="scn lnv${tm?' tmode':''}" role="img" aria-label="${s.n} de ${nm(r)}, trastes ${lo} a ${hi}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${S.wood[0]}"/><stop offset="1" stop-color="${S.wood[1]}"/></linearGradient></defs>`;
- const bx=x0-26,bw=5*SPc+52;
- o+=`<rect x="${bx}" y="${y0}" width="${bw}" height="${n*RH}" rx="4" fill="url(#${id})"/>`;
- o+=op?`<rect x="${bx}" y="${y0-8}" width="${bw}" height="9" rx="2" fill="#efe6cf"/>`:`<rect x="${bx}" y="${y0-2}" width="${bw}" height="4" fill="${S.frets}"/>`;
- const inl=[3,5,7,9,12,15,17],dc=S.id==='vintage'?'#151210':'#e9e1cf',xm=x0+2.5*SPc,fnx=L?W-20:22;
- for(let f=fa;f<=fb;f++){const cy=yf(f),yb=y0+(f-fa+1)*RH;
-  if(inl.includes(f)){if(f===12)o+=`<circle cx="${xm-SPc}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/><circle cx="${xm+SPc}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/>`;else o+=`<circle cx="${xm}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/>`}
-  o+=`<text x="${fnx}" y="${cy+5}" class="fn">${f}</text>`;
-  o+=`<rect x="${bx}" y="${yb-2}" width="${bw}" height="4" fill="${S.frets}"/><rect x="${bx}" y="${yb-2}" width="${bw}" height="1.3" fill="#fff" opacity=".5"/>`}
- for(let st=0;st<6;st++){const w=3.6-st*.45;o+=`<rect x="${xs(st)-w/2}" y="${op?6:y0}" width="${w}" height="${H-16-(op?6:y0)}" fill="${st<3?'#cfc8ba':'#e4e6e8'}" opacity=".95"/>`}
- if(op)o+=`<text x="${fnx}" y="${18+OH/2+5}" class="fn">0</text>`;
- for(const[st,f]of cells){const pc=((OPEN[st]+f-r)%12+12)%12,cx=xs(st),cy=f===0?18+OH/2-4:yf(f),t=nm((r+pc)%12);
-  o+=`<g class="nd${pc===0?' rt':''}${pc===s.blue?' bl':''}" data-k="${st}-${f}" data-pc="${(r+pc)%12}"><circle class="halo" cx="${cx}" cy="${cy}" r="25"/><circle cx="${cx}" cy="${cy}" r="25"/><text x="${cx}" y="${cy+6}"${t.length>2?' style="font-size:14px"':''}>${t}</text></g>`}
+ const CW=76,RS=54,OC=op?60:0,xa=16+OC,W=xa+n*CW+16,y0=34,y1=y0+5*RS,H=y1+52,X=x=>L?W-x:x,ys=st=>y1-st*RS,xf=f=>xa+(f-fa+.5)*CW,id='ln'+(++nkid);
+ let o=`<svg viewBox="0 0 ${W} ${H}" class="scn lnv${tm?' tmode':''}" role="img" aria-label="${s.n} de ${nm(r)}, trastes ${lo} a ${hi}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.wood[0]}"/><stop offset="1" stop-color="${S.wood[1]}"/></linearGradient></defs>`;
+ const nw=n*CW;o+=`<rect x="${Math.min(X(xa),X(xa+nw))}" y="${y0-22}" width="${nw}" height="${y1-y0+44}" rx="4" fill="url(#${id})"/>`;
+ o+=op?`<rect x="${L?X(xa):X(xa)-9}" y="${y0-22}" width="9" height="${y1-y0+44}" fill="#efe6cf"/>`:`<rect x="${X(xa)-2}" y="${y0-22}" width="4" height="${y1-y0+44}" fill="${S.frets}"/>`;
+ const inl=[3,5,7,9,12,15,17],dc=S.id==='vintage'?'#151210':'#e9e1cf',ym=(y0+y1)/2;
+ for(let f=fa;f<=fb;f++){const cx=X(xf(f)),xb=X(xa+(f-fa+1)*CW);
+  if(inl.includes(f)){if(f===12)o+=`<circle cx="${cx}" cy="${ym-RS}" r="8" fill="${dc}" opacity=".5"/><circle cx="${cx}" cy="${ym+RS}" r="8" fill="${dc}" opacity=".5"/>`;else o+=`<circle cx="${cx}" cy="${ym}" r="8" fill="${dc}" opacity=".5"/>`}
+  o+=`<text x="${cx}" y="${H-8}" class="fn">${f}</text>`;
+  o+=`<rect x="${xb-2}" y="${y0-22}" width="4" height="${y1-y0+44}" fill="${S.frets}"/><rect x="${xb-2}" y="${y0-22}" width="1.3" height="${y1-y0+44}" fill="#fff" opacity=".5"/>`}
+ for(let st=0;st<6;st++){const w=3.6-st*.45;o+=`<rect x="${Math.min(X(op?6:xa),X(xa+nw))}" y="${ys(st)-w/2}" width="${nw+(op?xa-6:0)}" height="${w}" fill="${st<3?'#cfc8ba':'#e4e6e8'}" opacity=".95"/>`}
+ if(op)o+=`<text x="${X(xa-OC/2)}" y="${H-8}" class="fn">0</text>`;
+ for(const[st,f]of cells){const pc=((OPEN[st]+f-r)%12+12)%12,cx=X(f===0?xa-OC/2-4:xf(f)),cy=ys(st),t=nm((r+pc)%12);
+  o+=`<g class="nd${pc===0?' rt':''}${pc===s.blue?' bl':''}" data-k="${st}-${f}" data-pc="${(r+pc)%12}"><circle class="halo" cx="${cx}" cy="${cy}" r="24"/><circle cx="${cx}" cy="${cy}" r="24"/><text x="${cx}" y="${cy+6}"${t.length>2?' style="font-size:14px"':''}>${t}</text></g>`}
  return o+'</svg>';
 }
 function lesDemo(sel){
