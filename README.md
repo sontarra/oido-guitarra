@@ -8,7 +8,7 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 ### Oído
 - **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
-- **Lecciones**: 35 lecciones con micrófono en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría), con saltos de dificultad pequeños. Se desbloquean acertando 8 de 10; el progreso de la unidad se ve en un mástil.
+- **Lecciones de acordes**: 35 lecciones en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
@@ -16,6 +16,7 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - 10 escalas: pentatónica menor y mayor, blues, mayor, menor natural, menor armónica, dórica, frigia, lidia y mixolidia.
 - Cada escala en el mástil (17 trastes) en cualquier tónica, con todas sus posiciones, notas o intervalos, y sonido (escala y posición nota a nota).
 - 2 o 3 bases para improvisar por escala (batería, bajo y guitarra sintetizados; shuffle, rock, pop, balada, funk, latino y metal), con tempo ajustable. Mientras suena, el mástil marca las notas del acorde de ese momento.
+- **Lecciones de escalas**: 15 lecciones en 3 unidades (pentatónica menor, más allá de la primera caja, escala mayor). Aprende (mástil y digitación), Escucha (reconocer notas tocando el mástil) y Toca (la app escucha nota a nota y marca cada acierto). Las de improvisación ponen una base y marcan las notas del acorde que suena.
 - **Adivina la escala**: ejercicio de oído en 4 niveles.
 
 ### Afinador
@@ -65,6 +66,8 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Reorganización en 3 secciones: Oído, Escalas y Afinador (20 dic)
 - [x] Sección Escalas con 10 escalas, posiciones, bases para improvisar y ejercicio de oído (20 dic)
 - [x] Afinaciones alternativas y metrónomo (20 dic)
+- [x] Lecciones separadas por cursos (acordes y escalas), todas abiertas, con pantalla propia y 3 pasos (20 dic)
+- [ ] Probar con guitarra el paso Toca de las lecciones de escalas (detección nota a nota)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
