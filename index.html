@@ -904,7 +904,9 @@ function frameChroma(learn){
  }
  // bajo: la nota grave con más apoyo de sus armónicos (el micro del móvil apenas capta la fundamental de las cuerdas graves)
  const amp=t=>{let v=0;for(const[m0,a]of pk){const m=m0-tune;if(Math.abs(m-t)<.35&&a>v)v=a}return v};
- const cand=[];for(const[m0,a]of pk){const m=m0-tune;if(m>38.5&&m<57.5&&a>mx*.05)cand.push([m,a+.8*amp(m+12)+.6*amp(m+19.02)])}
+ const cand=[];for(const[m0,a]of pk){const m=m0-tune;if(m>38.5&&m<57.5&&a>mx*.05)cand.push([m,a+.8*amp(m+12)+.6*amp(m+19.02)]);
+  // fundamental "fantasma": si este pico es la octava o la quinta+octava de una nota más grave, esa nota grave también es candidata
+  if(a>mx*.15)for(const d of[12,19.02]){const v=m-d;if(v>38.5&&amp(v+12)>mx*.1&&amp(v+19.02)>mx*.1)cand.push([v,amp(v)+.8*amp(v+12)+.6*amp(v+19.02)])}}
  if(cand.length){const ms=Math.max(...cand.map(x=>x[1]));const lo=cand.filter(x=>x[1]>.3*ms).sort((x,y)=>x[0]-y[0])[0];fbass=((Math.round(lo[0])%12)+12)%12}
  return c;
 }
@@ -1109,7 +1111,7 @@ $('#tfb').addEventListener('click',e=>{const b=e.target.closest('button[data-lx]
 
 /* ---------- Afinador ---------- */
 const STR=[{m:40,n:'6ª'},{m:45,n:'5ª'},{m:50,n:'4ª'},{m:55,n:'3ª'},{m:59,n:'2ª'},{m:64,n:'1ª'}];
-let tsel=-1,tuRaf=0,tuBuf=null,tuHist=[],tuLast=0,tuM=null,tuT=0,tuR=null,tuE=[],tuS=null;
+let tsel=-1,tuRaf=0,tuBuf=null,tuHist=[],tuLast=0,tuM=null,tuT=0,tuR=null,tuE=[],tuS=null,tuOn=-1e9;
 function renderStrs(){
  $('#strs').innerHTML=`<button data-s="-1" aria-pressed="${tsel<0}">Auto<small>cualquiera</small></button>`+
   STR.map((x,i)=>`<button data-s="${i}" aria-pressed="${tsel===i}">${nm(x.m%12)}<small>${x.n} cuerda</small></button>`).join('');
@@ -1146,23 +1148,46 @@ function pitchOf(b,sr,hint){
  }
  return null;
 }
+/* Corrige errores de octava: comprueba en el espectro si la nota real es la mitad, el doble o el triple */
+const RF={};
+function refineF0(b,sr,f){
+ const N=4096;if(b.length<N)return f;
+ const P=RF.p||(RF.p={re:new Float64Array(N),im:new Float64Array(N),w:Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N)),mag:new Float64Array(N/2)});
+ const o=b.length-N;for(let i=0;i<N;i++){P.re[i]=b[o+i]*P.w[i];P.im[i]=0}
+ fft(P.re,P.im,false);for(let k=0;k<N/2;k++)P.mag[k]=Math.hypot(P.re[k],P.im[k]);
+ const bw=sr/N,A=fr=>{if(fr>sr/2-200)return 0;const c=fr/bw,dw=Math.max(1.2,c*.03);let v=0;for(let k=Math.max(1,Math.floor(c-dw));k<=Math.ceil(c+dw);k++)if(P.mag[k]>v)v=P.mag[k];return v};
+ const S=(c,pred)=>{let s=0;for(let k=1;k<=6;k++)if(pred(k))s+=A(k*c);return s};
+ // ¿es en realidad una octava más grave? (la fundamental grave apenas llega al micro del móvil)
+ for(let it=0;it<2;it++){const c=f/2;if(c<70)break;
+  const odd=S(c,k=>k%2==1),even=S(c,k=>k%2==0);if(odd>.3*even)f=c;else break}
+ // ¿o se ha ido a un subarmónico? (p. ej. la cuerda Mi grave vibrando por simpatía con la Si)
+ for(const m of[3,2]){const c=f*m;if(c>1100)continue;
+  const other=S(f,k=>k%m!=0),shared=S(f,k=>k%m==0);if(other<.45*shared){f=c;break}}
+ return f;
+}
 function tuneStep(b,sr,now){ // devuelve el estado a mostrar, o null si no hay nada nuevo
  // ataque nuevo: la energía de los últimos 10 ms sube mucho respecto a la reciente
  const k=Math.round(sr*.01);let e=0;for(let i=b.length-k;i<b.length;i++)e+=b[i]*b[i];e=Math.sqrt(e/k);
  const prev=tuE.length?Math.min(...tuE):e;tuE.push(e);if(tuE.length>6)tuE.shift();
- if(e>.004&&e>prev*2.2){tuHist=[];tuR=null;tuT=now-1e4;return null} // durante el golpe no medimos
- const f=pitchOf(b,sr,tuM!=null&&now-tuT<500);
+ if(e>.004&&e>prev*2.2){tuHist=[];tuR=null;tuT=now-1e4;tuOn=now;return null} // durante el golpe no medimos
+ let f=pitchOf(b,sr,tuM!=null&&now-tuT<500);if(f)f=refineF0(b,sr,f);
+ if(f&&tuM!=null&&now-tuT<500){const ft=440*2**((tuM-69)/12);for(const k of[2,3,.5]){if(Math.abs(12*Math.log2(f*k/ft))<.5){f*=k;break}}} // continuidad: un armónico o subarmónico de la nota que ya sigue
  if(!f)return null;
  const mr=69+12*Math.log2(f/440);
  if(tuR!=null&&Math.abs(mr-tuR)>.5)tuHist=[]; // salto de nota: empieza de cero
- tuR=mr;tuHist.push(mr);if(tuHist.length>4)tuHist.shift();
- if(tuHist.length<2)return null;
+ tuR=mr;tuHist.push(mr);if(tuHist.length>5)tuHist.shift();
+ const nueva=tuM==null||Math.abs(mr-tuM)>.5;
+ if(tuHist.length<(nueva&&now-tuOn>400?5:2))return null; // sin golpe nuevo, para cambiar de nota pide más confirmación
  const med=[...tuHist].sort((a,b)=>a-b)[tuHist.length>>1];
  tuM=tuM==null||Math.abs(med-tuM)>.5?med:tuM+.35*(med-tuM);tuT=now;
+ // el micro del móvil a veces solo capta la octava de la cuerda grave: se admite la cuerda una octava arriba o abajo
+ const dist=(x,o)=>Math.abs(tuM-(x.m+o))+(o?.2:0);
+ const fit=x=>[0,12,-12].reduce((a,o)=>dist(x,o)<dist(x,a)?o:a,0);
  if(tsel>=0)tuS=STR[tsel];
- else{const near=STR.reduce((a,b)=>Math.abs(b.m-tuM)<Math.abs(a.m-tuM)?b:a);
-  if(!tuS||near===tuS||Math.abs(tuM-tuS.m)>Math.abs(tuM-near.m)+.3)tuS=near;} // pequeña histéresis entre cuerdas
- return{m:tuM,s:tuS};
+ else{const near=STR.reduce((a,b)=>dist(b,fit(b))<dist(a,fit(a))?b:a);
+  if(!tuS||near===tuS||dist(tuS,fit(tuS))>dist(near,fit(near))+.3)tuS=near;} // pequeña histéresis entre cuerdas
+ const oc=fit(tuS);
+ return{m:tuM-oc,s:tuS};
 }
 function tuneLoop(now){
  tuRaf=requestAnimationFrame(tuneLoop);

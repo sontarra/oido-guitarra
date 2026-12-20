@@ -47,6 +47,6 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Sonido de guitarra más realista
 - [x] Afinador: arreglado el fallo que impedía detectar el cambio de cuerda en modo Auto; detección más rápida (FFT) y con detección de ataque
 - [x] Acordes: bajo detectado por armónicos (el micro del móvil apenas capta los graves), plantillas con más armónicos y decisión anticipada (~0,7 s en vez de 1,2 s)
-- [ ] Calibrar con grabaciones reales de la guitarra (carpeta grabaciones/)
+- [x] Calibrar con grabaciones reales (20 dic): 10/10 acordes reales en ~0,5–0,6 s (antes 1,2 s); afinador reconoce las 6 cuerdas (Mi grave por octava, Si sin confusión con Mi grave)
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
