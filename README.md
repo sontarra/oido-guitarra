@@ -8,7 +8,7 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 ### Oído
 - **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
-- **Lecciones de acordes**: 35 lecciones en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
+- **Lecciones de acordes**: 42 lecciones en 8 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, antes de la cejilla, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
 - **Lecciones de ritmo y cambios**: 16 lecciones en 3 unidades (rasgueo, cambios de acorde, progresiones de canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
 - **Repaso de fallos**: la app guarda los acordes que fallas en las lecciones y prepara una lección de repaso con ellos (aparece en Lecciones de acordes). Cada acierto en el repaso los va quitando.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
@@ -71,6 +71,12 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Lecciones separadas por cursos (acordes y escalas), todas abiertas, con pantalla propia y 3 pasos (20 dic)
 - [x] Curso de ritmo y cambios y repaso de fallos (20 dic)
 - [x] Lecciones de escalas: mástil horizontal recortado a los trastes de la lección (notas grandes), nota a tocar en azul (distinta de la tónica) y menos fallos falsos (20 dic)
+- [x] Racha de días seguidos y objetivo diario de lecciones (en Oído, Escalas, páginas de cursos y al acabar cada lección) (20 dic)
+- [x] Unidad nueva "Antes de la cejilla": Fa fácil de 4 cuerdas, Si7, blues en Mi y acordes sus2/sus4 (7 lecciones; el progreso guardado se traslada solo) (20 dic)
+- [x] Bases más naturales: batería con muestras propias (varias versiones de cada golpe, sala, panorama y redobles), bajo de cuerda pulsada, rasgueos humanizados y limitador final contra la saturación (21 dic)
+- [x] Guitarra más natural: resonancia de caja, dos vibraciones por cuerda, brillo según la fuerza, caída de afinación en el ataque y roce de púa (21 dic)
+- [x] Guitarra (acero y nylon) y bajo con grabaciones reales (carpeta samples/, 1,3 MB; FluidR3 GM de Frank Wen, CC BY 3.0, crédito en Ajustes y en privacidad.html). Si no cargan, suena la guitarra sintetizada (21 dic)
+- [ ] Escuchar las bases nuevas en el móvil y decir qué instrumento sigue sonando artificial
 - [ ] Probar con guitarra el paso Toca de ritmo (golpes a tiempo y cambios por compás)
 - [ ] Probar con guitarra el paso Toca de las lecciones de escalas (ahora con margen de afinación y espera antes de contar un fallo)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
