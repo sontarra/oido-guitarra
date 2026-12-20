@@ -70,8 +70,9 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Afinaciones alternativas y metrónomo (20 dic)
 - [x] Lecciones separadas por cursos (acordes y escalas), todas abiertas, con pantalla propia y 3 pasos (20 dic)
 - [x] Curso de ritmo y cambios y repaso de fallos (20 dic)
+- [x] Lecciones de escalas: mástil vertical con notas grandes, nota a tocar en azul (distinta de la tónica) y menos fallos falsos (20 dic)
 - [ ] Probar con guitarra el paso Toca de ritmo (golpes a tiempo y cambios por compás)
-- [ ] Probar con guitarra el paso Toca de las lecciones de escalas (detección nota a nota)
+- [ ] Probar con guitarra el paso Toca de las lecciones de escalas (ahora con margen de afinación y espera antes de contar un fallo)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)

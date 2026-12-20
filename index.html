@@ -702,12 +702,23 @@ html[data-style=vintage]{--dot:#1f1d1a;--dotink:#f3ebdb}
 .lsub2{color:var(--bink2);max-width:62ch;margin:0 0 14px}
 .lband .row button:not(.pri){background:var(--bpanel);color:var(--bink);box-shadow:none}
 .ebm{font-size:18px;font-weight:700;margin:14px 0 10px}.ebm.y{color:var(--ok)}.ebm.n{color:var(--bad)}
-.lneckS svg{display:block;min-width:760px;width:100%;height:auto}
+.lneckS{max-width:430px;margin:0 auto}.lneckS svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.sneckw:has(.lneckS){overflow:visible;margin:0;padding:4px 0 8px}
+.scn.lnv .nd text{font-size:17px}.scn.lnv .fn{font-size:15px}
+.scn.lnv.tmode .nd.rt circle,.scn.lnv.tmode .nd.bl circle{fill:var(--dot,#f7eddd)}.scn.lnv.tmode .nd.rt text,.scn.lnv.tmode .nd.bl text{fill:var(--dotink,#1c1a17)}
+.scn.lnv.tmode .nd.rt circle{stroke:var(--acc);stroke-width:5}.scn.lnv.tmode .nd.bl circle{stroke:#3b6fd1;stroke-width:4}
+.scn.lnv.tmode .nd.pl circle{fill:#27c4ee;stroke:#fff;stroke-width:4}.scn.lnv.tmode .nd.pl text{fill:#06222c}
+.scn.lnv.tmode .nd.pl .halo{fill:none;stroke:#27c4ee;stroke-width:4;opacity:.9;transform-box:fill-box;transform-origin:center;animation:halo 1.1s ease-out infinite}
+.scn .nd .halo{display:none}.scn.lnv.tmode .nd.pl .halo{display:block}
+@keyframes halo{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scn.lnv.tmode .nd.pl .halo{animation:none;opacity:.6;transform:scale(1.25)}}
+.scn.lnv.tmode .nd.ok circle{fill:var(--ok);stroke:#0005}.scn.lnv.tmode .nd.ok text{fill:#fff}
+.lleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--mut);margin:4px 0 10px}.lleg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--dot,#f7eddd);border:1.5px solid #0006}
+.lleg i.tg{background:#27c4ee;border-color:#fff;box-shadow:0 0 0 2px #27c4ee}.lleg i.rt{border:3px solid var(--acc)}.lleg i.ok{background:var(--ok)}
 .lneckS.tap .nd{cursor:pointer}
 .lneckS.tap .nd:not(.off):hover circle{stroke:var(--acc);stroke-width:4}
 .scn .nd.ok circle{fill:var(--ok)}.scn .nd.ok text{fill:#fff}
 .scn .nd.bad circle{fill:var(--bad)}.scn .nd.bad text{fill:#fff}
-#lst-c .lneckS .nd.pl circle{stroke-width:4;r:18}
 .bigstars{font-size:46px;letter-spacing:6px;color:var(--hl);line-height:1.1;margin:4px 0}
 .limch{margin:0 0 10px;font-size:17px}.limch b{font-family:var(--hfont);font-size:24px;color:var(--acc)}
 #lst-c.lesmode #lv,#lst-c.lesmode .score{display:none}
@@ -1556,14 +1567,33 @@ function stepA(){
  $('#lst-a').innerHTML=h;
  if(LS.c==='e')drawLNeck('#lneckA');
 }
-function drawLNeck(sel){const L=curL(),s=SCI[L.sc];const old=esc.lab;esc.lab='n';$(sel).innerHTML=scNeck(s,L.r,lesCells(L));esc.lab=old;
- const w=$(sel).parentNode,c=lesCells(L),fr=c.map(x=>x[1]),mid=(Math.min(...fr)+Math.max(...fr))/2,svg=w.querySelector('svg');
- if(svg&&w.scrollWidth>w.clientWidth){const K=(1100-60)/(1-2**(-NF/12));let x=(50+K*(1-2**(-mid/12)))/1100*svg.clientWidth;if(cfgS.left)x=svg.clientWidth-x;w.scrollLeft=x-w.clientWidth/2}}
+function drawLNeck(sel,tm){const L=curL();$(sel).innerHTML=lnNeck(SCI[L.sc],L.r,lesCells(L),tm)}
+/* Mástil vertical de lección: solo los trastes de la posición, notas grandes para tocarlas en el móvil */
+function lnNeck(s,r,cells,tm){
+ const S=STY.find(x=>x.id===cfgS.style)||STY[0],L=!!cfgS.left,fr=cells.map(c=>c[1]),lo=Math.min(...fr),hi=Math.max(...fr);
+ const op=lo===0,fa=Math.max(1,lo),fb=Math.min(NF,Math.max(hi,fa+3)),n=fb-fa+1;
+ const SPc=64,RH=82,OH=op?70:0,x0=L?44:58,W=x0+5*SPc+(L?72:44),y0=18+OH,H=y0+n*RH+16,xs=st=>x0+(L?5-st:st)*SPc,yf=f=>y0+(f-fa+.5)*RH,id='ln'+(++nkid);
+ let o=`<svg viewBox="0 0 ${W} ${H}" class="scn lnv${tm?' tmode':''}" role="img" aria-label="${s.n} de ${nm(r)}, trastes ${lo} a ${hi}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${S.wood[0]}"/><stop offset="1" stop-color="${S.wood[1]}"/></linearGradient></defs>`;
+ const bx=x0-26,bw=5*SPc+52;
+ o+=`<rect x="${bx}" y="${y0}" width="${bw}" height="${n*RH}" rx="4" fill="url(#${id})"/>`;
+ o+=op?`<rect x="${bx}" y="${y0-8}" width="${bw}" height="9" rx="2" fill="#efe6cf"/>`:`<rect x="${bx}" y="${y0-2}" width="${bw}" height="4" fill="${S.frets}"/>`;
+ const inl=[3,5,7,9,12,15,17],dc=S.id==='vintage'?'#151210':'#e9e1cf',xm=x0+2.5*SPc,fnx=L?W-20:22;
+ for(let f=fa;f<=fb;f++){const cy=yf(f),yb=y0+(f-fa+1)*RH;
+  if(inl.includes(f)){if(f===12)o+=`<circle cx="${xm-SPc}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/><circle cx="${xm+SPc}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/>`;else o+=`<circle cx="${xm}" cy="${cy}" r="8" fill="${dc}" opacity=".5"/>`}
+  o+=`<text x="${fnx}" y="${cy+5}" class="fn">${f}</text>`;
+  o+=`<rect x="${bx}" y="${yb-2}" width="${bw}" height="4" fill="${S.frets}"/><rect x="${bx}" y="${yb-2}" width="${bw}" height="1.3" fill="#fff" opacity=".5"/>`}
+ for(let st=0;st<6;st++){const w=3.6-st*.45;o+=`<rect x="${xs(st)-w/2}" y="${op?6:y0}" width="${w}" height="${H-16-(op?6:y0)}" fill="${st<3?'#cfc8ba':'#e4e6e8'}" opacity=".95"/>`}
+ if(op)o+=`<text x="${fnx}" y="${18+OH/2+5}" class="fn">0</text>`;
+ for(const[st,f]of cells){const pc=((OPEN[st]+f-r)%12+12)%12,cx=xs(st),cy=f===0?18+OH/2-4:yf(f),t=nm((r+pc)%12);
+  o+=`<g class="nd${pc===0?' rt':''}${pc===s.blue?' bl':''}" data-k="${st}-${f}" data-pc="${(r+pc)%12}"><circle class="halo" cx="${cx}" cy="${cy}" r="25"/><circle cx="${cx}" cy="${cy}" r="25"/><text x="${cx}" y="${cy+6}"${t.length>2?' style="font-size:14px"':''}>${t}</text></g>`}
+ return o+'</svg>';
+}
 function lesDemo(sel){
  const L=curL(),seq=L.imp!=null?lesCells(L):lesSeq(L);ac();stopAll();
  const t0=ctx.currentTime+.06,d=.3;document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));
  seq.forEach(([st,f],k)=>{note(OPEN[st]+f,t0+k*d,.6,.45);setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));const g=$(sel+` .nd[data-k="${st}-${f}"]`);if(g)g.classList.add('pl')},(t0-ctx.currentTime+k*d)*1000)});
- setTimeout(()=>document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl')),(t0-ctx.currentTime+seq.length*d+.3)*1000);
+ const dur=(t0-ctx.currentTime+seq.length*d+.3)*1000;SP.mute=performance.now()+dur+600;SP.pend=null;
+ setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));if(sel==='#lneckT'&&SP.seq.length&&LS.step==='c')spRender()},dur);
 }
 /* Paso 2: Escucha */
 const EB={n:0,ok:0,N:5,q:null,ans:false,first:true};
@@ -1624,37 +1654,44 @@ function stepC(){
  SP.seq=lesSeq(L);SP.k=0;SP.miss=0;SP.msg='';
  $('#lst-c').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 3 · Toca</p><p class="qtext" id="spst"></p><p class="lsub2" id="spsub"></p>
  <div class="row"><button class="pri" data-act="smic" ${mic?'hidden':''}>Activar micrófono</button><button data-act="sdemo">Escuchar cómo suena</button><button data-act="sskip">Saltar esta nota</button><button data-act="sreset">Empezar de nuevo</button></div><div id="spmsg"></div></div></div>
- <div class="wrap body"><div class="sneckw"><div class="lneckS" id="lneckT"></div></div><p class="hint" id="spcount"></p>
+ <div class="wrap body"><div class="lleg"><span><i class="tg"></i>Nota que toca ahora</span><span><i class="rt"></i>Tónica (${nm(L.r)})</span><span><i class="ok"></i>Ya tocada</span></div><div class="sneckw"><div class="lneckS" id="lneckT"></div></div><p class="hint" id="spcount"></p>
  <details class="tips"><summary>Consejos para que te reconozca bien</summary><ul><li>Toca cada nota limpia y déjala sonar un momento antes de la siguiente.</li><li>Ve despacio: aquí no cuenta la velocidad, solo que las notas sean las buenas.</li><li>Si una nota no la reconoce varias veces, pulsa "Saltar esta nota" (no cuenta como fallo).</li><li>La guitarra tiene que estar afinada.</li></ul></details></div>`;
- drawLNeck('#lneckT');spRender();if(mic)spStart();
+ drawLNeck('#lneckT',true);spRender();if(mic)spStart();
 }
-const SP={seq:[],k:0,miss:0,raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:''};
+const SP={seq:[],k:0,miss:0,raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:'',pend:null,hit:[]};
 function spRender(){
  const L=curL();if(!$('#lneckT'))return;
  document.querySelectorAll('#lneckT .nd').forEach(g=>g.classList.remove('pl','ok'));
  SP.seq.slice(0,SP.k).forEach(([s,f])=>{const g=$(`#lneckT .nd[data-k="${s}-${f}"]`);if(g)g.classList.add('ok')});
  if(SP.k<SP.seq.length){const[s,f]=SP.seq[SP.k],g=$(`#lneckT .nd[data-k="${s}-${f}"]`);if(g){g.classList.remove('ok');g.classList.add('pl')}
   $('#spst').textContent=mic?'Toca '+nm((OPEN[s]+f)%12)+': cuerda '+(6-s)+'ª, '+(f?'traste '+f:'al aire'):'Toca la escala nota a nota';
-  $('#spsub').textContent=mic?(SP.msg||'La nota que toca ahora está en dorado. Ve despacio.'):'La app te escucha y va marcando cada nota que aciertas. Pulsa "Activar micrófono".'}
+  $('#spsub').textContent=mic?(SP.msg||'La nota que toca ahora es la azul que parpadea. Ve despacio.'):'La app te escucha y va marcando cada nota que aciertas. Pulsa "Activar micrófono".'}
  $('#spcount').textContent=`Nota ${Math.min(SP.k+1,SP.seq.length)} de ${SP.seq.length} · ${SP.miss} ${SP.miss===1?'fallo':'fallos'}`;
  lesBar();
 }
-function spStart(){tuHist=[];tuM=null;tuR=null;tuE=[];tuOn=-1e9;SP.lastOn=performance.now();SP.lastM=null;if(!SP.raf)SP.raf=requestAnimationFrame(spLoop)}
+function spStart(){tuHist=[];tuM=null;tuR=null;tuE=[];tuOn=-1e9;SP.lastOn=performance.now();SP.lastM=null;SP.pend=null;SP.hit=[];if(!SP.raf)SP.raf=requestAnimationFrame(spLoop)}
 function spStop(){cancelAnimationFrame(SP.raf);SP.raf=0}
 function spLoop(now){
  SP.raf=requestAnimationFrame(spLoop);if(now-SP.t<15||!an3)return;SP.t=now;
  if(!SP.buf)SP.buf=new Float32Array(an3.fftSize);an3.getFloatTimeDomainData(SP.buf);
- const r=tuneStep(SP.buf,ctx.sampleRate,now);if(!r||tuM==null)return;
+ if(now<(SP.mute||0)){SP.pend=null;return} // mientras suena la demo no se escucha
+ const r=tuneStep(SP.buf,ctx.sampleRate,now);
+ // un fallo solo cuenta si la nota equivocada se mantiene un momento y no llega la buena
+ if(SP.pend){const P=SP.pend;if(r&&tuM!=null&&Math.abs(tuM-P.m)<.5)P.n++;
+  if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.msg='Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+'. Busca la nota azul que parpadea.';spRender()}}}
+ if(!r||tuM==null)return;
  const m=tuM;if(!(tuOn>SP.lastOn||SP.lastM==null||Math.abs(m-SP.lastM)>.6))return;
- SP.lastOn=tuOn;SP.lastM=m;spNote(m);
+ SP.lastOn=tuOn;SP.lastM=m;spNote(m,now);
 }
-function spNote(m){
- if(SP.k>=SP.seq.length)return;
- const oct=(a,b)=>{const d=Math.round(a-b);return d===0||d===12||d===-12};
+function spNote(m,now){
+ if(SP.k>=SP.seq.length)return;now=now||performance.now();
+ // acepta la nota con medio semitono de margen, en otra octava o si el micro capta un armónico
+ const same=(a,b)=>[0,12,-12,24,19].some(k=>Math.abs(a-b-k)<.6);
  const[s,f]=SP.seq[SP.k];
- if(oct(m,OPEN[s]+f)){SP.k++;SP.msg='';spRender();if(SP.k>=SP.seq.length)spDone();return}
- if(SP.k>0){const[ps,pf]=SP.seq[SP.k-1];if(oct(m,OPEN[ps]+pf))return} // la nota anterior aún suena
- SP.miss++;SP.msg='Has tocado '+nm(((Math.round(m)%12)+12)%12)+'. Busca la nota dorada.';spRender();
+ if(same(m,OPEN[s]+f)){SP.k++;SP.pend=null;SP.msg='';SP.hit=[OPEN[s]+f,...(SP.hit||[])].slice(0,3);spRender();if(SP.k>=SP.seq.length)spDone();return}
+ if((SP.hit||[]).some(h=>same(m,h)))return; // las notas anteriores aún suenan
+ if(Math.abs(m-Math.round(m))>.35)return; // lectura desafinada o a medio ataque: no se cuenta
+ if(!SP.pend||Math.abs(SP.pend.m-m)>.5)SP.pend={m,t:now,n:1,k:SP.k};
 }
 function spDone(){
  spStop();const L=curL(),st=SP.miss===0?3:SP.miss<=2?2:1,C=CRS.e,prev=C.prog[LS.i]||0;
@@ -1699,8 +1736,8 @@ $('#v-leccion').addEventListener('click',e=>{
  else if(a==='eba'){const q=EB.q,c=q.opts[+b.dataset.k],ok=same(c,q.target);if(EB.first&&!EB.ans)fsAdd(q.target,ok,!!curL().rev);b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button').forEach(x=>{if(same(q.opts[+x.dataset.k],q.target))x.classList.add('ok')});ebAnswer(ok,cn(c.r,c.q),cn(q.target.r,q.target.q))}
  else if(a==='ebnext')ebNew();
  else if(a==='smic'){startMic().then(ok=>{if(ok){b.hidden=true;spStart();spRender()}else $('#spmsg').innerHTML=micHelp()})}
- else if(a==='sskip'){if(SP.k<SP.seq.length){SP.k++;SP.msg='';spRender();if(SP.k>=SP.seq.length)spDone()}}
- else if(a==='sreset'){SP.k=0;SP.miss=0;SP.msg='';spRender()}
+ else if(a==='sskip'){if(SP.k<SP.seq.length){SP.k++;SP.msg='';SP.pend=null;spRender();if(SP.k>=SP.seq.length)spDone()}}
+ else if(a==='sreset'){SP.k=0;SP.miss=0;SP.msg='';SP.pend=null;SP.hit=[];spRender()}
  else if(a==='limp'){const L=curL();esc.id=L.sc;esc.rr[L.sc]=L.r;btStart(+b.dataset.t);document.querySelectorAll('[data-act="limp"]').forEach(x=>x.classList.toggle('pri',x===b));$('#limst').textContent='Improvisa: '+b.textContent}
  else if(a==='lstop')btStop();
  else if(a==='limpok'){btStop();const C=CRS.e;if((C.prog[LS.i]||0)<3){C.prog[LS.i]=3;csave(C)}LS.done.c=true;lesShowEnd(3,'¡Has improvisado!','Cuanto más lo hagas, más ideas te saldrán. Vuelve a esta lección cuando quieras o prueba otras bases en la sección Escalas.',[])}
