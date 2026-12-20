@@ -3,12 +3,26 @@
 Web gratuita en español para aprender a sacar acordes de guitarra de oído.
 
 ## Qué tiene
+La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una tiene su portada y una barra para saltar entre sus apartados.
+
+### Oído
 - **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
 - **Lecciones**: 35 lecciones con micrófono en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría), con saltos de dificultad pequeños. Se desbloquean acertando 8 de 10; el progreso de la unidad se ve en un mástil.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
-- **Afinar**: afinador por micrófono, automático o cuerda a cuerda, con sonido de referencia.
+
+### Escalas
+- 10 escalas: pentatónica menor y mayor, blues, mayor, menor natural, menor armónica, dórica, frigia, lidia y mixolidia.
+- Cada escala en el mástil (17 trastes) en cualquier tónica, con todas sus posiciones, notas o intervalos, y sonido (escala y posición nota a nota).
+- 2 o 3 bases para improvisar por escala (batería, bajo y guitarra sintetizados; shuffle, rock, pop, balada, funk, latino y metal), con tempo ajustable. Mientras suena, el mástil marca las notas del acorde de ese momento.
+- **Adivina la escala**: ejercicio de oído en 4 niveles.
+
+### Afinador
+- **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
+- **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
+- **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
+
 - **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
@@ -48,5 +62,9 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Afinador: arreglado el fallo que impedía detectar el cambio de cuerda en modo Auto; detección más rápida (FFT) y con detección de ataque
 - [x] Acordes: bajo detectado por armónicos (el micro del móvil apenas capta los graves), plantillas con más armónicos y decisión anticipada (~0,7 s en vez de 1,2 s)
 - [x] Calibrar con grabaciones reales (20 dic): 10/10 acordes reales en ~0,5–0,6 s (antes 1,2 s); afinador reconoce las 6 cuerdas (Mi grave por octava, Si sin confusión con Mi grave)
+- [x] Reorganización en 3 secciones: Oído, Escalas y Afinador (20 dic)
+- [x] Sección Escalas con 10 escalas, posiciones, bases para improvisar y ejercicio de oído (20 dic)
+- [x] Afinaciones alternativas y metrónomo (20 dic)
+- [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
