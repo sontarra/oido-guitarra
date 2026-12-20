@@ -9,6 +9,8 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
 - **Lecciones de acordes**: 35 lecciones en 7 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
+- **Lecciones de ritmo y cambios**: 16 lecciones en 3 unidades (rasgueo, cambios de acorde, progresiones de canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
+- **Repaso de fallos**: la app guarda los acordes que fallas en las lecciones y prepara una lección de repaso con ellos (aparece en Lecciones de acordes). Cada acierto en el repaso los va quitando.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
@@ -67,6 +69,8 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Sección Escalas con 10 escalas, posiciones, bases para improvisar y ejercicio de oído (20 dic)
 - [x] Afinaciones alternativas y metrónomo (20 dic)
 - [x] Lecciones separadas por cursos (acordes y escalas), todas abiertas, con pantalla propia y 3 pasos (20 dic)
+- [x] Curso de ritmo y cambios y repaso de fallos (20 dic)
+- [ ] Probar con guitarra el paso Toca de ritmo (golpes a tiempo y cambios por compás)
 - [ ] Probar con guitarra el paso Toca de las lecciones de escalas (detección nota a nota)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
