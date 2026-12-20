@@ -841,7 +841,7 @@ function vtm(fr){
  const e=new Array(12).fill(0);
  fr.forEach((f,i)=>{
   if(f==null)return;const f0=440*2**((OPEN[i]+f-69)/12);
-  for(let h=1;h<=6;h++){const fh=f0*h;if(fh>1500)break;e[((Math.round(69+12*Math.log2(fh/440))%12)+12)%12]+=1/h}
+  for(let h=1;h<=8;h++){const fh=f0*h;if(fh>1500)break;e[((Math.round(69+12*Math.log2(fh/440))%12)+12)%12]+=h**-0.5}
  });
  return e;
 }
@@ -901,8 +901,11 @@ function frameChroma(learn){
  for(const[m0,a]of pk){
   const m=m0-tune,r=Math.round(m),dv=Math.abs(m-r);if(dv>.4)continue;
   const pc=((r%12)+12)%12;c[pc]+=Math.sqrt(a)*(1-dv*2);
-  if(fbass==null&&m<60&&a>mx*.2)fbass=pc;
  }
+ // bajo: la nota grave con más apoyo de sus armónicos (el micro del móvil apenas capta la fundamental de las cuerdas graves)
+ const amp=t=>{let v=0;for(const[m0,a]of pk){const m=m0-tune;if(Math.abs(m-t)<.35&&a>v)v=a}return v};
+ const cand=[];for(const[m0,a]of pk){const m=m0-tune;if(m>38.5&&m<57.5&&a>mx*.05)cand.push([m,a+.8*amp(m+12)+.6*amp(m+19.02)])}
+ if(cand.length){const ms=Math.max(...cand.map(x=>x[1]));const lo=cand.filter(x=>x[1]>.3*ms).sort((x,y)=>x[0]-y[0])[0];fbass=((Math.round(lo[0])%12)+12)%12}
  return c;
 }
 const barEls=[];
@@ -919,11 +922,17 @@ function tick(){
  an2.getFloatTimeDomainData(td);let s=0;for(const x of td)s+=x*x;
  const rms=Math.sqrt(s/td.length),c=frameChroma(mstate==='cap'),now=performance.now();
  drawBars(c,rms);
- if(mstate==='armed'&&rms>Math.max(.012,floor*3.5)){mstate='cap';cap={t:now,acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0};setStat('Escuchando…')}
+ if(mstate==='armed'&&rms>Math.max(.007,floor*3.2)){mstate='cap';cap={t:now,acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0};setStat('Escuchando…')}
  else if(mstate==='cap'){
   const dt=now-cap.t;
   if(dt>120){for(let i=0;i<12;i++)cap.acc[i]+=c[i];if(fbass!=null){cap.bv[fbass]++;cap.nb++}}
-  if(dt>1100){mstate='idle';const bm=Math.max(...cap.bv);judge(cap.acc,cap.nb&&bm>=.4*cap.nb?cap.bv.indexOf(bm):null)}
+  const bm=Math.max(...cap.bv),bass=cap.nb&&bm>=.4*cap.nb?cap.bv.indexOf(bm):null;
+  if(dt>360&&dt<=1100){ // decisión temprana: si el mismo acorde gana claramente varias veces seguidas, no esperamos más
+   const r=rank(cap.acc,tq&&tq.pool?ALL7.concat(tq.pool):ALL7,bass);
+   if(r[0].s>.6&&r[0].s-r[1].s>.06){if(cap.lead&&same(cap.lead,r[0].c))cap.k++;else{cap.lead=r[0].c;cap.k=1}}else cap.k=0;
+   if(cap.k>=3){mstate='idle';judge(cap.acc,bass);return}
+  }
+  if(dt>1100){mstate='idle';judge(cap.acc,bass)}
  }else floor=rms<floor?rms:floor*.97+rms*.03;
 }
 function setStat(a,b){$('#tstat').textContent=a;if(b!=null)$('#tsub').textContent=b}
@@ -1100,38 +1109,69 @@ $('#tfb').addEventListener('click',e=>{const b=e.target.closest('button[data-lx]
 
 /* ---------- Afinador ---------- */
 const STR=[{m:40,n:'6ª'},{m:45,n:'5ª'},{m:50,n:'4ª'},{m:55,n:'3ª'},{m:59,n:'2ª'},{m:64,n:'1ª'}];
-let tsel=-1,tuRaf=0,tuBuf=null,tuHist=[],tuLast=0,tuM=null,tuT=0;
+let tsel=-1,tuRaf=0,tuBuf=null,tuHist=[],tuLast=0,tuM=null,tuT=0,tuR=null,tuE=[],tuS=null;
 function renderStrs(){
  $('#strs').innerHTML=`<button data-s="-1" aria-pressed="${tsel<0}">Auto<small>cualquiera</small></button>`+
   STR.map((x,i)=>`<button data-s="${i}" aria-pressed="${tsel===i}">${nm(x.m%12)}<small>${x.n} cuerda</small></button>`).join('');
 }
-$('#strs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tsel=+b.dataset.s;tuHist=[];tuM=null;renderStrs()});
-function pitchOf(b,sr,hint){ // autocorrelación normalizada (método McLeod)
- let e=0;for(let i=0;i<b.length;i++)e+=b[i]*b[i];if(Math.sqrt(e/b.length)<.0015)return null;
- const n=b.length,W=n-Math.floor(sr/70),minL=Math.floor(sr/1000),maxL=Math.floor(sr/70),d=new Float32Array(maxL+2);
- for(let t=minL;t<=maxL+1;t++){let a=0,m=0;for(let i=0;i<W;i++){const x=b[i],y=b[i+t];a+=x*y;m+=x*x+y*y}d[t]=m?2*a/m:0}
- let best=0;for(let t=minL;t<=maxL;t++)if(d[t]>best)best=d[t];
- if(best<(hint?.55:.8))return null; // si ya seguimos una nota, aceptamos señal más débil
- for(let t=minL+1;t<=maxL;t++)if(d[t]>=.9*best&&d[t]>=d[t-1]&&d[t]>=d[t+1]){
+$('#strs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tsel=+b.dataset.s;tuHist=[];tuM=null;tuS=null;renderStrs()});
+/* FFT radix-2 (in situ) para calcular la autocorrelación deprisa */
+function fft(re,im,inv){
+ const n=re.length;
+ for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);
+  for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const u=i+k,v=u+len/2,xr=re[v]*cr-im[v]*ci,xi=re[v]*ci+im[v]*cr;
+   re[v]=re[u]-xr;im[v]=im[u]-xi;re[u]+=xr;im[u]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}
+}
+const PW={};
+/* Tono por autocorrelación normalizada (método McLeod) sobre los últimos ~45 ms de sonido */
+function pitchOf(b,sr,hint){
+ const W=Math.round(sr*.045),maxL=Math.floor(sr/65),minL=Math.floor(sr/1100),L=W+maxL+1;
+ if(b.length<L)return null;
+ const x=b.subarray(b.length-L);
+ let e=0;for(let i=0;i<W;i++)e+=x[i]*x[i];if(Math.sqrt(e/W)<.0012)return null;
+ let N=1;while(N<L+W)N<<=1;
+ const P=PW[N]||(PW[N]={ar:new Float64Array(N),ai:new Float64Array(N),br:new Float64Array(N),bi:new Float64Array(N)});
+ const{ar,ai,br,bi}=P;ar.fill(0);ai.fill(0);br.fill(0);bi.fill(0);
+ for(let i=0;i<W;i++)ar[i]=x[i];for(let i=0;i<L;i++)br[i]=x[i];
+ fft(ar,ai,false);fft(br,bi,false);
+ for(let k=0;k<N;k++){const r=ar[k]*br[k]+ai[k]*bi[k],im=ar[k]*bi[k]-ai[k]*br[k];br[k]=r;bi[k]=im}
+ fft(br,bi,true);
+ const sq=new Float64Array(L+1);for(let i=0;i<L;i++)sq[i+1]=sq[i]+x[i]*x[i];
+ const d=new Float32Array(maxL+2);let best=0;
+ for(let t=minL;t<=maxL+1;t++){const m=sq[W]+(sq[t+W]-sq[t]);d[t]=m?2*(br[t]/N)/m:0;if(t<=maxL&&d[t]>best)best=d[t]}
+ if(best<(hint?.6:.78))return null;
+ for(let t=minL+1;t<=maxL;t++)if(d[t]>=.88*best&&d[t]>=d[t-1]&&d[t]>=d[t+1]){
   const a=d[t-1],c=d[t+1],den=a-2*d[t]+c,p=den?.5*(a-c)/den:0;return sr/(t+p);
  }
  return null;
 }
+function tuneStep(b,sr,now){ // devuelve el estado a mostrar, o null si no hay nada nuevo
+ // ataque nuevo: la energía de los últimos 10 ms sube mucho respecto a la reciente
+ const k=Math.round(sr*.01);let e=0;for(let i=b.length-k;i<b.length;i++)e+=b[i]*b[i];e=Math.sqrt(e/k);
+ const prev=tuE.length?Math.min(...tuE):e;tuE.push(e);if(tuE.length>6)tuE.shift();
+ if(e>.004&&e>prev*2.2){tuHist=[];tuR=null;tuT=now-1e4;return null} // durante el golpe no medimos
+ const f=pitchOf(b,sr,tuM!=null&&now-tuT<500);
+ if(!f)return null;
+ const mr=69+12*Math.log2(f/440);
+ if(tuR!=null&&Math.abs(mr-tuR)>.5)tuHist=[]; // salto de nota: empieza de cero
+ tuR=mr;tuHist.push(mr);if(tuHist.length>4)tuHist.shift();
+ if(tuHist.length<2)return null;
+ const med=[...tuHist].sort((a,b)=>a-b)[tuHist.length>>1];
+ tuM=tuM==null||Math.abs(med-tuM)>.5?med:tuM+.35*(med-tuM);tuT=now;
+ if(tsel>=0)tuS=STR[tsel];
+ else{const near=STR.reduce((a,b)=>Math.abs(b.m-tuM)<Math.abs(a.m-tuM)?b:a);
+  if(!tuS||near===tuS||Math.abs(tuM-tuS.m)>Math.abs(tuM-near.m)+.3)tuS=near;} // pequeña histéresis entre cuerdas
+ return{m:tuM,s:tuS};
+}
 function tuneLoop(now){
  tuRaf=requestAnimationFrame(tuneLoop);
- if(now-tuLast<35)return;tuLast=now;
+ if(now-tuLast<15)return;tuLast=now;
  if(!tuBuf)tuBuf=new Float32Array(an3.fftSize);
  an3.getFloatTimeDomainData(tuBuf);
- const f=pitchOf(tuBuf,ctx.sampleRate,tuM!=null&&now-tuT<600),nd=$('#gneedle');
- if(!f){if(tuM!=null&&now-tuT>4000){tuM=null;tuHist=[];nd.classList.remove('on','ok')}return}
- let mr=69+12*Math.log2(f/440);
- if(tuM!=null&&Math.abs(mr-tuM)>.6)tuHist=[]; // nota nueva: olvida lo anterior
- tuHist.push(mr);if(tuHist.length>3)tuHist.shift();
- const med=[...tuHist].sort((a,b)=>a-b)[tuHist.length>>1];
- if(tuHist.length<2)return;
- tuM=tuM==null||Math.abs(med-tuM)>.6?med:tuM+.45*(med-tuM);tuT=now; // suavizado rápido
- const m=tuM,fm=440*2**((m-69)/12);
- const s=tsel>=0?STR[tsel]:STR.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
+ const r=tuneStep(tuBuf,ctx.sampleRate,now),nd=$('#gneedle');
+ if(!r){if(tuM!=null&&now-tuT>4000&&now-tuT<1e4){tuM=null;tuHist=[];nd.classList.remove('on','ok')}return}
+ const m=r.m,s=r.s,fm=440*2**((m-69)/12);
  const ce=Math.round((m-s.m)*100),ok=Math.abs(ce)<=5;
  $('#tnn').textContent=nm(s.m%12);
  $('#thz').textContent=fm.toFixed(1)+' Hz · '+s.n+' cuerda · '+(ce>0?'+':'')+ce+' cents';

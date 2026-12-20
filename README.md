@@ -45,5 +45,8 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] 35 lecciones en 7 unidades, tarjetas de lección y detalles de diseño
 - [x] Arreglado: en iPhone instalada, la cabecera quedaba debajo de la barra de estado
 - [x] Sonido de guitarra más realista
+- [x] Afinador: arreglado el fallo que impedía detectar el cambio de cuerda en modo Auto; detección más rápida (FFT) y con detección de ataque
+- [x] Acordes: bajo detectado por armónicos (el micro del móvil apenas capta los graves), plantillas con más armónicos y decisión anticipada (~0,7 s en vez de 1,2 s)
+- [ ] Calibrar con grabaciones reales de la guitarra (carpeta grabaciones/)
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
