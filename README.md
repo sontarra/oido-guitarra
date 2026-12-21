@@ -1,6 +1,6 @@
 # Oído de guitarra
 
-Web gratuita en español para aprender a sacar acordes de guitarra de oído.
+Web gratuita para aprender guitarra y a sacar acordes de oído. En español, inglés, portugués, francés, alemán e italiano.
 
 ## Qué tiene
 La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una tiene su portada y una barra para saltar entre sus apartados.
@@ -26,7 +26,7 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/o-do-guitarra/ (también en el móvil).
@@ -38,6 +38,8 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `manifest.webmanifest`, `sw.js`, `icons/`: para instalarla como app (PWA) y usarla sin conexión.
 - `fonts.css`, `fonts/`: tipografías alojadas en la propia web.
 - `privacidad.html`: política de privacidad.
+- `lang/`: traducciones (en, pt, fr, de, it). La app está escrita en español y traduce los textos al mostrarlos.
+- `samples/`: sonidos grabados de guitarra y bajo.
 
 Sube siempre **todos** estos archivos y carpetas a GitHub.
 
@@ -78,9 +80,13 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Guitarra (acero y nylon) y bajo con grabaciones reales (carpeta samples/, 1,3 MB; FluidR3 GM de Frank Wen, CC BY 3.0, crédito en Ajustes y en privacidad.html). Si no cargan, suena la guitarra sintetizada (21 dic)
 - [x] Pantalla Inicio (pestaña nueva y portada por defecto): 3 preguntas iniciales (nivel, objetivo, lecciones al día), "Hoy toca" según el perfil, racha, otros cursos, repaso y herramientas (21 dic)
 - [x] Curso "Primeros pasos" (9 lecciones desde cero): partes de la guitarra, postura y púa, las seis cuerdas, afinar, diagramas, tablaturas, primeras notas, Mi menor y primer cambio (21 dic)
+- [x] Micro más sensible para acordes: se puede rasguear bastante más suave (unos 8–10 dB) sin perder precisión (21 dic)
 - [ ] Escuchar las bases nuevas en el móvil y decir qué instrumento sigue sonando artificial
 - [ ] Probar con guitarra el paso Toca de ritmo (golpes a tiempo y cambios por compás)
 - [ ] Probar con guitarra el paso Toca de las lecciones de escalas (ahora con margen de afinación y espera antes de contar un fallo)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
+- [x] Idiomas: inglés, portugués, francés, alemán e italiano, además de español. Se elige solo según el idioma del navegador y se cambia en Ajustes. Nombres de notas según el idioma (en alemán H y B) (21 dic)
+- [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
+- [ ] Traducir privacidad.html y la descripción de la tienda/manifest
