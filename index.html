@@ -897,7 +897,7 @@ async function setLang(l,save){
  LANG=l;if(save)try{localStorage.setItem('og-lang',l)}catch(e){}
  document.documentElement.lang=l;LA.splice(0,12,...(LAN[l]||LAN.es));NO.splice(0,12,...(NOL[l]||NO0));
  if(l==='es'){TR=null;TP=[];if(trObs)trObs.disconnect();return}
- try{const d=await (await fetch('lang/'+l+'.json')).json();TR=new Map();TP=[];
+ try{let rs=await fetch('lang/'+l+'.json');if(!rs.ok)rs=await fetch(l+'.json');/* por si la carpeta lang se subió sin carpeta */const d=await rs.json();TR=new Map();TP=[];
   for(const[k,v]of Object.entries(d)){if(!v)continue;if(/\{\d+\}/.test(k)){const w=k.replace(/\{\d+\}/g,'').length;for(const q of['(.+?)','(.+)']){const ix=[];let n=0;const re=new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\\?\{(\d+)\\?\}/g,(_,i)=>{ix[+i]=++n;return q})+'$','s');TP.push({re,v,ix,w})}}else TR.set(k,v)}
   TP.sort((x,y)=>y.w-x.w);
  }catch(e){TR=null;TP=[];return}
