@@ -1,7 +1,7 @@
 /* Oído de guitarra: funciona sin conexión.
    La página se pide primero a internet (para recibir siempre la última versión)
    y, si no hay conexión, se usa la copia guardada. */
-const CACHE='og-v3';
+const CACHE='og-v6';
 const FILES=['./','index.html','privacidad.html','fonts.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
  'fonts/anton-1Ptgg87LRO.woff2','fonts/archivo-k3kPo8UDI-.woff2','fonts/barlow-7cHpv4kjgo.woff2','fonts/barlow-7cHqv4kjgo.woff2',
  'fonts/dmsans-rP2Yp2ywxg.woff2','fonts/fraunces-6NU78FyLNQ.woff2','fonts/righteous-1cXxaUPXBp.woff2','fonts/sourcesans3-nwpStKy2OA.woff2'];
