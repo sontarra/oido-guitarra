@@ -131,4 +131,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] La pantalla no se apaga mientras suena una base, una canción o el metrónomo, ni mientras el micrófono escucha (22 dic)
 - [ ] Comprobar en el móvil que la pantalla sigue encendida al improvisar
 - [x] Canciones con el micro: cada compás se corrige al momento, se ve qué acorde se oye y avisa si no llega sonido
+- [x] Notas repetidas en las melodías y escalas, tempo al tocar los acordes con el micro e Himno de la alegría en Do (empieza en Mi, Mi, Fa, Sol)
 - [ ] Probar el rediseño en un móvil de verdad
