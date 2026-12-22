@@ -103,4 +103,4 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
 - [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
 - [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
-- [ ] Elegir el color del logo en Ajustes, con temas de temporada (Navidad)
+- [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
