@@ -122,4 +122,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
 - [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
 - [x] Imágenes 3D con movimiento en las secciones (icons/clavijero, metronomo, mastil, escalera y disco.webp, tiras de fotogramas), Herramientas con Afinar y Metrónomo, y tarjetas en las lecciones (22 dic)
+- [x] Acabado más profesional (22 dic): estilo Acordora oscuro con letra Plus Jakarta Sans, opciones en tarjetas con objetos 3D (guitarra, auriculares, libro, micrófono, nota y púa), afinador con regla y clavijero, tablatura con ritmo y cuadro de acordes nuevos. Pendiente de que se elija el estilo definitivo
 - [ ] Probar el rediseño en un móvil de verdad
