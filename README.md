@@ -32,7 +32,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎): 4 estilos completos (Auricorda, el de serie, a juego con el logo; Clásica, Vintage y Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
@@ -117,3 +117,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages
+- [x] Rediseño de la interfaz (22 dic): estilo Auricorda, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
+- [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
+- [ ] Probar el rediseño en un móvil de verdad
