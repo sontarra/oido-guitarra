@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#081210">
+<meta name="theme-color" content="#141210">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Acordora</title>
 <meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
@@ -1159,9 +1159,21 @@ html[data-style=auri]{--hw:700;--hls:-.025em;--rad:20px}
 html[data-style=auri] :is(.lc,.unit .lc){border-radius:16px;box-shadow:var(--cshadow)}
 html[data-style=auri] :is(.band,.tband){padding-bottom:44px!important}
 html[data-style=auri] #v-afinar .band{padding:16px 0 20px!important}
-html[data-style=auri]{color-scheme:dark;--hfont:'Plus Jakarta Sans Variable',system-ui,sans-serif;--bfont:var(--hfont);--bg:#0a1512;--ink:#f3eee1;--mut:#9db0a7;--line:#22362f;--card:#12221d;--accink:#1a1405;--acc:#e9c271;--hl:#efcb80;--bink:#f7f2e6;--top:#081210;--topink:#f3eee1;--band:radial-gradient(90% 70% at 78% 0,#1a5443 0,#0f3329 45%,#0a1512 100%);--band1:#0e2b23;--gold1:#efcb80;--goldink:#1a1405;--ok:#46c28d;--bad:#f07a68;
- --ocard:linear-gradient(160deg,#ffffff1c,#ffffff0b);--ocardh:linear-gradient(160deg,#ffffff2a,#ffffff12);--oshadow:inset 0 1px 0 #ffffff1f,0 10px 30px #0003;--cshadow:inset 0 0 0 1px #ffffff12}
-html[data-style=auri] .top,html[data-style=auri] .crumb{background:#081210;box-shadow:none}
+html[data-style=auri]{color-scheme:dark;--hfont:'Plus Jakarta Sans Variable',system-ui,sans-serif;--bfont:var(--hfont);--bg:#141210;--ink:#f5efe3;--mut:#aaa196;--line:#332e29;--card:#201d1a;--accink:#1a1405;--acc:#e9c271;--hl:#efcb80;--bink:#f7f2e6;--top:#141210;--topink:#f5efe3;--band:#141210;--band1:#141210;--verde:linear-gradient(155deg,#1b6b54,#0e4636);--verdeh:linear-gradient(155deg,#207c62,#11543f);--gold1:#efcb80;--goldink:#1a1405;--ok:#46c28d;--bad:#f07a68;
+ --ocard:var(--card);--ocardh:#2a2622;--oshadow:none;--cshadow:none}
+/* fondo negro cálido y liso; el verde esmaltado va en las piezas, no en el fondo */
+html[data-style=auri] #elo.big a.oc{background:var(--verde);--bink2:#d5e4db}
+@media(hover:hover){html[data-style=auri] #elo.big a.oc:hover{background:var(--verdeh)}}
+html[data-style=auri] :is(#elo.few,#elo.many) .oa{background:var(--verde)}
+html[data-style=auri] #v-inicio:not(.preg) .iwrap::before{content:"";grid-column:2;grid-row:1;align-self:stretch;border-radius:28px;background:var(--verde)}
+html[data-style=auri] .obo canvas{background:var(--verde);border-radius:14px;padding:7px}
+html[data-style=auri] .tdisp{background:var(--verde);border-radius:22px;padding:14px 20px 12px;--bink2:#d5e4db;--okb:#8df2c0}
+html[data-style=auri] .lca{background:var(--verde)!important}
+html[data-style=auri] :is(.top,.crumb){background:var(--top);box-shadow:none}
+html[data-style=auri] .tunpick{margin-bottom:14px}
+html[data-style=auri] #oreja{justify-self:center;margin:22px 0;height:min(58vh,500px)}
+@media(min-width:641px){html[data-style=auri] #v-inicio:not(.preg) .iwrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+@media(max-width:640px){html[data-style=auri] #v-inicio:not(.preg) .iwrap::before{grid-column:1}html[data-style=auri] #oreja{margin:16px 0;height:min(35vh,310px)}}
 </style>
 <style>
 .pat{display:flex;gap:4px;margin:14px 0;max-width:520px}
