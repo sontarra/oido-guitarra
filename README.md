@@ -29,7 +29,7 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
-Online: https://sontarra.github.io/o-do-guitarra/ (también en el móvil).
+Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
 
 En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono.
 
