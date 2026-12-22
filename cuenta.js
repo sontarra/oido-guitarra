@@ -5,7 +5,7 @@
    La key es la pública de Supabase (publishable): puede verse, porque los permisos los pone la
    base de datos (supabase/cuentas.sql). */
 {
-const CFG={url:'https://ftzufdwvmzffqiccytkz.supabase.co',key:'sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',google:true,correo:false};
+const CFG={url:'https://ftzufdwvmzffqiccytkz.supabase.co',key:'sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',google:true,correo:true};
 const ON=!!(CFG.url&&CFG.key&&(CFG.google||CFG.correo));
 const LS=localStorage,rd=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}},wr=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
 const $c=s=>document.querySelector(s);

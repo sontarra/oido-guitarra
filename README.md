@@ -114,9 +114,10 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
 - [x] Tabla y permisos creados en él con `supabase/cuentas.sql`; comprobado que sin sesión no se puede leer ni escribir (22 dic)
 - [x] Entrada con Google activada en acordora.com (22 dic)
-- [ ] Probar la entrada con Google en el móvil y en el ordenador con una cuenta real
+- [x] Probar la entrada con Google en el móvil y en el ordenador con una cuenta real (22 dic)
 - [ ] Verificar la marca en Google para que al entrar ponga «Acordora» y no la dirección de supabase.co
-- [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
+- [x] Entrada con un código por correo (Resend, desde hola@acordora.com) (22 dic)
+- [ ] Añadir el registro DMARC de acordora.com en Cloudflare para que los correos no caigan en spam
 - [x] Responsable y correo de contacto en privacidad.html (22 dic)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [x] Rediseño de la interfaz (22 dic): estilo Acordora, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
