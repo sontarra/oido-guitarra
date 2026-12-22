@@ -43,6 +43,8 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `manifest.webmanifest`, `sw.js`, `icons/`: para instalarla como app (PWA) y usarla sin conexión.
 - `fonts.css`, `fonts/`: tipografías alojadas en la propia web.
 - `privacidad.html`: política de privacidad.
+- `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
+- `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `lang/`: traducciones (en, pt, fr, de, it). La app está escrita en español y traduce los textos al mostrarlos.
 - `samples/`: sonidos grabados de guitarra y bajo.
 
@@ -104,3 +106,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
 - [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
+- [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
+- [x] Base de datos «auricorda» creada en Supabase (plan gratuito, París) (22 dic)
+- [ ] Activar Google: crear la clave en Google Cloud, ponerla en Supabase, `google:true` en `cuenta.js` y probar con cuentas reales
+- [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
+- [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)

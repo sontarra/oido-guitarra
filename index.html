@@ -931,6 +931,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 <p class="hint" style="margin:14px 0 0;text-align:center"><a href="privacidad.html" style="color:inherit">Privacidad</a> · El micrófono se analiza en tu dispositivo y no se envía nada.<br>Sonidos de guitarra y bajo: FluidR3 GM, de Frank Wen (<a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit" rel="noopener" target="_blank">CC BY 3.0</a>).</p>
 </div></dialog>
 
+<script src="cuenta.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2877,13 +2878,14 @@ function renderInicio(){
  const x=buildRepaso();if(x)rows.unshift(hubRow('#leccion/x/0',svgI('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>'),'Repaso de tus fallos','Los acordes que más te cuestan: '+x.c.map(kn).join(', ')+'.'));
  B.innerHTML=`<h4 class="grp">También puedes seguir con</h4><ul class="hub">${rows.join('')}</ul>
  <h4 class="grp">Herramientas</h4><ul class="hub">${hubRow('#canciones',svgI(NOTEICO),'Canciones','Toca encima de una base: '+(SONGS.find(s=>sgP[s.id]==null)||SONGS[0]).n+' y '+(SONGS.length-1)+' más.')}${hubRow('#afinar',svgI(ICO.afi),'Afinador','Afina antes de empezar.',curTun().n)}${hubRow('#metronomo',svgI(ICO.met),'Metrónomo','Para practicar a tempo.')}${hubRow('#tocar',svgI(ICO.toc),'Tocar libre','Suena un acorde y lo buscas en tu guitarra.')}</ul>
- <p class="inil"><a class="lnk" href="#inicio" data-act="obreset">Cambiar mis respuestas (nivel y objetivo)</a></p>`;
+ <p class="inil"><a class="lnk" href="#inicio" data-act="obreset">Cambiar mis respuestas (nivel y objetivo)</a>${window.Cuenta&&Cuenta.offer()?'<br><a class="lnk" href="#inicio" data-act="cuenta">Guardar mi progreso con una cuenta (opcional)</a>':''}</p>`;
  renderRacha();
 }
 $('#v-inicio').addEventListener('click',e=>{
  const b=e.target.closest('[data-ob],[data-act]');if(!b)return;
  if(b.dataset.ob){const k=b.dataset.ob,v=k==='obj'?b.dataset.v:+b.dataset.v;obT[k]=v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ini-hero [data-act=obgo]').disabled=obT.lv==null||!obT.obj;return}
  if(b.dataset.act==='obgo'){PF={lv:obT.lv,obj:obT.obj,done:true};pfSave();RA.g=obT.g||1;rSave();renderInicio();window.scrollTo(0,0)}
+ if(b.dataset.act==='cuenta'){e.preventDefault();Cuenta.open()}
  if(b.dataset.act==='obreset'){e.preventDefault();PF.done=false;renderInicio();window.scrollTo(0,0)}
 });
 
@@ -3006,7 +3008,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent||'')&&!navigator.standalone)$('#
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.target;if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
- clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-fallos','og-racha','og-perfil'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();
+ clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-fallos','og-racha','og-perfil'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
 };
 function route(){
  const [h0,p,p2]=(location.hash||'#inicio').slice(1).split('/'),v=VG[h0]?h0:'inicio';
@@ -3031,6 +3033,14 @@ document.querySelectorAll('.band,.tband').forEach(b=>b.insertAdjacentHTML('befor
 lprogReady=true;
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{setTopH();drawNecks();renderLes()},150)});
 STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
+/* Para la cuenta opcional (cuenta.js): volver a leer el progreso guardado y repintar */
+window.OG={reload(){
+ const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+ st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');
+ lprog=rd('og-lec2');lprogE=rd('og-lecE');lprogM=rd('og-lecM');lprogO=rd('og-lecO');lprogP=rd('og-lecP');
+ const v=(location.hash||'#inicio').slice(1).split('/')[0];
+ renderLes();renderStats();renderHubs();renderRacha();if(v==='canciones')renderSongs();if(PF.done||v!=='inicio')renderInicio();
+}};
 const boot=()=>{applyCfg();renderLv();renderAll();renderModes();idle();setTopH();route()};
 if(LANG==='es'){LA.splice(0,12,...LAN.es);boot()}else{document.documentElement.classList.add('trw');LA.splice(0,12,...(LAN[LANG]||LAN.es));NO.splice(0,12,...(NOL[LANG]||NO0));boot();setLang(LANG).finally(()=>{renderAll();route();document.documentElement.classList.remove('trw')});setTimeout(()=>document.documentElement.classList.remove('trw'),2500)}
 }
