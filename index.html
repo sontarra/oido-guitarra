@@ -703,7 +703,7 @@ html.trw body{opacity:0}
 .sgb em{display:block;font-style:normal;font-size:12px;color:var(--bad);font-weight:600}
 .sgb::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:calc(var(--f,0)*100%);background:var(--acc);opacity:0}
 .sgb.on{background:color-mix(in srgb,var(--acc) 13%,transparent)}.sgb.on::after{opacity:1}
-.sgb.y span,.sgb.y em{color:var(--ok)}.sgb.n span{color:var(--bad)}.conmic .sgb{min-height:88px}
+.sgb.y span,.sgb.y em{color:var(--ok)}.sgb.n span{color:var(--bad)}.conmic .sgb{min-height:104px}.sgb em i{display:block;font-style:normal;color:var(--ok)}.sgb em i.mal{color:var(--bad)}
 .sgdias{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 24px}
 .sgd{all:unset;--sc:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;width:92px;text-align:center}
 .sgd b{font-size:18px}.sgd:focus-visible{outline:2px solid var(--acc);border-radius:8px}
@@ -2380,12 +2380,14 @@ function spLoop(now){
  SP.raf=requestAnimationFrame(spLoop);if(now-SP.t<15||!an3)return;SP.t=now;
  if(!SP.buf)SP.buf=new Float32Array(an3.fftSize);an3.getFloatTimeDomainData(SP.buf);
  if(now<(SP.mute||0)){SP.pend=null;return} // mientras suena la demo no se escucha
+ // la misma nota otra vez: el volumen apenas sube, pero el ataque se nota en el espectro
+ if(now-tuOn>130&&golpe(SP.buf,ctx.sampleRate,90,5000)>.4){tuOn=now;tuHist=[]}
  const r=tuneStep(SP.buf,ctx.sampleRate,now);
  // un fallo solo cuenta si la nota equivocada se mantiene un momento y no llega la buena
  if(SP.pend){const P=SP.pend;if(r&&tuM!=null&&Math.abs(tuM-P.m)<.5)P.n++;
   if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+'. Busca la nota azul que parpadea.';spRender()}}}
  if(!r||tuM==null)return;
- const m=tuM;if(!(tuOn>SP.lastOn||SP.lastM==null||Math.abs(m-SP.lastM)>.6))return;
+ const m=tuM,igual=SP.lastM!=null&&Math.abs(m-SP.lastM)<=.6;if(igual&&(tuOn-SP.lastOn<120||now-tuOn<70))return; // 70 ms: que ya no quede sonido de antes del golpe
  SP.lastOn=tuOn;SP.lastM=m;spNote(m,now);
 }
 function spNote(m,now){
@@ -2498,7 +2500,7 @@ function ryLoop(){
 function ryBeats(k,ci){document.querySelectorAll('#rybeats i').forEach((x,j)=>{x.classList.toggle('on',j===k);x.classList.toggle('ci',ci)})}
 function ryChroma(c,rms){ // llamado desde tick(): acumula el cromagrama de cada compás
  if(!RY.on)return;const rel=ctx.currentTime-RY.t0;if(rel<0)return;const b=Math.floor(rel/RY.bd),pos=rel-b*RY.bd;
- if(b>=RY.bars||pos<.15||pos>RY.bd-.05)return;const B=RY.bar[b];B.mx=Math.max(B.mx||0,rms||0);for(let i=0;i<12;i++)B.acc[i]+=c[i];if(fbass!=null){B.bv[fbass]++;B.nb++}
+ if(b>=RY.bars||pos<.15||pos>RY.bd-.05)return;const B=RY.bar[b];B.nt=(B.nt||0)+1;if(rms>=MINRMS)B.son=(B.son||0)+1;for(let i=0;i<12;i++)B.acc[i]+=c[i];if(fbass!=null){B.bv[fbass]++;B.nb++}
 }
 function ryEval(){
  const L=curL();ryStop();document.querySelectorAll('[data-act="rygo"],[data-act="rydemo"]').forEach(b=>b.disabled=false);ryBeats(-1);
@@ -2614,6 +2616,16 @@ function refineF0(b,sr,f){
  for(const m of[3,2]){const c=f*m;if(c>1100)continue;
   const other=S(f,k=>k%m!=0),shared=S(f,k=>k%m==0);if(other<.45*shared){f=c;break}}
  return f;
+}
+/* Fuerza del ataque: cuánto sube el espectro entre lo y hi Hz respecto a hace unos 40 ms (0 = nada nuevo).
+   Sirve aunque la nota anterior siga sonando igual de fuerte, que es lo que pasa al repetir una nota. */
+const GP={re:new Float64Array(1024),im:new Float64Array(1024),w:Float64Array.from({length:1024},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/1024))};
+function golpe(b,sr,lo,hi){
+ const bw=sr/1024,a=Math.max(1,Math.ceil(lo/bw)),z=Math.floor(hi/bw),
+  mag=atras=>{const o=b.length-1024-Math.round(atras*sr);for(let i=0;i<1024;i++){GP.re[i]=b[o+i]*GP.w[i];GP.im[i]=0}fft(GP.re,GP.im,false);const m=[];for(let k=a;k<=z;k++)m.push(Math.hypot(GP.re[k],GP.im[k]));return m},
+  n=mag(0),p1=mag(.032),p2=mag(.04),p3=mag(.048);let sube=0,antes=0;
+ for(let k=0;k<n.length;k++){sube+=Math.max(0,n[k]-Math.max(p1[k],p2[k],p3[k]));antes+=p2[k]}
+ return sube/(antes+.05);
 }
 function tuneStep(b,sr,now){ // devuelve el estado a mostrar, o null si no hay nada nuevo
  // ataque nuevo: la energía de los últimos 10 ms sube mucho respecto a la reciente
@@ -2985,8 +2997,8 @@ $('#bttempo').oninput=e=>{if(!bt)return;bt.bpm=+e.target.value;$('#btbpm').textC
 const SONGS=[
  {id:'martinillo',lv:0,n:'Martinillo',o:'Canción infantil francesa del siglo XVIII',bpm:104,m:4,g:'folk',x:2,ch:'G|G|G|G|G|G|G|G',
   me:'G4 A4 B4 G4|G4 A4 B4 G4|B4 C5 D5:2|B4 C5 D5:2|D5:.5 E5:.5 D5:.5 C5:.5 B4 G4|D5:.5 E5:.5 D5:.5 C5:.5 B4 G4|G4 D4 G4:2|G4 D4 G4:2'},
- {id:'himno',lv:0,n:'Himno de la alegría',o:'Beethoven, Novena sinfonía (1824)',bpm:100,m:4,g:'folk',ch:'G|D|G|D|G|D|G|D G|D|G|D|D|G|D|G|D G',
-  me:'B4 B4 C5 D5|D5 C5 B4 A4|G4 G4 A4 B4|B4:1.5 A4:.5 A4:2|B4 B4 C5 D5|D5 C5 B4 A4|G4 G4 A4 B4|A4:1.5 G4:.5 G4:2|A4 A4 B4 G4|A4 B4:.5 C5:.5 B4 G4|A4 B4:.5 C5:.5 B4 A4|G4 A4 D4:2|B4 B4 C5 D5|D5 C5 B4 A4|G4 G4 A4 B4|A4:1.5 G4:.5 G4:2'},
+ {id:'himno',lv:0,n:'Himno de la alegría',o:'Beethoven, Novena sinfonía (1824)',bpm:100,m:4,g:'folk',ch:'C|G|C|G|C|G|C|G C|G|C|G|G|C|G|C|G C',
+  me:'E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|E5:1.5 D5:.5 D5:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2|D5 D5 E5 C5|D5 E5:.5 F5:.5 E5 C5|D5 E5:.5 F5:.5 E5 D5|C5 D5 G4:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2'},
  {id:'estrellita',lv:0,n:'Estrellita, ¿dónde estás?',o:'Melodía francesa del siglo XVIII',bpm:100,m:4,g:'folk',ch:'G|C G|C G|D G|G C|G D|G C|G D|G|C G|C G|D G',
   me:'G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2|D5 D5 C5 C5|B4 B4 A4:2|D5 D5 C5 C5|B4 B4 A4:2|G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2'},
  {id:'cumple',lv:1,n:'Cumpleaños feliz',o:'Melodía de 1893, hoy de dominio público',bpm:104,m:3,g:'vals',up:1,ch:'G|D|D|G|G|C|G D|G',
@@ -3048,7 +3060,7 @@ async function sgStart(mic,range){
  if(mic&&!await startMic()){$('#sgmsg').innerHTML=micHelp();return}
  if(ML.lis)mmUnlisten();sgStop();ac();mStop();btStop();ryStop();stopAll();ML.hl=-1;
  const S=sgPrep(SGI[sgCur]),G=SGR[S.g]||GR[S.g],n=G.n||16,bpm=+$('#sgtempo').value||S.bpm,bd=S.m*60/bpm,aur=$('#sgaur').checked,t=ctx.currentTime+.15,b0=range?range[0]:0;
- SG={S,G,n,bpm,bd,mic,b0,range:!!range,tot:SA.on?sgOne(S):S.bars.length,full:!mic||aur,mel:(ML.on||$('#sgmel').checked)&&(!mic||aur),sh:ML.on?S.tsh:0,gui:!mic&&$('#sggui').checked,step:0,t,t0:t+bd,mi:range?Math.max(0,S.mel.findIndex(e=>e.p>=b0*S.m)):0,nb:range?range[1]:S.bars.length,ui:'',ok:[],lt:0,cells:[...document.querySelectorAll('#sgchart .sgb')]};
+ SG={S,G,n,bpm,bd,mic,b0,range:!!range,tot:SA.on?sgOne(S):S.bars.length,full:!mic||aur,mel:(ML.on||$('#sgmel').checked)&&(!mic||aur),sh:ML.on?S.tsh:0,gui:!mic&&$('#sggui').checked,step:0,t,t0:t+bd,mi:range?Math.max(0,S.mel.findIndex(e=>e.p>=b0*S.m)):0,nb:range?range[1]:S.bars.length,ui:'',ok:[],tp:[],lt:0,gol:[],clics:[],lg:0,lc:0,lat:undefined,cells:[...document.querySelectorAll('#sgchart .sgb')]};
  if(SG.mi<0)SG.mi=S.mel.length;
  if(!SA.on)SG.cells.forEach(c=>{c.classList.remove('on','y','n');c.style.setProperty('--f',0);const e=c.querySelector('em');if(e)e.remove()});
  if(mic){mstate='idle';if(!RY.td)RY.td=new Float32Array(an2.fftSize);Object.assign(RY,{bd,bars:SG.nb,t0:SG.t0,on:true,bar:S.bars.map(()=>({acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0}))})}
@@ -3095,19 +3107,40 @@ function sgShow(b,ci){
  if(SA.on&&!SA.chk&&b>0){$('#sgch').textContent='?';$('#sgnx').textContent='';return}
  $('#sgch').textContent=kn(cur);$('#sgnx').textContent=nx?'Después: '+kn(nx):'';
 }
+/* Tempo con el micro. Los rasgueos se buscan por debajo de 700 Hz, donde el clic del metrónomo no llega. Los clics
+   del compás de cuenta, si el micro los oye por el altavoz, dan el retraso del aparato (altavoz + micro). */
+function sgPulso(now,rel){
+ if(!an3)return;if(!RY.b3)RY.b3=new Float32Array(an3.fftSize);an3.getFloatTimeDomainData(RY.b3);
+ const sr=ctx.sampleRate;
+ if(rel<0&&now-SG.lc>.2&&golpe(RY.b3,sr,1500,3200)>.8){SG.lc=now;SG.clics.push(now)}
+ if(now-SG.lg>.18&&golpe(RY.b3,sr,90,700)>.35){SG.lg=now;SG.gol.push(now)}
+ if(rel>=0&&SG.lat===undefined){
+  const bt=60/SG.bpm,d=[];for(let j=0;j<SG.S.m;j++){const t=SG.t0-SG.bd+j*bt,c=SG.clics.find(x=>x>t&&x<t+Math.min(.4,bt*.8));if(c)d.push(c-t)}
+  const med=d.sort((a,b)=>a-b)[d.length>>1],ok=d.filter(x=>Math.abs(x-med)<.03).length>=SG.S.m-1;SG.lat=ok?med:null}
+}
+// segundos entre el primer pulso del compás y el rasgueo más cercano (un rasgueo se detecta unos 20 ms más tarde que un clic)
+const sgDif=b=>{const t=SG.t0+b*SG.bd+(SG.lat==null?.12:SG.lat)+.02,p=60/SG.bpm;let r=null;for(const g of SG.gol)if(g-t>-.4*p&&g-t<.55*p&&(r==null||Math.abs(g-t)<Math.abs(r)))r=g-t;return r};
+function sgTempo(b){ // 0 a tiempo, 1 tarde, -1 pronto, null si no se sabe
+ let d=sgDif(b);if(d==null)return null;
+ if(SG.lat==null){ // sin clics de referencia (auriculares): se compara con cómo entra en los demás compases
+  const o=[];for(let k=0;k<=b;k++){const x=sgDif(k);if(x!=null)o.push(x)}if(o.length<4)return null;d-=o.sort((x,y)=>x-y)[o.length>>1]}
+ const tol=Math.max(.08,Math.min(.12,.17*60/SG.bpm));return d>tol?1:d<-tol?-1:0;
+}
+const TPT={0:'a tiempo',1:'tarde','-1':'pronto'};
 /* Con el micro: qué acorde se oye en un compás (null si no suena nada) y su marca en el cuadro */
 function sgHear(b){
  const S=SG.S,B=RY.bar[b],pool=S.keys.map(kc);if(!B||B.acc.reduce((a,x)=>a+x,0)<=1e-6)return{h:null,ok:false};
- const bm=Math.max(...B.bv),bass=B.nb&&bm>=.4*B.nb?B.bv.indexOf(bm):null,h=rank(B.acc,pool.length<3?ALL7.concat(pool):pool,bass)[0].c,ok=S.bars[b].some(k=>same(h,kc(k)));
- return ok||B.mx>=MINRMS?{h,ok}:{h:null,ok:false};
+ const bm=Math.max(...B.bv),bass=B.nb&&bm>=.4*B.nb?B.bv.indexOf(bm):null,h=rank(B.acc,pool.length<3&&new Set(S.bars[b]).size<2?ALL7.concat(pool):pool,bass)[0].c,ok=S.bars[b].some(k=>same(h,kc(k)));
+ return B.son>=.3*B.nt?{h,ok}:{h:null,ok:false}; // si solo suena a ratos es el clic del metrónomo, no la guitarra
 }
 function sgMark(b){
- if(SG.ok[b]!=null)return;const r=sgHear(b),c=SG.cells[b];SG.ok[b]=r.ok;
- if(c){c.classList.add(r.ok?'y':'n');c.insertAdjacentHTML('beforeend',`<em>${r.ok?'✓':r.h?'oí '+cn(r.h.r,r.h.q):'sin sonido'}</em>`)}
+ if(SG.ok[b]!=null)return;const r=sgHear(b),c=SG.cells[b],t=r.h?sgTempo(b):null;SG.ok[b]=r.ok;SG.tp[b]=t;
+ if(c){c.classList.add(r.ok?'y':'n');c.insertAdjacentHTML('beforeend',`<em>${r.ok?'✓':r.h?'oí '+cn(r.h.r,r.h.q):'sin sonido'}${t==null?'':`<i class="${t?'mal':''}">${TPT[t]}</i>`}</em>`)}
 }
 function sgLoop(){
  if(!SG)return;SG.raf=requestAnimationFrame(sgLoop);
  const now=ctx.currentTime,rel=now-SG.t0,bd=SG.bd,S=SG.S;
+ if(SG.mic)sgPulso(now,rel);
  if(SG.tEnd&&now>SG.tEnd){sgFinish();return}
  if(ML.on&&S.tab)mmHL(rel);
  if(rel<0){const bt0=Math.min(S.m-1,Math.max(0,Math.floor((rel+bd)/(bd/S.m)))),key='c'+bt0;if(key!==SG.ui){SG.ui=key;$('#sgst').textContent='Prepárate: '+(bt0+1)+'…';sgShow(SG.b0,0)}return}
@@ -3115,7 +3148,7 @@ function sgLoop(){
  const f=(rel-(b-SG.b0)*bd)/bd,row=S.bars[b],ci=Math.min(row.length-1,Math.floor(f*row.length)),key=b+':'+ci;
  if(SG.cells[b])SG.cells[b].style.setProperty('--f',f.toFixed(3));
  if(SG.mic){for(let k=SG.ok.length;k<b;k++)sgMark(k);
-  if(now-SG.lt>.25&&f*bd>.7){SG.lt=now;const r=sgHear(b),t='Compás '+(b%SG.tot+1)+' de '+SG.tot+' · '+(r.h?'oigo '+cn(r.h.r,r.h.q):'no te oigo');if(SG.tx!==t){SG.tx=t;$('#sgst').textContent=t}}}
+  if(now-SG.lt>.25&&f*bd>.7){SG.lt=now;const r=sgHear(b),tp=r.h?sgTempo(b):null,t='Compás '+(b%SG.tot+1)+' de '+SG.tot+' · '+(r.h?'oigo '+cn(r.h.r,r.h.q):'no te oigo')+(tp==null?'':' · '+TPT[tp]);if(SG.tx!==t){SG.tx=t;$('#sgst').textContent=t}}}
  if(key===SG.ui)return;SG.ui=key;
  $('#sgst').textContent=SG.mic&&ci&&SG.tx?SG.tx:'Compás '+(b%SG.tot+1)+' de '+SG.tot;sgShow(b,ci);
  SG.cells.forEach((c,k)=>{c.classList.toggle('on',k===b);if(k<b)c.style.setProperty('--f',0)});
@@ -3125,10 +3158,12 @@ function sgFinish(){
  const mic=SG.mic,S=SG.S;
  if(!mic){const q=SG.range||SA.on;sgStop();if(!q)$('#sgmsg').textContent=ML.on?(ML.ear?'':'¿Ya te la sabes? Pulsa Tocar con el micro y toca la melodía nota a nota: la app te espera en cada una.'):'¿Ya te la sabes? Quita la guitarra de la base y toca tú los acordes, o pulsa Tocar con el micro para que la app te puntúe.';return}
  RY.on=false;$('#sgmsg').textContent='';S.bars.forEach((_,b)=>sgMark(b));const ok=SG.ok.filter(x=>x).length;
+ const tp=SG.tp.filter(x=>x!=null),nt=x=>tp.filter(y=>y===x).length,tn=nt(1),pr=nt(-1),
+  ptxt=tp.length<S.bars.length/2?'':`<p>Tempo: ${nt(0)} de ${tp.length} compases a tiempo.${Math.max(tn,pr)<tp.length/4?'':tn>=pr?' Sueles entrar tarde: prepara el acorde siguiente en el último pulso.':' Sueles adelantarte: espera al clic.'}</p>`;
  const sc=ok/S.bars.length,st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0;
  if(sgP[sgCur]==null||st>sgP[sgCur]){sgP[sgCur]=st;sgSave()}rAdd();
  sgStop();
- $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${S.bars.length} compases con el acorde bueno</p><p>${sc>=.9?'¡Canción completa! Prueba a subir el tempo.':sc>=.6?'Muy bien. Mira los compases en rojo: ahí el cambio llegó tarde o el acorde no sonó claro.':'Baja el tempo y prepara los dedos del siguiente acorde en el último pulso de cada compás.'}</p></div>`;
+ $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${S.bars.length} compases con el acorde bueno</p>${ptxt}<p>${sc>=.9?'¡Canción completa! Prueba a subir el tempo.':sc>=.6?'Muy bien. Mira los compases en rojo: ahí el cambio llegó tarde o el acorde no sonó claro.':'Baja el tempo y prepara los dedos del siguiente acorde en el último pulso de cada compás.'}</p></div>`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('#sgplay').onclick=()=>{if(SG&&!SG.mic)sgStop();else sgStart(false)};
