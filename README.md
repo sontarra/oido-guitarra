@@ -1,4 +1,4 @@
-# Auricorda
+# Acordora
 
 Web gratuita para aprender guitarra y a sacar acordes de oído. En español, inglés, portugués, francés, alemán e italiano.
 
@@ -27,12 +27,12 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Melodía nota a nota**: en 9 de las 12 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
 - **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
-### Afinador
+### Herramientas
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎): 3 estilos completos (Clásica, Vintage, Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎): 4 estilos completos (Acordora, el de serie, a juego con el logo; Clásica, Vintage y Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
@@ -107,7 +107,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
 - [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
-- [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
+- [x] Nombre definitivo: Acordora (22 dic; antes Auricorda). El logo no cambia. No se tocan los archivos icons/auricorda-*, las claves og-* ni el prefijo AURICORDA1. de los códigos de progreso
+- [ ] Registrar el dominio
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
@@ -117,3 +118,10 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages
+- [x] Rediseño de la interfaz (22 dic): estilo Acordora, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
+- [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
+- [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
+- [x] Imágenes 3D con movimiento en las secciones (icons/clavijero, metronomo, mastil, escalera y disco.webp, tiras de fotogramas), Herramientas con Afinar y Metrónomo, y tarjetas en las lecciones (22 dic)
+- [x] Acabado más profesional (22 dic): estilo Acordora con modo día (crema) y modo noche (azul), tarjetas verdes y letra Plus Jakarta Sans, opciones en tarjetas con objetos 3D (guitarra, auriculares, libro, micrófono, nota y púa), afinador con regla y clavijero, tablatura con ritmo y cuadro de acordes nuevos
+- [x] Objetos 3D rehechos con materiales reales (madera, cuero, acero, vinilo) y más resolución: icons/x.webp y, a la mitad, icons/x-s.webp para tarjetas pequeñas (22 dic)
+- [ ] Probar el rediseño en un móvil de verdad
