@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#121110">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Auricorda</title>
+<title>StrumEar</title>
 <meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Auricorda">
+<meta name="apple-mobile-web-app-title" content="StrumEar">
 <meta name="description" content="Aprende a sacar acordes de guitarra de oído: lecciones con micrófono, entrenamiento auditivo y afinador. Gratis y en español.">
 <style>
 :root{--band:radial-gradient(120% 90% at 30% 40%,#e9a23b 0,#b94a1a 45%,#2a1208 95%);--bink:#fff;--hl:#ffd27a;--top:#1e0f08;--hw:#d7dde2;--bink2:color-mix(in srgb,var(--bink) 72%,transparent);--bpanel:color-mix(in srgb,var(--bink) 12%,transparent);color-scheme:light dark;--bg:light-dark(#fbf8f4,#130c09);--ink:light-dark(#22160f,#f3ebe1);--mut:light-dark(#6b584b,#b9a796);--line:light-dark(#e7ddd0,#382820);--card:light-dark(#fff,#1d130f);--wood:light-dark(#3a2118,#24150f);--ivory:#f7eddd;--acc:#ff5a36;--brass:#dcaa48;--ok:#2f9e6a;--bad:#e0453a}
@@ -204,7 +204,7 @@ html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:no
 .lead,.lsub{text-wrap:pretty}h2,h3,h4{text-wrap:balance}
 </style>
 <header class="top"><div class="wrap">
-<h1><img src="icons/auricorda-192.png" alt="">Auricorda</h1>
+<h1><img src="icons/auricorda-192.png" alt="">StrumEar</h1>
 <nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><a href="#oido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#escalas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><circle cx="5" cy="17" r="0.6"/></svg><span>Escalas</span></a><a href="#canciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Canciones</span></a><a href="#afinador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinador</span></a></nav>
 <button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
@@ -853,7 +853,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 </section>
 
 <style>
-/* ========== Estilo Auricorda: esmalte verde, marfil y dorado ========== */
+/* ========== Estilo StrumEar: esmalte verde, marfil y dorado ========== */
 html[data-style=auri]{color-scheme:light;--accink:#fff;--bg:#f3efe5;--ink:#14231d;--mut:#586860;--line:#d8d3c2;--card:#fffdf7;
  --band:radial-gradient(130% 150% at 12% 0,#24705a 0,#125040 42%,#08291f 100%);--bink:#f8f1e1;--hl:#ecca7c;--acc:#8f600f;--top:#07231b;--topink:#efe7d3;
  --hfont:'Yeseva One',Georgia,serif;--bfont:'Source Sans 3',system-ui,sans-serif;--hw:400;--edgeh:5px;--edge:linear-gradient(#fbe6ae,#c4923a 55%,#7a5414);
@@ -1168,7 +1168,7 @@ try{lat=localStorage.getItem('og-lat')==='1'}catch(e){}
 /* ---------- Ajustes ---------- */
 /* ---------- Estilos ---------- */
 const STY=[
- {id:'auri',n:'Auricorda',d:'Verde esmaltado, marfil y clavijas doradas, como el logo. Mástil de ébano.',wood:['#2a2421','#151110'],frets:'#d8b25e',inl:'pearl',str:'steel',font:'Yeseva One'},
+ {id:'auri',n:'StrumEar',d:'Verde esmaltado, marfil y clavijas doradas, como el logo. Mástil de ébano.',wood:['#2a2421','#151110'],frets:'#d8b25e',inl:'pearl',str:'steel',font:'Yeseva One'},
  {id:'clasica',n:'Clásica',d:'Cedro, palisandro y mosaico de roseta. Tipografía con serifa.',wood:['#4a2a1c','#2e1910'],frets:'#cfc9bd',inl:null,str:'nylon',font:'Fraunces'},
  {id:'vintage',n:'Vintage',d:'Mástil de arce, puntos negros, golpeador negro y cromados.',wood:['#ecca8c','#d6a962'],frets:'#d9dcdf',inl:'dot',str:'steel',font:'Righteous'},
  {id:'rock',n:'Rock',d:'Palisandro oscuro, incrustaciones de nácar, caoba cereza y dorados.',wood:['#2b1a13','#170e0a'],frets:'#d8cfb8',inl:'trap',str:'steel',font:'Anton'}

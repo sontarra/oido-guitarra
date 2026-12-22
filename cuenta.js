@@ -1,4 +1,4 @@
-/* Auricorda: cuenta opcional para guardar el progreso.
+/* StrumEar: cuenta opcional para guardar el progreso.
    Sin cuenta no se conecta a ningún sitio y la app funciona igual: el progreso vive en el
    dispositivo (localStorage) y la cuenta solo guarda una copia que se combina entre dispositivos.
    La cuenta solo aparece en la app si está activada alguna forma de entrar: google o correo.
@@ -168,7 +168,7 @@ function paint(){
 }
 function open(){const d=$c('#cfg');if(d&&!d.open){$c('#cfgb').click();d.scrollTop=0}}
 /* ---------- Copiar y pegar el progreso (sin cuenta): para cambiar de dirección web o de dispositivo ---------- */
-const PRE='AURICORDA1.';
+const PRE='AURICORDA1.'; /* no cambiar: hay códigos de progreso ya copiados con este prefijo */
 const pack=()=>PRE+b64(new TextEncoder().encode(JSON.stringify(local())));
 function unpack(s){
  s=s.replace(/\s+/g,'');const i=s.indexOf(PRE);if(i<0)throw new Error('sin código');

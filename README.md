@@ -1,4 +1,4 @@
-# Auricorda
+# StrumEar
 
 Web gratuita para aprender guitarra y a sacar acordes de oído. En español, inglés, portugués, francés, alemán e italiano.
 
@@ -32,7 +32,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎): 4 estilos completos (Auricorda, el de serie, a juego con el logo; Clásica, Vintage y Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎): 4 estilos completos (StrumEar, el de serie, a juego con el logo; Clásica, Vintage y Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
 
 ## Cómo probarla
 Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
@@ -107,7 +107,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
 - [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
-- [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
+- [x] Nombre definitivo: StrumEar (22 dic; antes Auricorda, había marcas parecidas). El logo no cambia. Los archivos icons/auricorda-* y las claves og-* conservan su nombre
+- [ ] Registrar el dominio
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
@@ -117,7 +118,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages
-- [x] Rediseño de la interfaz (22 dic): estilo Auricorda, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
+- [x] Rediseño de la interfaz (22 dic): estilo StrumEar, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
 - [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
 - [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
 - [ ] Probar el rediseño en un móvil de verdad

@@ -1,4 +1,4 @@
--- Cuentas opcionales de Auricorda: una fila por persona con su progreso.
+-- Cuentas opcionales de StrumEar: una fila por persona con su progreso.
 -- Cada persona solo puede leer y escribir su propia fila.
 create table public.progreso (
   user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
