@@ -111,7 +111,9 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
-- [ ] Crear en él la tabla y los permisos (`supabase/cuentas.sql`)
+- [x] Tabla y permisos creados en él con `supabase/cuentas.sql`; comprobado que sin sesión no se puede leer ni escribir (22 dic)
 - [ ] Activar Google: crear la clave en Google Cloud, ponerla en Supabase, `google:true` en `cuenta.js`, quitar «próximamente» de privacidad.html y probar con cuentas reales
 - [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
 - [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
+- [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
+- [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages

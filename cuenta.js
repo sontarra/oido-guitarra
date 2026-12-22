@@ -167,8 +167,35 @@ function paint(){
  const s=box.querySelector('.cu-s');s.textContent=MSG[state]||'';s.hidden=!s.textContent;
 }
 function open(){const d=$c('#cfg');if(d&&!d.open){$c('#cfgb').click();d.scrollTop=0}}
+/* ---------- Copiar y pegar el progreso (sin cuenta): para cambiar de dirección web o de dispositivo ---------- */
+const PRE='AURICORDA1.';
+const pack=()=>PRE+b64(new TextEncoder().encode(JSON.stringify(local())));
+function unpack(s){
+ s=s.replace(/\s+/g,'');const i=s.indexOf(PRE);if(i<0)throw new Error('sin código');
+ const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(i+PRE.length).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+ if(!isO(v)||!KEYS.some(k=>isO(v[k])))throw new Error('código no válido');
+ return v;
+}
+function startMove(){
+ const foot=$c('#cfg .foot');if(!foot)return;
+ const d=document.createElement('div');d.id='mover';
+ d.innerHTML='<h3>Llevar mi progreso a otro sitio</h3><p class="hint">Copia tu progreso aquí y pégalo en la app de otro navegador o dispositivo. Se suma a lo que ya haya allí.</p><div class="row"><button data-mv="copy">Copiar mi progreso</button><button data-mv="paste">Pegar progreso</button></div><div class="mv-b" hidden><textarea rows="4" aria-label="Código de progreso" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button class="pri" data-mv="add">Añadir este progreso</button></div><p class="hint" role="status" hidden></p>';
+ const st=document.createElement('style');
+ st.textContent='#mover .hint{margin:0 0 10px}#mover .hint[role=status]{margin:10px 0 0}#mover .mv-b{margin-top:10px}#mover textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;resize:vertical;overflow-wrap:anywhere}';
+ document.head.append(st);foot.before(d);
+ const bx=d.querySelector('.mv-b'),ta=d.querySelector('textarea'),add=d.querySelector('[data-mv=add]'),ms=d.querySelector('[role=status]'),say=t=>{ms.textContent=t;ms.hidden=!t};
+ d.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-mv]');if(!b)return;const a=b.dataset.mv;
+  if(a==='copy'){const c=pack();
+   try{await navigator.clipboard.writeText(c);bx.hidden=true;say('Copiado. Ahora pégalo en el otro sitio.')}
+   catch(_){bx.hidden=false;add.hidden=true;ta.readOnly=true;ta.value=c;ta.focus();ta.select();say('Selecciona todo el texto y cópialo.')}}
+  else if(a==='paste'){bx.hidden=false;add.hidden=false;ta.readOnly=false;ta.value='';say('');ta.focus()}
+  else{let v;try{v=unpack(ta.value)}catch(_){say('Ese texto no es un código de progreso. Cópialo entero e inténtalo otra vez.');return}
+   put(merge(local(),v));refresh();if(ses)sync();bx.hidden=true;ta.value='';say('Progreso añadido.')}
+ });
+}
 function start(){
- if(!ON)return;
+ startMove();if(!ON)return;
  const h=$c('#cfg .in > h2');if(!h)return;
  const st=document.createElement('style');
  st.textContent='#cuenta{margin:0 0 4px}#cuenta .hint{margin:0 0 10px}#cuenta .cu-m{margin:0 0 2px;font-weight:600;overflow-wrap:anywhere}#cuenta .cu-s{margin:8px 0}#cuenta .cu-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font:500 16px system-ui,sans-serif;letter-spacing:0;text-transform:none}#cuenta .cu-f{margin:12px 0 0}#cuenta .cu-f label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}#cuenta .cu-f .row{flex-wrap:nowrap;margin:0}#cuenta .cu-f input{flex:1;min-width:0;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;box-sizing:border-box}#cuenta .cu-f button{flex:none}';
