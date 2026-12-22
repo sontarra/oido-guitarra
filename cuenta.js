@@ -154,14 +154,14 @@ function paint(){
  const f=ses?'in':mail?'code':'out';
  if(box.dataset.f!==f){
   box.dataset.f=f;clearTimeout(delT);delT=0;
-  box.innerHTML='<h3>Cuenta (opcional)</h3>'+(ses
+  box.innerHTML='<h3>Cuenta (opcional)</h3><div class="cc">'+(ses
    ?'<p class="cu-m"></p><p class="hint cu-s" role="status"></p><div class="row"><button class="ghost" data-cu="out">Cerrar sesión</button><button class="ghost" data-cu="del">Borrar mi cuenta</button></div>'
    :mail
    ?'<form class="cu-f" data-f="code"><label for="cu-code">Código</label><div class="row"><input id="cu-code" name="c" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" required><button class="pri">Entrar</button></div></form><p class="hint cu-s" role="status"></p><button class="ghost" data-cu="other">Usar otro correo</button>'
    :'<p class="hint">Guarda tu progreso y síguelo en otro móvil u ordenador. Sin cuenta la app funciona igual.</p>'
     +(CFG.google?'<button class="cu-g" data-cu="in">'+G+'<span>Continuar con Google</span></button>':'')
     +(CFG.correo?'<form class="cu-f" data-f="mail"><label for="cu-mail">Correo electrónico</label><div class="row"><input id="cu-mail" name="m" type="email" autocomplete="email" maxlength="254" required><button>Enviar código</button></div></form>':'')
-    +'<p class="hint cu-s" role="status"></p>');
+    +'<p class="hint cu-s" role="status"></p>')+'</div>';
  }
  if(ses)box.querySelector('.cu-m').textContent=ses.email;
  const s=box.querySelector('.cu-s');s.textContent=MSG[state]||'';s.hidden=!s.textContent;
@@ -177,12 +177,12 @@ function unpack(s){
  return v;
 }
 function startMove(){
- const foot=$c('#cfg .foot');if(!foot)return;
- const d=document.createElement('div');d.id='mover';
- d.innerHTML='<h3>Llevar mi progreso a otro sitio</h3><p class="hint">Copia tu progreso aquí y pégalo en la app de otro navegador o dispositivo. Se suma a lo que ya haya allí.</p><div class="row"><button data-mv="copy">Copiar mi progreso</button><button data-mv="paste">Pegar progreso</button></div><div class="mv-b" hidden><textarea rows="4" aria-label="Código de progreso" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button class="pri" data-mv="add">Añadir este progreso</button></div><p class="hint" role="status" hidden></p>';
+ const d=$c('#mover');if(!d)return;
+ const ic=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
+ d.innerHTML='<button class="cr" data-mv="copy">'+ic('M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9')+'<b>Copiar mi progreso<small>Para llevarlo a otro navegador o dispositivo</small></b></button><button class="cr" data-mv="paste">'+ic('M8 5.5H5.5v14h13v-14H16M9 3.5h6v4H9zM12 10.5v5.5M9.5 13.5 12 16l2.5-2.5')+'<b>Pegar progreso<small>Se suma a lo que ya haya aquí</small></b></button><div class="mv-b" hidden><textarea rows="4" aria-label="Código de progreso" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button class="pri" data-mv="add">Añadir este progreso</button></div><p class="hint" role="status" hidden></p>';
  const st=document.createElement('style');
- st.textContent='#mover .hint{margin:0 0 10px}#mover .hint[role=status]{margin:10px 0 0}#mover .mv-b{margin-top:10px}#mover textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;resize:vertical;overflow-wrap:anywhere}';
- document.head.append(st);foot.before(d);
+ st.textContent='#mover .hint{margin:0;padding:4px 16px 14px 54px}#mover .mv-b{padding:4px 16px 12px 54px}#mover textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;resize:vertical;overflow-wrap:anywhere}';
+ document.head.append(st);
  const bx=d.querySelector('.mv-b'),ta=d.querySelector('textarea'),add=d.querySelector('[data-mv=add]'),ms=d.querySelector('[role=status]'),say=t=>{ms.textContent=t;ms.hidden=!t};
  d.addEventListener('click',async e=>{
   const b=e.target.closest('[data-mv]');if(!b)return;const a=b.dataset.mv;
@@ -196,11 +196,10 @@ function startMove(){
 }
 function start(){
  startMove();if(!ON)return;
- const h=$c('#cfg .in > h2');if(!h)return;
+ box=$c('#cuenta');if(!box)return;
  const st=document.createElement('style');
- st.textContent='#cuenta{margin:0 0 4px}#cuenta .hint{margin:0 0 10px}#cuenta .cu-m{margin:0 0 2px;font-weight:600;overflow-wrap:anywhere}#cuenta .cu-s{margin:8px 0}#cuenta .cu-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font:500 16px system-ui,sans-serif;letter-spacing:0;text-transform:none}#cuenta .cu-f{margin:12px 0 0}#cuenta .cu-f label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}#cuenta .cu-f .row{flex-wrap:nowrap;margin:0}#cuenta .cu-f input{flex:1;min-width:0;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;box-sizing:border-box}#cuenta .cu-f button{flex:none}';
+ st.textContent='#cuenta .cc{padding:14px 16px}#cuenta .hint{margin:0 0 10px}#cuenta .cu-m{margin:0 0 2px;font-weight:600;overflow-wrap:anywhere}#cuenta .cu-s{margin:8px 0}#cuenta .cu-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font:500 16px system-ui,sans-serif;letter-spacing:0;text-transform:none}#cuenta .cu-f{margin:12px 0 0}#cuenta .cu-f label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}#cuenta .cu-f .row{flex-wrap:nowrap;margin:0}#cuenta .cu-f input{flex:1;min-width:0;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;box-sizing:border-box}#cuenta .cu-f button{flex:none}';
  document.head.append(st);
- box=document.createElement('div');box.id='cuenta';(h.nextElementSibling.matches('p')?h.nextElementSibling:h).after(box);
  box.addEventListener('click',e=>{
   const b=e.target.closest('[data-cu]');if(!b)return;const a=b.dataset.cu;
   if(a==='in'){b.disabled=true;login().catch(()=>{b.disabled=false;state='fail';paint()})}

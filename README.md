@@ -32,7 +32,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎): 4 estilos completos (Acordora, el de serie, a juego con el logo; Clásica, Vintage y Rock) que cambian colores, tipografía y detalles de guitarra (mástil, trastes, incrustaciones, roseta, filete). También idioma, Do Re Mi o C D E, modo zurdo, texto grande, volumen y borrar progreso.
+- **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar y privacidad).
 
 ## Cómo probarla
 Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
@@ -42,7 +42,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 ## Archivos
 - `index.html`: toda la app (HTML + CSS + JS).
 - `manifest.webmanifest`, `sw.js`, `icons/`: para instalarla como app (PWA) y usarla sin conexión.
-- `fonts.css`, `fonts/`: tipografías alojadas en la propia web.
+- `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
@@ -53,7 +53,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 
 ## Técnica
 - La app es un solo archivo HTML, sin dependencias externas.
-- Sonido de guitarra sintetizado (Karplus-Strong mejorado: punto de pulsación, pérdidas por frecuencia, resonancia de caja, reverberación suave y rasgueo humanizado). Nylon en el estilo Clásica, acero en Vintage y Rock.
+- Sonido de guitarra sintetizado (Karplus-Strong mejorado: punto de pulsación, pérdidas por frecuencia, resonancia de caja, reverberación suave y rasgueo humanizado). Acero o nylon, a elegir en Ajustes.
 - Reconocimiento de acordes: cromagrama del micrófono comparado con varias plantillas por acorde (abierto, cejilla en forma de Mi y de La, teórica), con corrección automática de afinación y pista del bajo.
 
 ## Pendiente
@@ -123,5 +123,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
 - [x] Imágenes 3D con movimiento en las secciones (icons/clavijero, metronomo, mastil, escalera y disco.webp, tiras de fotogramas), Herramientas con Afinar y Metrónomo, y tarjetas en las lecciones (22 dic)
 - [x] Acabado más profesional (22 dic): estilo Acordora con modo día (crema) y modo noche (azul), tarjetas verdes y letra Plus Jakarta Sans, opciones en tarjetas con objetos 3D (guitarra, auriculares, libro, micrófono, nota y púa), afinador con regla y clavijero, tablatura con ritmo y cuadro de acordes nuevos
+- [x] Ajustes nuevos por grupos (22 dic); se retiran de momento los estilos Clásica, Vintage y Rock (siguen en el historial, PR 6) y su sonido pasa a un ajuste propio
 - [x] Objetos 3D rehechos con materiales reales (madera, cuero, acero, vinilo) y más resolución: icons/x.webp y, a la mitad, icons/x-s.webp para tarjetas pequeñas (22 dic)
 - [ ] Probar el rediseño en un móvil de verdad
