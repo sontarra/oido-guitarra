@@ -1,4 +1,4 @@
-# Oído de guitarra
+# Auricorda
 
 Web gratuita para aprender guitarra y a sacar acordes de oído. En español, inglés, portugués, francés, alemán e italiano.
 
@@ -94,3 +94,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
+- [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
+- [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
+- [ ] Elegir el color del logo en Ajustes, con temas de temporada (Navidad)
