@@ -117,7 +117,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar la entrada con Google en el móvil y en el ordenador con una cuenta real
 - [ ] Verificar la marca en Google para que al entrar ponga «Acordora» y no la dirección de supabase.co
 - [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
-- [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
+- [x] Responsable y correo de contacto en privacidad.html (22 dic)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [x] Rediseño de la interfaz (22 dic): estilo Acordora, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
 - [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
