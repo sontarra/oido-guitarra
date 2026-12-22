@@ -125,4 +125,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Acabado más profesional (22 dic): estilo Acordora con modo día (crema) y modo noche (azul), tarjetas verdes y letra Plus Jakarta Sans, opciones en tarjetas con objetos 3D (guitarra, auriculares, libro, micrófono, nota y púa), afinador con regla y clavijero, tablatura con ritmo y cuadro de acordes nuevos
 - [x] Ajustes nuevos por grupos (22 dic); se retiran de momento los estilos Clásica, Vintage y Rock (siguen en el historial, PR 6) y su sonido pasa a un ajuste propio
 - [x] Objetos 3D rehechos con materiales reales (madera, cuero, acero, vinilo) y más resolución: icons/x.webp y, a la mitad, icons/x-s.webp para tarjetas pequeñas (22 dic)
+- [x] Arreglado: al pulsar «Repetir» al final de las lecciones tipo test (Primeros pasos y Sacar canciones de oído) la pantalla quedaba vacía (22 dic)
 - [ ] Probar el rediseño en un móvil de verdad

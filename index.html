@@ -2406,7 +2406,7 @@ function lesShowEnd(st,line,msg,err,det,lbl){
  const conf={};err.forEach(([t,h])=>{const k=t+' → '+h;conf[k]=(conf[k]||0)+1});
  const cl=Object.entries(conf).sort((a,b)=>b[1]-a[1]);
  $('#lst-end').innerHTML=`<div class="band lband"><div class="wrap lend"><p class="eyebrow">${st?'Lección terminada':'Casi'}</p><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${line}</p><p class="lsub2">${msg}</p>${rl}
- <div class="row"><button data-act="go" data-s="c">Repetir</button>${nx?`<button class="pri" data-act="nextles">Siguiente lección</button>`:''}<button data-act="back">Volver a las lecciones</button></div></div></div>
+ <div class="row"><button data-act="go" data-s="${LS.steps.at(-1)}">Repetir</button>${nx?`<button class="pri" data-act="nextles">Siguiente lección</button>`:''}<button data-act="back">Volver a las lecciones</button></div></div></div>
  ${cl.length?`<div class="wrap body"><h3 class="grp">Lo que has confundido</h3><ul class="rows">${cl.map(([k,n])=>{const[t,h]=k.split(' → ');return `<li><div class="rt"><b>${(lbl||'Sonaba %t y te oí %h').replace('%t',t).replace('%h',h)}</b><small>${n>1?n+' veces':'1 vez'}. ${[t,h].map(x=>{const c=ALL7.find(y=>cn(y.r,y.q)===x);return c?x+': '+QI[c.q].feel.toLowerCase():''}).filter(Boolean).join(' ')}</small></div></li>`}).join('')}</ul></div>`:''}${det?`<div class="wrap body">${det}</div>`:''}`;
  showStep('end');
 }
