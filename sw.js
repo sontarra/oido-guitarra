@@ -1,8 +1,8 @@
 /* Acordora: funciona sin conexión.
    La página se pide primero a internet (para recibir siempre la última versión)
    y, si no hay conexión, se usa la copia guardada. */
-const CACHE='og-v14';
-const FILES=['./','index.html','cuenta.js','privacidad.html','fonts.css','manifest.webmanifest','icons/auricorda-192.png','icons/auricorda-512.png','icons/auricorda-favicon.svg','icons/oreja.webp','icons/clavijero.webp','icons/metronomo.webp','icons/mastil.webp','icons/escalera.webp','icons/disco.webp','icons/guitarra.webp','icons/auriculares.webp','icons/libro.webp','icons/microfono.webp','icons/nota.webp','icons/pua.webp','icons/frente.webp',
+const CACHE='og-v15';
+const FILES=['./','index.html','cuenta.js','privacidad.html','fonts.css','manifest.webmanifest','icons/auricorda-192.png','icons/auricorda-512.png','icons/auricorda-favicon.svg','icons/oreja.webp','icons/clavijero-s.webp','icons/metronomo-s.webp','icons/mastil-s.webp','icons/escalera-s.webp','icons/disco-s.webp','icons/guitarra-s.webp','icons/auriculares-s.webp','icons/libro-s.webp','icons/microfono-s.webp','icons/nota-s.webp','icons/pua-s.webp','icons/frente.webp',
  'fonts/anton-1Ptgg87LRO.woff2','fonts/archivo-k3kPo8UDI-.woff2','fonts/barlow-7cHpv4kjgo.woff2','fonts/barlow-7cHqv4kjgo.woff2',
  'fonts/dmsans-rP2Yp2ywxg.woff2','fonts/fraunces-6NU78FyLNQ.woff2','fonts/righteous-1cXxaUPXBp.woff2','fonts/plus-jakarta-sans-latin.woff2','fonts/sourcesans3-nwpStKy2OA.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
