@@ -5,7 +5,7 @@
    La key es la pública de Supabase (publishable): puede verse, porque los permisos los pone la
    base de datos (supabase/cuentas.sql). */
 {
-const CFG={url:'https://ftzufdwvmzffqiccytkz.supabase.co',key:'sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',google:false,correo:false};
+const CFG={url:'https://ftzufdwvmzffqiccytkz.supabase.co',key:'sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',google:true,correo:false};
 const ON=!!(CFG.url&&CFG.key&&(CFG.google||CFG.correo));
 const LS=localStorage,rd=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}},wr=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
 const $c=s=>document.querySelector(s);
@@ -198,7 +198,7 @@ function start(){
  startMove();if(!ON)return;
  box=$c('#cuenta');if(!box)return;
  const st=document.createElement('style');
- st.textContent='#cuenta .cc{padding:14px 16px}#cuenta .hint{margin:0 0 10px}#cuenta .cu-m{margin:0 0 2px;font-weight:600;overflow-wrap:anywhere}#cuenta .cu-s{margin:8px 0}#cuenta .cu-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font:500 16px system-ui,sans-serif;letter-spacing:0;text-transform:none}#cuenta .cu-f{margin:12px 0 0}#cuenta .cu-f label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}#cuenta .cu-f .row{flex-wrap:nowrap;margin:0}#cuenta .cu-f input{flex:1;min-width:0;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;box-sizing:border-box}#cuenta .cu-f button{flex:none}';
+ st.textContent='#cuenta .cc{padding:14px 16px}#cuenta .hint{margin:0 0 10px}#cuenta .cu-m{margin:0 0 2px;font-weight:600;overflow-wrap:anywhere}#cuenta .cu-s{margin:8px 0}#cuenta .cu-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font:500 16px system-ui,sans-serif;letter-spacing:0;text-transform:none}#cuenta .cu-g svg,#cuenta .cu-g path{stroke:none!important}#cuenta .cu-f{margin:12px 0 0}#cuenta .cu-f label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}#cuenta .cu-f .row{flex-wrap:nowrap;margin:0}#cuenta .cu-f input{flex:1;min-width:0;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;box-sizing:border-box}#cuenta .cu-f button{flex:none}';
  document.head.append(st);
  box.addEventListener('click',e=>{
   const b=e.target.closest('[data-cu]');if(!b)return;const a=b.dataset.cu;

@@ -113,11 +113,12 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
 - [x] Tabla y permisos creados en él con `supabase/cuentas.sql`; comprobado que sin sesión no se puede leer ni escribir (22 dic)
-- [ ] Activar Google: crear la clave en Google Cloud, ponerla en Supabase, `google:true` en `cuenta.js`, quitar «próximamente» de privacidad.html y probar con cuentas reales
+- [x] Entrada con Google activada en acordora.com (22 dic)
+- [ ] Probar la entrada con Google en el móvil y en el ordenador con una cuenta real
+- [ ] Verificar la marca en Google para que al entrar ponga «Acordora» y no la dirección de supabase.co
 - [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
-- [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
+- [x] Responsable y correo de contacto en privacidad.html (22 dic)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
-- [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages
 - [x] Rediseño de la interfaz (22 dic): estilo Acordora, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
 - [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
 - [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
