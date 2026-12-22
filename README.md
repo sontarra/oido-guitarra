@@ -126,4 +126,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Ajustes nuevos por grupos (22 dic); se retiran de momento los estilos Clásica, Vintage y Rock (siguen en el historial, PR 6) y su sonido pasa a un ajuste propio
 - [x] Objetos 3D rehechos con materiales reales (madera, cuero, acero, vinilo) y más resolución: icons/x.webp y, a la mitad, icons/x-s.webp para tarjetas pequeñas (22 dic)
 - [x] Arreglado: al pulsar «Repetir» al final de las lecciones tipo test (Primeros pasos y Sacar canciones de oído) la pantalla quedaba vacía (22 dic)
+- [x] Repaso general de fallos (22 dic): los ejercicios de Tocar ya no siguen sonando al cambiar de pantalla; el metrónomo de las lecciones de ritmo se calla al salir; «Empezar de nuevo» en la melodía vuelve a escuchar; el micrófono se puede reactivar si el sistema lo corta; primera posición de la pentatónica mayor de Mi corregida; ayuda del micrófono al día; textos que faltaban por traducir; la app instalada se abre en Inicio
 - [ ] Probar el rediseño en un móvil de verdad

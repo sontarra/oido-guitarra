@@ -984,7 +984,7 @@ html[data-style] .opt{box-shadow:none}html[data-style] .opt.hit{box-shadow:inset
 html:not(.mic) .tstage{grid-template-columns:minmax(0,1fr)}html:not(.mic) .tstage>div:first-child{display:none}
 .lsteps~*{min-width:0}
 .view:not(#v-inicio) .lhero h2{margin-bottom:10px}
-.crumb .back{border:0;display:flex;align-items:center;gap:6px;min-width:0}.crumb .back svg{width:22px;height:22px;flex:none;margin-left:-6px}.crumb .back span{overflow:hidden;text-overflow:ellipsis}
+.crumb .back{border:0;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}.crumb .back svg{width:22px;height:22px;flex:none;margin-left:-6px}.crumb .back span{overflow:hidden;text-overflow:ellipsis}
 
 @media(max-width:640px){.lgrid{gap:10px}.lc h4{font-size:19px}}
 </style>
@@ -1085,7 +1085,7 @@ button.sgb.sel{box-shadow:inset 0 0 0 2px var(--acc)}
 @media(max-width:640px){.sgchart{gap:6px}.sgb,button.sgb{padding:19px 8px 9px;min-height:62px}.sgb span{font-size:19px}}
 .sgfb{border-radius:14px}
 /* Unidades de los cursos, también en tarjetas */
-.units{border:0;display:grid;gap:12px}
+.units{border:0;display:grid;gap:12px}:lang(de) :is(.lcn,.unit summary b){-webkit-hyphens:auto;hyphens:auto}@media(max-width:350px){.sname{overflow-wrap:anywhere}:is(.lcn,.unit summary b,.sname,#elo .rt b,#lsteps button){-webkit-hyphens:auto;hyphens:auto}}
 .unit{border:0;border-radius:var(--rad,18px);background:var(--card);box-shadow:var(--cshadow,inset 0 0 0 1px var(--line));overflow:hidden}
 .unit summary{padding:18px 18px}.unit .lgrid{padding:2px 16px 18px}
 .unit .lc{background:var(--bg)}
@@ -1432,7 +1432,7 @@ function ac(){
   comp.connect(outL);
   setTone();loadSmp('bs');
  }
- if(ctx.state==='suspended')ctx.resume();
+ if(ctx.state!=='running')ctx.resume(); // en iPhone, tras una llamada queda 'interrupted'
  return ctx;
 }
 function mkBody(ny){ // respuesta de una caja de guitarra: suma de resonancias que se apagan
@@ -1726,8 +1726,13 @@ const rank=(c,pool,bass)=>pool.map(x=>({c:x,s:score(c,x,bass)})).sort((a,b)=>b.s
 
 let lastHeard=null;
 const MINRMS=.0022; // nivel mínimo para empezar a escuchar un rasgueo (más bajo = se puede tocar más suave)
-let mic=null,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
-function micHelp(){return `<p>El navegador no me deja usar el micrófono aquí. Dentro de la vista de Claude el micrófono está bloqueado: descarga el archivo <b>oido-guitarra.html</b> y ábrelo en Chrome, Edge o Firefox. Cuando te pida permiso para el micrófono, acéptalo. Para usarlo en el móvil, la página tiene que estar en una web con https.</p>`}
+let mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
+function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>`}
+/* El sistema puede cortar el micrófono (llamada, permiso retirado, otro aparato): se suelta para poder activarlo otra vez */
+function micOff(){
+ if(!mic)return;clearInterval(micT);mic=null;mstate='off';clearTimeout(armT);clearTimeout(nextT);document.documentElement.classList.remove('mic');
+ tuneStop();$('#tunego').hidden=false;$('#tustat').textContent='Activa el micrófono y toca una cuerda al aire';$('#tgo').textContent='Activar micrófono y empezar';setStat('Activa el micrófono','Toca cerca del dispositivo, rasguea una vez y deja que suene.');
+}
 async function startMic(){
  if(mic)return true;
  try{
@@ -1739,7 +1744,7 @@ async function startMic(){
   an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
   an3=ctx.createAnalyser();an3.fftSize=4096;src.connect(an3);
   td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
-  mstate='idle';setInterval(tick,40);$('#tmsg').innerHTML='';
+  mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';
   return true;
  }catch(e){setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
 }
@@ -1840,16 +1845,16 @@ function judge(acc,bass){
  const tot=acc.reduce((a,b)=>a+b,0);
  if(lv===0&&les==null){
   const r=rank(acc,ALL7,bass);
-  if(!tot||r[0].s<.3){setStat('No lo he oído claro','Prueba otra vez, un poco más fuerte.');setTimeout(arm,600);return}
+  if(!tot||r[0].s<.3){setStat('No lo he oído claro','Prueba otra vez, un poco más fuerte.');armT=setTimeout(arm,600);return}
   lastHeard=r[0].c;setStat('He oído '+cn(r[0].c.r,r[0].c.q),'También se parece a: '+r.slice(1,3).map(x=>cn(x.c.r,x.c.q)).join(', ')+'. Toca otro cuando quieras.');
   $('#tfb').innerHTML=`<div class="fbbox"><div>${dia(voicing(r[0].c.r,r[0].c.q),'Diagrama')}</div><div><h4>${cn(r[0].c.r,r[0].c.q)}</h4><p>Coincidencia: ${Math.round(r[0].s*100)}%</p></div></div>`;
-  setTimeout(arm,700);return;
+  armT=setTimeout(arm,700);return;
  }
  const rp=rank(acc,tq.pool,bass)[0],rg=rank(acc,ALL7.concat(tq.pool),bass)[0];
- if(!tot||rp.s<.3){setStat('No te he oído claro','Rasguea otra vez y deja sonar las cuerdas.');setTimeout(arm,600);return}
+ if(!tot||rp.s<.3){setStat('No te he oído claro','Rasguea otra vez y deja sonar las cuerdas.');armT=setTimeout(arm,600);return}
  const out=!!tq.opts&&!tq.pool.some(c=>same(c,rg.c))&&rg.s-rp.s>.12;
  const heard=out?rg.c:rp.c,ok=same(heard,tq.target),T=tq.target,tn=cn(T.r,T.q),hn=cn(heard.r,heard.q);
- if(!ok&&!out&&tq.pool.length>1){const rr=rank(acc,tq.pool,bass);if(rr[0].s<.5||rr[0].s-rr[1].s<.03){setStat('No estoy seguro de lo que he oído','Rasguea otra vez, despacio y dejando sonar todas las cuerdas. Esto no cuenta como fallo.');setTimeout(arm,700);return}}
+ if(!ok&&!out&&tq.pool.length>1){const rr=rank(acc,tq.pool,bass);if(rr[0].s<.5||rr[0].s-rr[1].s<.03){setStat('No estoy seguro de lo que he oído','Rasguea otra vez, despacio y dejando sonar todas las cuerdas. Esto no cuenta como fallo.');armT=setTimeout(arm,700);return}}
  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('hit',!out&&same(tq.opts[+o.dataset.i],heard)));
  if(tq.tries===0){const s=TS();s.n++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;tsave();if(les!=null){lrun.n++;if(ok)lrun.ok++;else lrun.err.push([tn,hn]);fsAdd(T,ok,!!(lesObj&&lesObj.rev))}renderLv()}
  tq.tries++;
@@ -1860,7 +1865,7 @@ function judge(acc,bass){
  }else{
   lastHeard=heard;setStat('He oído '+hn+(out?' (no está entre las opciones)':''),'No es ese. Vuelve a escuchar y prueba otra vez, o pasa al siguiente.');
   $('#tfb').innerHTML=`<div class="fbbox nodia"><div><h4 class="n">Has tocado algo parecido a ${hn}</h4><p>Compara: escucha la correcta e inténtalo de nuevo. Si te rindes, pulsa "Ver solución".</p><div class="row"><button data-t="ok">Oír la correcta</button><button data-t="mine">Oír lo que he tocado</button><button data-t="sol">Ver solución</button></div></div></div>`;
-  $('#tnext').disabled=false;setTimeout(arm,900);
+  $('#tnext').disabled=false;armT=setTimeout(arm,900);
  }
 }
 $('#tfb').addEventListener('click',e=>{
@@ -2227,7 +2232,7 @@ function lesBar(){
 }
 function showStep(s){
  const prev=LS.step;LS.step=s;
- if(prev==='c'&&s!=='c'){spStop();ryStop();btStop();clearTimeout(armT);clearTimeout(nextT);if(mstate!=='off')mstate='idle'}
+ if(prev==='c'&&s!=='c'){spStop();if(RY.on)stopAll();ryStop();btStop();clearTimeout(armT);clearTimeout(nextT);if(mstate!=='off')mstate='idle'}
  ['a','b','c','end'].forEach(x=>$('#lst-'+x).hidden=x!==s);
  window.scrollTo(0,0);
  if(s==='a')stepA();else if(s==='b')stepB();else if(s==='c')stepC();
@@ -2454,7 +2459,7 @@ $('#lexit').onclick=()=>{location.hash='#'+(LS.c?CRS[LS.c].page:'lecciones')};
 
 /* ---------- Ritmo: demo, Escucha y Toca con micrófono ---------- */
 const RY={on:false,raf:0,td:null,hist:[],ons:[],lastOn:0,t0:0,bd:0,bars:0,seq:[],bar:[],click:false,timers:[],ui:''};
-function rClick(t,a){const B=bus(),s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise();f.type='bandpass';f.frequency.value=a?2700:1900;f.Q.value=4;g.gain.setValueAtTime(a?2.4:1.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);s.connect(f).connect(g).connect(B);s.start(t,Math.random()*.5);s.stop(t+.06)}
+function rClick(t,a){const B=bus(),s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise();f.type='bandpass';f.frequency.value=a?2700:1900;f.Q.value=4;g.gain.setValueAtTime(a?2.4:1.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);s.connect(f).connect(g).connect(B);s.start(t,Math.random()*.5);s.stop(t+.06);live.push(s);s.onended=()=>{const i=live.indexOf(s);if(i>=0)live.splice(i,1)}}
 const patSlots=p=>[...PAT[p].s].map((c,k)=>[k,c]).filter(x=>x[1]!=='-');
 function strumBar(k,t,bd,pat){const c=kc(k),v=voicing(c.r,c.q);patSlots(pat).forEach(([i,d])=>gStrum(v,t+i*bd/8,d==='D'?'d':'u',d==='D'?.5:.38,bd/8*1.7))}
 function ryDemo(seq,pat,bpm,clicks){ac();stopAll();const bd=240/bpm,t0=ctx.currentTime+.1;seq.forEach((k,b)=>{strumBar(k,t0+b*bd,bd,pat);if(clicks)for(let j=0;j<4;j++)rClick(t0+b*bd+j*bd/4,j===0)})}
@@ -2654,7 +2659,7 @@ function tuneLoop(now){
 /* Escala: de -50 a +50 cents, con la zona afinada (±5) en verde */
 $('#vuf').innerHTML=Array.from({length:41},(_,k)=>`<i class="${k===20?'c':k%10?'':'b'}"></i>`).join('');
 function tuneStart(){if(mic&&!tuRaf&&location.hash==='#afinar')tuRaf=requestAnimationFrame(tuneLoop)}
-function tuneStop(){cancelAnimationFrame(tuRaf);tuRaf=0}
+function tuneStop(){cancelAnimationFrame(tuRaf);tuRaf=0;tuM=null;tuHist=[];$('#gneedle').classList.remove('on','ok')}
 $('#tunego').onclick=async()=>{
  if(await startMic()){$('#tunego').hidden=true;$('#tumsg').innerHTML='';$('#tustat').textContent='Toca una cuerda al aire';tuneStart()}
  else $('#tumsg').innerHTML=micHelp();
@@ -2760,6 +2765,7 @@ function scPos(s,r){ // posiciones: 2 notas por cuerda (pentatónicas) o 3 (esca
  return base.map((_,k)=>{
   let idx=k,c=[];for(let st=0;st<6;st++)for(let j=0;j<nps;j++){const m=asc[idx++];c.push([st,m-OPEN[st]])}
   while(Math.min(...c.map(x=>x[1]))>=12)c=c.map(([a,f])=>[a,f-12]);
+  if(c.some(x=>x[1]<0))c=c.map(([a,f])=>[a,f+12]);
   if(s.blue!=null){const lo=Math.min(...c.map(x=>x[1])),hi=Math.max(...c.map(x=>x[1]));
    for(let st=0;st<6;st++)for(let f=lo;f<=hi;f++)if(((OPEN[st]+f-r)%12+12)%12===s.blue)c.push([st,f])}
   return c.sort((a,b)=>OPEN[a[0]]+a[1]-OPEN[b[0]]-b[1]);
@@ -3034,7 +3040,7 @@ function renderSong(id){
  $('#sgres').innerHTML='';$('#sgmsg').textContent='';mmMode(wm);
 }
 function sgIdle(){
- const S=SGI[sgCur];$('#sgst').textContent=sgP[sgCur]!=null?'Tu mejor resultado: '+starTxt(sgP[sgCur]):'Pulsa Escuchar';$('#sgch').textContent=kn(S.bars[0][0]);$('#sgnx').textContent='';
+ const S=SGI[sgCur];const mj=(SA.on?saP:sgP)[sgCur];$('#sgst').textContent=mj!=null?'Tu mejor resultado: '+starTxt(mj):'Pulsa Escuchar';$('#sgch').textContent=kn(S.bars[0][0]);$('#sgnx').textContent='';
  $('#sgplay').textContent='Escuchar';$('#sgmic').textContent='Tocar con el micro';$('#sgplay').classList.add('pri');$('#sgsabar').textContent='Escuchar este compás';$('#sgmic').disabled=SA.on;
  if(ML.on){$('#sgmic').textContent=ML.lis?'Parar el micro':'Tocar con el micro';mmNow()}
 }
@@ -3145,7 +3151,7 @@ function saCheck(){
  const S=SGI[sgCur],one=sgOne(S);let ok=0;for(let b=1;b<one;b++)if(SA.picks[b]&&saSame(SA.picks[b],S.bars[b][0]))ok++;
  const N=one-1,sc=ok/N,st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0;SA.chk=true;if(SG)sgStop();
  if(saP[sgCur]==null||st>saP[sgCur]){saP[sgCur]=st;saSave()}rAdd();saRender();
- $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${N} compases sacados de oído</p><p>${sc>=.9?'¡La has sacado entera! Ahora pulsa Ver los acordes y tócala.':sc>=.6?'Muy bien. En rojo tienes el acorde que era: escúchalos otra vez para notar la diferencia.':'Ve por partes: busca primero la tónica y los compases donde cambia el bajo. Después prueba el I, el IV y el V.'}</p></div>`;
+ $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${N} compases sacados de oído</p><p>${sc>=.9?'¡La has sacado entera! Ahora vuelve atrás, elige Tocar los acordes y tócala.':sc>=.6?'Muy bien. En rojo tienes el acorde que era: escúchalos otra vez para notar la diferencia.':'Ve por partes: busca primero la tónica y los compases donde cambia el bajo. Después prueba el I, el IV y el V.'}</p></div>`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('#sgsac').onclick=()=>{if(ML.on){mmEar(!ML.ear);return}if(SG)sgStop();SA.on=!SA.on;SA.picks=[];SA.sel=1;SA.chk=false;$('#sgres').innerHTML='';$('#sgmsg').textContent='';saRender();sgIdle()};
@@ -3255,7 +3261,7 @@ function sgOpen(id,m){
  if(m==='s'){SA.on=true;saRender();sgIdle()}else if(m==='ms')mmEar(true);
 }
 $('#sgmpb').addEventListener('click',e=>{const b=e.target.closest('button[data-mm]');if(!b)return;const a=b.dataset.mm,T=SGI[sgCur].tab,n=T[SP.k];
- if(a==='reset'){mmReset();if(ML.lis)spStart();mmRender();return}
+ if(a==='reset'){mmReset();if(ML.lis)spStart();else if(!ML.ear){mmListen();return}mmRender();return}
  if(!n)return;
  if(a==='one')mmPlay([n]);
  else if(a==='bar'){const S=SGI[sgCur],b0=Math.floor(n.p/S.m)*S.m,lst=T.filter(x=>x.p>=b0-1e-6&&x.p<b0+S.m-1e-6);mmPlay(lst.length?lst:[n])}
@@ -3343,7 +3349,7 @@ function imDraw(c,t){
  c.classList.add('ok');
 }
 function imGo(){cancelAnimationFrame(imR);const f=t=>{const v=[...document.querySelectorAll('.view.on canvas[data-im]')].filter(c=>!c.hidden);v.forEach(c=>imDraw(c,t/1000));if(v.length&&!document.hidden)imR=requestAnimationFrame(f)};imR=requestAnimationFrame(f)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)imGo()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;imGo();if(mic&&ctx.state!=='running')ctx.resume()});
 
 /* La oreja del logo: las clavijas giran de una en una, y al tocarlas suena su cuerda.
    icons/oreja.webp: 8 fotogramas (4 x 2) de 660 x 968 con todas las clavijas girando a la vez. */
@@ -3514,7 +3520,7 @@ function route(){
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
 }
 const setTopH=()=>document.documentElement.style.setProperty('--toph',($('.top').offsetHeight||0)+'px');
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{stopAll();clearHl();clearTimeout(armT);clearTimeout(nextT);route()}); // al cambiar de pantalla se calla lo que sonaba y no queda ningún ejercicio en marcha
 lprogReady=true;
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{setTopH();renderLes()},150)});
 STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
