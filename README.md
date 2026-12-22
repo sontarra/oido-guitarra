@@ -127,4 +127,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Objetos 3D rehechos con materiales reales (madera, cuero, acero, vinilo) y más resolución: icons/x.webp y, a la mitad, icons/x-s.webp para tarjetas pequeñas (22 dic)
 - [x] Arreglado: al pulsar «Repetir» al final de las lecciones tipo test (Primeros pasos y Sacar canciones de oído) la pantalla quedaba vacía (22 dic)
 - [x] Repaso general de fallos (22 dic): los ejercicios de Tocar ya no siguen sonando al cambiar de pantalla; el metrónomo de las lecciones de ritmo se calla al salir; «Empezar de nuevo» en la melodía vuelve a escuchar; el micrófono se puede reactivar si el sistema lo corta; primera posición de la pentatónica mayor de Mi corregida; ayuda del micrófono al día; textos que faltaban por traducir; la app instalada se abre en Inicio
+- [x] La pantalla no se apaga mientras suena una base, una canción o el metrónomo, ni mientras el micrófono escucha (22 dic)
+- [ ] Comprobar en el móvil que la pantalla sigue encendida al improvisar
 - [ ] Probar el rediseño en un móvil de verdad

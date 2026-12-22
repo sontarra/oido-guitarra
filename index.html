@@ -1726,7 +1726,7 @@ const rank=(c,pool,bass)=>pool.map(x=>({c:x,s:score(c,x,bass)})).sort((a,b)=>b.s
 
 let lastHeard=null;
 const MINRMS=.0022; // nivel mínimo para empezar a escuchar un rasgueo (más bajo = se puede tocar más suave)
-let mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
+let usoT=0,mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
 function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>`}
 /* El sistema puede cortar el micrófono (llamada, permiso retirado, otro aparato): se suelta para poder activarlo otra vez */
 function micOff(){
@@ -1787,7 +1787,7 @@ function drawBars(c,rms){
 function tick(){
  an2.getFloatTimeDomainData(td);let s=0;for(const x of td)s+=x*x;
  const rms=Math.sqrt(s/td.length),c=frameChroma(mstate==='cap'),now=performance.now();
- ryChroma(c);
+ ryChroma(c);if(rms>Math.max(MINRMS,floor*2.4))usoT=now;
  drawBars(c,rms);
  if(mstate==='armed'&&rms>Math.max(MINRMS,floor*2.4)){mstate='cap';cap={t:now,acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0};setStat('Escuchando…')}
  else if(mstate==='cap'){
@@ -3349,7 +3349,7 @@ function imDraw(c,t){
  c.classList.add('ok');
 }
 function imGo(){cancelAnimationFrame(imR);const f=t=>{const v=[...document.querySelectorAll('.view.on canvas[data-im]')].filter(c=>!c.hidden);v.forEach(c=>imDraw(c,t/1000));if(v.length&&!document.hidden)imR=requestAnimationFrame(f)};imR=requestAnimationFrame(f)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;imGo();if(mic&&ctx.state!=='running')ctx.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;imGo();if(ctx&&(mic||bt||SG||met.on)&&ctx.state!=='running')ctx.resume();despierta()});
 
 /* La oreja del logo: las clavijas giran de una en una, y al tocarlas suena su cuerda.
    icons/oreja.webp: 8 fotogramas (4 x 2) de 660 x 968 con todas las clavijas girando a la vez. */
@@ -3520,6 +3520,17 @@ function route(){
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
 }
 const setTopH=()=>document.documentElement.style.setProperty('--toph',($('.top').offsetHeight||0)+'px');
+/* Pantalla encendida mientras suena una base, una canción o el metrónomo, o mientras el micrófono escucha (hasta 5 minutos sin tocar nada).
+   El sistema suelta el bloqueo al salir de la app: se vuelve a pedir al regresar. */
+let wl=null,wlP=false;
+const enUso=()=>!!(bt||SG||met.on||RY.on)||!!mic&&performance.now()-usoT<3e5&&(!!tuRaf||!!SP.raf||$('#v-tocar').classList.contains('on')||LS.c!=null&&LS.step==='c');
+async function despierta(){
+ if(!('wakeLock' in navigator)||wlP||document.hidden)return;
+ if(!enUso()){if(wl){const x=wl;wl=null;x.release().catch(()=>{})}return}
+ if(wl)return;
+ wlP=true;try{const x=await navigator.wakeLock.request('screen');wl=x;x.addEventListener('release',()=>{if(wl===x)wl=null})}catch(e){/* sin permiso o con ahorro de batería: se reintenta */}wlP=false;
+}
+addEventListener('click',()=>{usoT=performance.now();despierta()});setInterval(despierta,1000);
 addEventListener('hashchange',()=>{stopAll();clearHl();clearTimeout(armT);clearTimeout(nextT);route()}); // al cambiar de pantalla se calla lo que sonaba y no queda ningún ejercicio en marcha
 lprogReady=true;
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{setTopH();renderLes()},150)});
