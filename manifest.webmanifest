@@ -3,7 +3,7 @@
   "short_name": "Acordora",
   "description": "Aprende a sacar acordes de guitarra de oído: lecciones con micrófono, entrenamiento auditivo y afinador.",
   "lang": "es",
-  "start_url": "./#lecciones",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
