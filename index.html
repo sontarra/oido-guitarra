@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#121110">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>StrumEar</title>
+<title>Acordora</title>
 <meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="StrumEar">
+<meta name="apple-mobile-web-app-title" content="Acordora">
 <meta name="description" content="Aprende a sacar acordes de guitarra de oído: lecciones con micrófono, entrenamiento auditivo y afinador. Gratis y en español.">
 <style>
 :root{--band:radial-gradient(120% 90% at 30% 40%,#e9a23b 0,#b94a1a 45%,#2a1208 95%);--bink:#fff;--hl:#ffd27a;--top:#1e0f08;--hw:#d7dde2;--bink2:color-mix(in srgb,var(--bink) 72%,transparent);--bpanel:color-mix(in srgb,var(--bink) 12%,transparent);color-scheme:light dark;--bg:light-dark(#fbf8f4,#130c09);--ink:light-dark(#22160f,#f3ebe1);--mut:light-dark(#6b584b,#b9a796);--line:light-dark(#e7ddd0,#382820);--card:light-dark(#fff,#1d130f);--wood:light-dark(#3a2118,#24150f);--ivory:#f7eddd;--acc:#ff5a36;--brass:#dcaa48;--ok:#2f9e6a;--bad:#e0453a}
@@ -204,8 +204,8 @@ html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:no
 .lead,.lsub{text-wrap:pretty}h2,h3,h4{text-wrap:balance}
 </style>
 <header class="top"><div class="wrap">
-<h1><img src="icons/auricorda-192.png" alt="">StrumEar</h1>
-<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><a href="#oido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#escalas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><circle cx="5" cy="17" r="0.6"/></svg><span>Escalas</span></a><a href="#canciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Canciones</span></a><a href="#afinador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinador</span></a></nav>
+<h1><img src="icons/auricorda-192.png" alt="">Acordora</h1>
+<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><a href="#oido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#escalas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><circle cx="5" cy="17" r="0.6"/></svg><span>Escalas</span></a><a href="#canciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Canciones</span></a><a href="#afinador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 1 5.8-1.2l-3 3 .4 2 2 .4 3-3a4.5 4.5 0 0 1-6.2 5.4L9.4 20.2a2 2 0 0 1-2.9 0l-.7-.7a2 2 0 0 1 0-2.9l7.3-7.3a4.5 4.5 0 0 1 1.6-3z" transform="translate(-1.5 -.5)"/></svg><span>Herramientas</span></a></nav>
 <button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
 <div id="crumb" class="crumb" hidden></div>
@@ -427,6 +427,7 @@ html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:no
 <section class="view" id="v-afinar">
 <div class="band"><div class="wrap tuner">
 <label class="tunpick">Afinación <select id="tunsel"></select></label>
+<p class="tunmas"><a href="#afinaciones">Oír y comparar las afinaciones</a></p>
 <div class="strs" id="strs"></div>
 <div class="vu"><div class="vud" aria-hidden="true"><div id="vuf"></div><i id="gneedle"></i></div><div class="vuc"><b id="tnn">–</b><span id="thz"></span></div><div class="glab"><span>Grave</span><span>Aguda</span></div></div>
 <p id="tustat" aria-live="polite">Activa el micrófono y toca una cuerda al aire</p>
@@ -548,7 +549,7 @@ html[data-style=vintage]{--dot:#1f1d1a;--dotink:#f3ebdb}
 @media(min-width:641px){#mpill{bottom:20px}}
 </style>
 
-<section class="view" id="v-elige"><div class="band"><div class="wrap"><h2 id="elt" tabindex="-1"></h2><div id="elo"></div></div></div></section>
+<section class="view" id="v-elige"><div class="band"><div class="wrap"><canvas id="elimg" aria-hidden="true"></canvas><h2 id="elt" tabindex="-1"></h2><div id="elo"></div></div></div></section>
 
 <section class="view" id="v-escala">
 <div class="band"><div class="wrap">
@@ -602,6 +603,7 @@ html[data-style=vintage]{--dot:#1f1d1a;--dotink:#f3ebdb}
 
 <section class="view" id="v-metronomo">
 <div class="band"><div class="wrap metro">
+<canvas data-im="metronomo" id="mimg" aria-hidden="true"></canvas>
 <div class="mbeats" id="mbeats" aria-hidden="true"></div>
 <b id="mbpm">100</b><span class="mlab2">pulsos por minuto · <span id="mname"></span></span>
 <div class="mrow"><button id="mminus" aria-label="Más lento">−</button><input type="range" id="mrange" min="40" max="220" value="100" aria-label="Tempo"><button id="mplus" aria-label="Más rápido">+</button></div>
@@ -853,7 +855,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 </section>
 
 <style>
-/* ========== Estilo StrumEar: esmalte verde, marfil y dorado ========== */
+/* ========== Estilo Acordora: esmalte verde, marfil y dorado ========== */
 html[data-style=auri]{color-scheme:light;--accink:#fff;--bg:#f3efe5;--ink:#14231d;--mut:#586860;--line:#d8d3c2;--card:#fffdf7;
  --band:radial-gradient(130% 150% at 12% 0,#24705a 0,#125040 42%,#08291f 100%);--bink:#f8f1e1;--hl:#ecca7c;--acc:#8f600f;--top:#07231b;--topink:#efe7d3;
  --hfont:'Yeseva One',Georgia,serif;--bfont:'Source Sans 3',system-ui,sans-serif;--hw:400;--edgeh:5px;--edge:linear-gradient(#fbe6ae,#c4923a 55%,#7a5414);
@@ -937,15 +939,20 @@ html[data-style=vintage] .vu{box-shadow:inset 0 2px 10px #6b4d1a55,0 0 0 4px #b9
 .roots button[aria-pressed=true] *,.chips button[aria-pressed=true] *{color:inherit!important;opacity:.85}
 .lht small{text-transform:none;letter-spacing:0;font-size:14px}
 .sgmode{margin:12px 0 14px}
-@media(max-width:640px){html[data-style] nav a{font-size:12px}}
+@media(max-width:640px){html[data-style] nav a{font-size:12px;padding-left:0;padding-right:0}html[data-style] nav a:last-child{font-size:11.5px;letter-spacing:-.02em}}
 /* Lecciones */
-.lgrid .lr{display:flex;width:100%;align-items:center;gap:14px;padding:12px 2px;min-height:60px;background:none;box-shadow:none;border-radius:0;text-align:left;font-weight:400;color:inherit}
-.unit .lgrid{display:block;padding:0 0 14px}
-.lr .rt{flex:1;min-width:0}.lr .rt b{display:block;font-size:18px;line-height:1.25}.lr .rt small{color:var(--mut);font-size:15px}
-.lr .stars{color:var(--acc);letter-spacing:1px;flex:none}
-.lr .lnum{background:none;box-shadow:none;width:30px;font-size:18px}.lr.done .lnum{color:var(--ok)}
-.lr.cur .lnum{background:var(--acc);color:var(--accink);width:34px;margin:0 -2px}
-@media(hover:hover){.lr:hover .rt b{color:var(--acc)}}
+.unit .lgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:4px 0 26px}
+button.lc{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;min-width:0;width:auto;height:auto;text-align:left;font-weight:400;padding:14px 16px 16px;overflow:hidden;color:inherit;align-self:stretch;line-height:1.35}
+.lc .lctop{gap:10px;justify-content:flex-start}.lc .lctop .stars{margin-left:auto;font-size:16px;letter-spacing:1px}
+.lc .toca{font-size:14px;font-weight:700;color:var(--acc)}
+.lcn{font-family:var(--hfont);font-weight:var(--hw,800);font-size:21px;line-height:1.15;margin-top:4px}
+.lcd{color:var(--mut);font-size:15px}.lcc{font-weight:600;font-size:14px;margin-top:auto;padding-top:6px}
+.lca{display:flex;align-items:center;justify-content:center;gap:4px;margin:-14px -16px 10px;height:118px;padding:0 12px;background:var(--band);color:var(--bink);--sc:var(--bink);position:relative}
+.lca .cd{height:102px;width:auto;flex:0 1 auto;min-width:0}.lca .cd .d{fill:var(--hl)}
+.lca i{font-style:normal;font-weight:700;color:var(--hl)}
+.lca.lcp{height:72px}.lcp i{flex:1;text-align:center;font-size:24px}
+@media(max-width:640px){.unit .lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}button.lc{padding:12px}.lca{margin:-12px -12px 8px;height:96px;padding:0 6px}.lca .cd{height:82px}.lca.lcp{height:56px}.lcp i{font-size:17px}.lcn{font-size:18px}.lcd,.lc .toca{display:none}.lc .lnum{width:30px;height:30px}}
+@media(max-width:340px){.unit .lgrid{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Pantallas para elegir ---------- */
 #v-elige .band,#v-inicio .band{min-height:calc(100dvh - var(--toph,64px));box-sizing:border-box}
 @media(max-width:640px){
@@ -953,7 +960,28 @@ html[data-style=vintage] .vu{box-shadow:inset 0 2px 10px #6b4d1a55,0 0 0 4px #b9
  html[data-sub=in] #v-elige .band{min-height:calc(100dvh - 118px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
 }
 #v-elige .band{padding:clamp(24px,6vh,64px) 0 40px!important}
-#elo{max-width:760px}
+canvas[data-im]{opacity:0;transition:opacity .4s;filter:drop-shadow(0 16px 18px #0005)}canvas[data-im].ok{opacity:1}
+#v-elige .wrap{position:relative}
+#elimg{position:absolute;right:16px;top:50%;translate:0 -50%;max-width:min(36vw,440px);max-height:min(66vh,540px);width:auto;height:auto;pointer-events:none}
+#v-elige:not([data-n=m]) .band{display:flex;align-items:center}#v-elige .wrap{width:100%;box-sizing:border-box}
+@media(min-width:900px){#v-elige:not([data-n=m]) #elt,#v-elige:not([data-n=m]) .elo:not(.conimg){max-width:56%}#v-elige[data-n=m] #elimg{top:-24px;width:190px;translate:none}}
+@media(max-width:899px){
+ #v-elige:not([data-n=m]) .band{align-items:flex-start}
+ #elimg{position:static;translate:none;display:block;margin:0 auto 12px;width:auto;height:min(27vh,240px);max-width:78vw;max-height:none;object-fit:contain}
+ #v-elige[data-n="4"] #elimg,#v-elige[data-n=m] #elimg{position:absolute;margin:0;top:-18px;right:12px;height:118px}
+ #v-elige[data-n="4"] #elt,#v-elige[data-n=m] #elt{min-height:84px;padding-right:130px;display:flex;align-items:center;margin-bottom:14px}
+}
+/* Herramientas: cada opción con su imagen */
+#elo.conimg{max-width:none}.elo.conimg ul{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(16px,6vw,90px)}
+.elo.conimg a{flex-direction:column;border:0;text-align:center;gap:14px;padding:0;position:relative}
+.conimg canvas{height:min(46vh,380px);width:100%;object-fit:contain;transition:transform .25s,opacity .4s}
+@media(hover:hover){.conimg a:hover canvas{transform:translateY(-6px)}}
+#v-elige[data-n="3"] .wrap:has(.conimg) #elt{max-width:none;text-align:center}
+@media(max-width:899px){#v-elige[data-n="3"] .band:has(.conimg){align-items:center}}
+@media(max-width:640px){.conimg canvas{height:min(34vh,250px)}.elo.conimg .rt b{font-size:24px}.conimg .rt small{font-size:15px}}
+#mimg{display:block;margin:0 auto 14px;height:min(26vh,230px);width:auto}
+.tunmas{margin:-6px 0 14px;font-size:15px}.tunmas a{color:var(--bink2);text-underline-offset:4px}
+#elo:not(.conimg){max-width:760px}
 @media(min-width:900px){#elo.many{max-width:none;columns:2;column-gap:64px}.elo.many h3,.elo.many li{break-inside:avoid}.elo.many h3{break-after:avoid}}
 #elt{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:0 0 clamp(14px,4vh,34px);outline:none}
 .elo ul{list-style:none;margin:0;padding:0}
@@ -1168,7 +1196,7 @@ try{lat=localStorage.getItem('og-lat')==='1'}catch(e){}
 /* ---------- Ajustes ---------- */
 /* ---------- Estilos ---------- */
 const STY=[
- {id:'auri',n:'StrumEar',d:'Verde esmaltado, marfil y clavijas doradas, como el logo. Mástil de ébano.',wood:['#2a2421','#151110'],frets:'#d8b25e',inl:'pearl',str:'steel',font:'Yeseva One'},
+ {id:'auri',n:'Acordora',d:'Verde esmaltado, marfil y clavijas doradas, como el logo. Mástil de ébano.',wood:['#2a2421','#151110'],frets:'#d8b25e',inl:'pearl',str:'steel',font:'Yeseva One'},
  {id:'clasica',n:'Clásica',d:'Cedro, palisandro y mosaico de roseta. Tipografía con serifa.',wood:['#4a2a1c','#2e1910'],frets:'#cfc9bd',inl:null,str:'nylon',font:'Fraunces'},
  {id:'vintage',n:'Vintage',d:'Mástil de arce, puntos negros, golpeador negro y cromados.',wood:['#ecca8c','#d6a962'],frets:'#d9dcdf',inl:'dot',str:'steel',font:'Righteous'},
  {id:'rock',n:'Rock',d:'Palisandro oscuro, incrustaciones de nácar, caoba cereza y dorados.',wood:['#2b1a13','#170e0a'],frets:'#d8cfb8',inl:'trap',str:'steel',font:'Anton'}
@@ -2030,7 +2058,16 @@ function renderCourse(C){
   const idx=L.map((_,k)=>k).filter(k=>L[k].u===u),dn=idx.filter(k=>(P[k]||0)>=1).length;
   return `<details class="unit" data-u="${u}" ${u===lOpenU[C.id]?'open':''}><summary><span class="uno">${u+1}</span><span class="rt"><b>${U.n}</b><small>${U.d}</small></span><span class="uprog"><i style="width:${100*dn/idx.length}%"></i></span><span class="ucount">${dn}/${idx.length}</span></summary><div class="lgrid">${idx.map(i=>{const Li=L[i],st=P[i]||0;
    const ch=C.id==='o'?['Escucha y elige']:C.id==='p'?[Li.k==='q'?'Teoría y preguntas':Li.k==='ch'?'Acordes con micrófono':'Notas con micrófono']:C.id==='a'?(Li.c==='MM'?['Los 24 mayores y menores']:lchords(Li).map(c=>cn(c.r,c.q))):C.id==='m'?(Li.k==='r'?[PAT[Li.pat].n,kn(Li.ch),Li.bpm+' bpm']:[[...new Set(Li.prog)].map(kn).join(' · '),Li.bpm+' bpm']):[SCI[Li.sc].n+' en '+nm(Li.r),Li.imp!=null?'Improvisación':'Posición '+(Li.pos+1)];
-   return `<button class="lr${st?' done':''}${i===ci?' cur':''}" data-les="${i}"><span class="lnum">${i+1}</span><span class="rt"><b>${Li.n}</b><small>${ch.join(' · ')}</small></span>${st?`<span class="stars" aria-label="${st} de 3 estrellas">${starTxt(st)}</span>`:''}</button>`}).join('')}</div></details>`}).join('');
+   return `<button class="lc${st?' done':''}${i===ci?' cur':''}" data-les="${i}">${lcArt(C,Li)}<span class="lctop"><span class="lnum">${i+1}</span>${i===ci?'<span class="toca">Te toca</span>':''}<span class="stars" aria-label="${st} de 3 estrellas">${starTxt(st)}</span></span><b class="lcn">${Li.n}</b><span class="lcd">${Li.d}</span><span class="lcc">${ch.join(' · ')}</span></button>`}).join('')}</div></details>`}).join('');
+}
+/* dibujo de cada tarjeta: diagramas de acordes, rasgueo o trozo de mástil */
+function lcArt(C,L){
+ let ch=C.id==='a'&&L.c!=='MM'&&!L.nodia?lchords(L).map(c=>[c.r,c.q]):C.id==='m'&&L.k!=='r'?[...new Set(L.prog)].map(k=>{const c=kc(k);return[c.r,c.q]}):null;
+ if(ch&&ch.length)return `<span class="lca" aria-hidden="true">${ch.slice(0,3).map(([r,q])=>dia(voicing(r,q),''))
+  .join('')}${ch.length>3?`<i>+${ch.length-3}</i>`:''}</span>`;
+ if(C.id==='m')return `<span class="lca lcp" aria-hidden="true">${[...PAT[L.pat].s].map(c=>`<i>${c==='D'?'↓':c==='U'?'↑':'·'}</i>`).join('')}</span>`;
+ if(C.id==='e')return `<span class="lca lcp" aria-hidden="true">${SCI[L.sc].iv.map(k=>`<i>${nm((L.r+k)%12)}</i>`).join('')}</span>`;
+ return '';
 }
 function renderLes(){renderCourse(CRS.o);renderCourse(CRS.p);renderCourse(CRS.a);renderCourse(CRS.e);renderCourse(CRS.m);renderRepaso();renderRacha()}
 function renderRepaso(){
@@ -2524,7 +2561,7 @@ const VG={inicio:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',impr
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 /* ---------- Pantallas para elegir: pocas opciones en cada una ---------- */
 const dn=C=>C.list.filter((_,i)=>(C.prog[i]||0)>=1).length+' de '+C.list.length;
-/* cada opción: [dirección, nombre, explicación, dato a la derecha]; una cadena suelta es un título de grupo */
+/* cada opción: [dirección, nombre, explicación, dato a la derecha, imagen propia]; una cadena suelta es un título de grupo */
 const MENU={
  oido:()=>['Acordes',[['aprender','Aprender','Lecciones paso a paso'],['practicar','Practicar','Con guitarra o solo de oído'],['consultar','Consultar','Cualquier acorde, y cómo sacarlos de oído']]],
  aprender:()=>['Aprender',[['primeros-pasos','Primeros pasos','Si empiezas desde cero',dn(CRS.p)],['lecciones','Lecciones de acordes','De los más fáciles a los más difíciles',dn(CRS.a)],['lecciones-ritmo','Ritmo y cambios','Rasgueos y cambios de acorde a tiempo',dn(CRS.m)]]],
@@ -2538,23 +2575,27 @@ const MENU={
  canciones:()=>['Canciones',[['toca-canciones','Tocar una canción','Con base, con el micro o de oído',SONGS.length],['sacar-de-oido','Aprender a sacarlas de oído','Un curso corto con ejemplos que suenan',dn(CRS.o)]]],
  'toca-canciones':()=>['Elige una canción',[['Para empezar: uno o dos acordes',0],['Con tres acordes',1],['Un paso más',2]].flatMap(([t,l])=>[t,...SONGS.filter(s=>s.lv===l).map(s=>{sgPrep(s);return['cancion/'+s.id,s.n,s.keys.map(kn).join(' · '),sgP[s.id]!=null?starTxt(sgP[s.id]):'']})])],
  cancion:id=>{const S=sgPrep(SGI[id]);sgTab(S);const st=P=>P[id]!=null?starTxt(P[id]):'',u='cancion/'+id+'/';return[S.n,[[u+'a','Tocar los acordes','Con la base o con el micro',st(sgP)],...(S.tab?[[u+'m','Melodía nota a nota','En tablatura, a tu ritmo',st(melP)]]:[]),[u+'s','Sacar los acordes de oído','Escucha y elige el acorde de cada compás',st(saP)],...(S.tab?[[u+'ms','Sacar la melodía de oído','Busca cada nota en el mástil',st(saM)]]:[])]]},
- afinador:()=>['Afinador',[['afinar','Afinar','Con el micrófono',curTun().n],['afinaciones','Afinaciones','Drop D, Open G, DADGAD y más'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'']]]
+ afinador:()=>['Herramientas',[['afinar','Afinar','Estándar, Drop D, Open G y más','','clavijero'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'','metronomo']]]
 };
 /* a dónde vuelve cada pantalla */
-const UP={aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador'};
+const UP={aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador'};
+/* imagen con movimiento de cada sección */
+const MIMG={oido:'mastil',escalas:'escalera',canciones:'disco'};
 let elCur=null;
 function renderHubs(){
  if(!elCur)return;const[v,p]=elCur,[t,o]=MENU[v](p),pl=o.filter(x=>typeof x!=='string').length>5;
  $('#elt').textContent=t;let h='',op=false;
  for(const x of o){if(typeof x==='string'){h+=(op?'</ul>':'')+`<h3>${x}</h3><ul>`;op=true;continue}
   if(!op){h+='<ul>';op=true}
-  h+=`<li><a href="#${x[0]}"><span class="rt"><b>${x[1]}</b>${x[2]?`<small>${x[2]}</small>`:''}</span>${x[3]?`<span class="em">${x[3]}</span>`:''}</a></li>`}
- $('#elo').className='elo'+(pl?' many':'');$('#elo').innerHTML=h+'</ul>';
+  h+=`<li><a href="#${x[0]}">${x[4]?`<canvas data-im="${x[4]}" aria-hidden="true"></canvas>`:''}<span class="rt"><b>${x[1]}</b>${x[2]?`<small>${x[2]}</small>`:''}</span>${x[3]?`<span class="em">${x[3]}</span>`:''}</a></li>`}
+ const im=MIMG[VG[v]]||'',c=$('#elimg'),big=o.some(x=>typeof x!=='string'&&x[4]);$('#elo').className='elo'+(pl?' many':'')+(big?' conimg':'');$('#elo').innerHTML=h+'</ul>';
+ $('#v-elige').dataset.n=pl?'m':o.length>3?'4':'3';c.hidden=!im;if(im&&c.dataset.im!==im){c.dataset.im=im;c.classList.remove('ok')}
+ imGo();
 }
 function crumbs(v,p,menu){
  const u=UP[v],c=$('#crumb');if(!u){c.hidden=true;return}
  let to=u;if(!menu&&MENU[v])to=v==='cancion'?'cancion/'+p:v;
- const n=to===u||MENU[to]?MENU[to](p)[0]:MENU.cancion(p)[0];
+ const n=MENU[to]?MENU[to](p)[0]:to==='afinar'?'Afinar':MENU.cancion(p)[0];
  c.hidden=false;c.innerHTML=`<div class="wrap"><a class="back" href="#${to}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${n}</span></a></div>`;
 }
 
@@ -3157,6 +3198,29 @@ $('#v-inicio').addEventListener('click',e=>{
 });
 $('#c-perf').onclick=()=>{$('#cfg').close();if(!PF.done)return;OB={k:0,v:{lv:PF.lv,obj:PF.obj,g:RA.g},re:true};if(location.hash==='#inicio'||!location.hash)route();else location.hash='#inicio'};
 
+/* Imágenes 3D con movimiento: icons/<nombre>.webp son tiras de fotogramas (los datos los escribe la herramienta que las genera) */
+const IMG3=/*IMG3*/{clavijero:{n:30,c:6,w:360,h:411,q:0},metronomo:{n:13,c:6,w:304,h:410,q:6},mastil:{n:28,c:6,w:231,h:392,q:0},escalera:{n:31,c:6,w:358,h:395,q:0},disco:{n:12,c:6,w:448,h:283,q:0}};
+/* t = segundos; devuelve el fotograma */
+const pend=x=>Math.round((1-Math.cos(Math.PI*x))/2*(IMG3.metronomo.n-1));
+const IMF={
+ clavijero:t=>Math.floor(t*11)%IMG3.clavijero.n,
+ metronomo:t=>met.on?pend(met.b-(met.t-ctx.currentTime)*met.bpm/60):pend(t*1.3),
+ mastil:t=>{const c=1.9,k=Math.floor(t/c),u=(t%c)/.55;return(k%4*7+(u<1?Math.floor(u*7):7))%IMG3.mastil.n},
+ escalera:t=>{const n=IMG3.escalera.n-1,k=Math.floor(t*17)%(2*n+16);return k<n?k:k<n+8?n:k<2*n+8?2*n+8-k:0},
+ disco:t=>Math.floor(t*20)%IMG3.disco.n
+};
+const imCalm=matchMedia('(prefers-reduced-motion:reduce)'),imS={};let imR=0;
+function imDraw(c,t){
+ const n=c.dataset.im,I=IMG3[n];if(!I)return;let g=imS[n];
+ if(!g){g=imS[n]=new Image();g.onload=imGo;g.src='icons/'+n+'.webp'}
+ if(!g.complete||!g.naturalWidth)return;
+ const quieta=imCalm.matches||c.id==='mimg'&&!met.on,k=quieta?I.q:IMF[n](t),key=n+k;if(c.k===key)return;c.k=key;
+ if(c.width!==I.w||c.height!==I.h){c.width=I.w;c.height=I.h}
+ const x=c.getContext('2d');x.clearRect(0,0,I.w,I.h);x.drawImage(g,k%I.c*I.w,Math.floor(k/I.c)*I.h,I.w,I.h,0,0,I.w,I.h);c.classList.add('ok');
+}
+function imGo(){cancelAnimationFrame(imR);const f=t=>{const v=[...document.querySelectorAll('.view.on canvas[data-im]')].filter(c=>!c.hidden);v.forEach(c=>imDraw(c,t/1000));if(v.length&&!document.hidden)imR=requestAnimationFrame(f)};imR=requestAnimationFrame(f)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)imGo()});
+
 /* La oreja del logo: las clavijas giran de una en una, y al tocarlas suena su cuerda.
    icons/oreja.webp: 8 fotogramas (4 x 2) de 440 x 645 con todas las clavijas girando a la vez. */
 {
@@ -3318,7 +3382,7 @@ function route(){
  if(v==='escala'){if(bt&&bt.id!==p)btStop(true),$('#btnow').hidden=true;if(esc.id!==p){esc.id=p;esc.pos=0}renderEsc()}else{btStop();clearHl()}
  if(v==='cancion'&&ok){if(sgKey!==p+p2||!SG){sgKey=p+p2;sgOpen(p,p2)}}else{sgKey='';sgStop();if(sgCur)mmStop()}
  if(lprogReady){drawNecks();if(['lecciones','lecciones-escalas','lecciones-ritmo','primeros-pasos','sacar-de-oido'].includes(v))renderLes();renderHubs();if(v==='inicio')renderInicio()}
- renderMet();setTopH();
+ renderMet();setTopH();imGo();
  if(v!=='tocar'&&v!=='leccion'&&mstate!=='off')mstate='idle';
  if(v==='tocar'&&menu&&mstate!=='off')mstate='idle';
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
