@@ -129,4 +129,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Repaso general de fallos (22 dic): los ejercicios de Tocar ya no siguen sonando al cambiar de pantalla; el metrónomo de las lecciones de ritmo se calla al salir; «Empezar de nuevo» en la melodía vuelve a escuchar; el micrófono se puede reactivar si el sistema lo corta; primera posición de la pentatónica mayor de Mi corregida; ayuda del micrófono al día; textos que faltaban por traducir; la app instalada se abre en Inicio
 - [x] La pantalla no se apaga mientras suena una base, una canción o el metrónomo, ni mientras el micrófono escucha (22 dic)
 - [ ] Comprobar en el móvil que la pantalla sigue encendida al improvisar
+- [x] Canciones con el micro: cada compás se corrige al momento, se ve qué acorde se oye y avisa si no llega sonido
 - [ ] Probar el rediseño en un móvil de verdad
