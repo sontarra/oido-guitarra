@@ -41,7 +41,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `lang/`: traducciones (en, pt, fr, de, it). La app está escrita en español y traduce los textos al mostrarlos.
 - `samples/`: sonidos grabados de guitarra y bajo.
 
-Sube siempre **todos** estos archivos y carpetas a GitHub.
+Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, la web se actualiza sola. No hace falta subir archivos a mano.
 
 ## Técnica
 - La app es un solo archivo HTML, sin dependencias externas.
@@ -55,6 +55,7 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [x] Lecciones con progreso: de acordes fáciles a difíciles, con más opciones en cada nivel
 - [ ] Probar en el móvil las pestañas nuevas (Lecciones y Afinar)
 - [x] Publicar en GitHub Pages (https, necesario para el micrófono en el móvil)
+- [x] Ordenar el repositorio: sin copias sueltas de `lang/` y `samples/` en la raíz, y cambios por pull request (22 dic)
 - [x] Ajustes de personalización y pestañas abajo en el móvil
 - [x] Rediseño visual: 3 estilos con tipografía propia y detalles de guitarra (el progreso de lecciones se ve como un mástil)
 - [ ] Revisar el rediseño en el móvil
