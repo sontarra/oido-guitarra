@@ -110,7 +110,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Comprobar la marca «Auricorda» en OEPM y EUIPO y registrar el dominio
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
-- [x] Base de datos «auricorda» creada en Supabase (plan gratuito, París) (22 dic)
-- [ ] Activar Google: crear la clave en Google Cloud, ponerla en Supabase, `google:true` en `cuenta.js` y probar con cuentas reales
+- [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
+- [ ] Crear en él la tabla y los permisos (`supabase/cuentas.sql`)
+- [ ] Activar Google: crear la clave en Google Cloud, ponerla en Supabase, `google:true` en `cuenta.js`, quitar «próximamente» de privacidad.html y probar con cuentas reales
 - [ ] Activar el correo: dominio propio, servicio de envío (SMTP), plantilla con el código de acceso, `correo:true` y probar
 - [ ] Añadir a privacidad.html el nombre y un correo de contacto del responsable (obligatorio antes de activar las cuentas)
