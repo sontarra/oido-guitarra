@@ -88,5 +88,7 @@ Sube siempre **todos** estos archivos y carpetas a GitHub.
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
 - [x] Idiomas: inglés, portugués, francés, alemán e italiano, además de español. Se elige solo según el idioma del navegador y se cambia en Ajustes. Nombres de notas según el idioma (en alemán H y B) (21 dic)
+- [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Oído › Canciones y en Inicio
+- [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
