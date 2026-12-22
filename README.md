@@ -119,4 +119,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Al tener dominio: copiar el progreso en la dirección antigua ANTES de conectar el dominio a GitHub Pages
 - [x] Rediseño de la interfaz (22 dic): estilo Auricorda, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
 - [x] Arreglado: en Entrena, al responder no salía el resultado ni se contaban los aciertos (22 dic)
+- [x] Interfaz más simple (22 dic): bienvenida solo la primera vez, preguntas de una en una, pantallas para elegir (MENU en index.html) con las opciones dentro de cada apartado, menos cajas y la oreja del logo recortada, con clavijas que giran (icons/oreja.webp, 8 fotogramas)
 - [ ] Probar el rediseño en un móvil de verdad
