@@ -24,6 +24,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 ### Canciones
 - 12 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
 - **Sácala de oído**: en cada canción se pueden ocultar los acordes y elegir el de cada compás escuchando; al comprobar, marca aciertos y fallos.
+- **Melodía nota a nota**: en 9 de las 12 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
 - **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
 ### Afinador
@@ -99,6 +100,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Acordes › Canciones y en Inicio
 - [x] La sección Oído pasa a llamarse Acordes, y su apartado Acordes (los diagramas) pasa a llamarse Diccionario (22 dic)
 - [x] Sección Canciones (22 dic): pestaña propia con las 12 canciones, curso "Sacar canciones de oído" (8 lecciones: tónica, mayor o menor, cuándo cambia el acorde, acordes I, IV y V y acordes de canciones reales) y modo "Sácala de oído" en cada canción (acordes ocultos, eliges el de cada compás y compruebas)
+- [x] Melodía nota a nota en las canciones (22 dic): tablatura con nombres de notas, seguirla con el micro y sacarla de oído en un mástil en pantalla. Melodías contrastadas con partituras de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, Noche de paz y Greensleeves enteras; When the Saints solo el comienzo; la del Canon es una línea simplificada)
+- [ ] Probar la melodía con el micro con guitarra de verdad (que reconozca bien las notas seguidas)
 - [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
 - [ ] Probar el curso de sacar de oído y el modo "Sácala de oído" en el móvil
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)

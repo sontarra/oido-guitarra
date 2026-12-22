@@ -11,7 +11,7 @@ const LS=localStorage,rd=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e
 const $c=s=>document.querySelector(s);
 
 /* ---------- Qué se guarda y cómo se combina ---------- */
-const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar']; /* mejor resultado por lección o canción */
+const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM']; /* mejor resultado por lección o canción */
 const COUNT=['og-stats','og-tocar','og-fallos'];                                     /* contadores */
 const KEYS=[...STARS,...COUNT,'og-racha','og-perfil'];
 const okK=k=>/^[\w:#-]{1,32}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k),isO=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(x,m)=>Number.isFinite(x)?Math.max(0,Math.min(m,Math.round(x))):0;
