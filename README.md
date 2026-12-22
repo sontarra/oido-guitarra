@@ -3,7 +3,7 @@
 Web gratuita para aprender guitarra y a sacar acordes de oído. En español, inglés, portugués, francés, alemán e italiano.
 
 ## Qué tiene
-La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una tiene su portada y una barra para saltar entre sus apartados.
+La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una tiene su portada y una barra para saltar entre sus apartados.
 
 ### Acordes
 - **Diccionario de acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
@@ -20,6 +20,11 @@ La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - 2 o 3 bases para improvisar por escala (batería, bajo y guitarra sintetizados; shuffle, rock, pop, balada, funk, latino y metal), con tempo ajustable. Mientras suena, el mástil marca las notas del acorde de ese momento.
 - **Lecciones de escalas**: 15 lecciones en 3 unidades (pentatónica menor, más allá de la primera caja, escala mayor). Aprende (mástil y digitación), Escucha (reconocer notas tocando el mástil) y Toca (la app escucha nota a nota y marca cada acierto). Las de improvisación ponen una base y marcan las notas del acorde que suena.
 - **Adivina la escala**: ejercicio de oído en 4 niveles.
+
+### Canciones
+- 12 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
+- **Sácala de oído**: en cada canción se pueden ocultar los acordes y elegir el de cada compás escuchando; al comprobar, marca aciertos y fallos.
+- **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
 ### Afinador
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
@@ -91,6 +96,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Idiomas: inglés, portugués, francés, alemán e italiano, además de español. Se elige solo según el idioma del navegador y se cambia en Ajustes. Nombres de notas según el idioma (en alemán H y B) (21 dic)
 - [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Acordes › Canciones y en Inicio
 - [x] La sección Oído pasa a llamarse Acordes, y su apartado Acordes (los diagramas) pasa a llamarse Diccionario (22 dic)
+- [x] Sección Canciones (22 dic): pestaña propia con las 12 canciones, curso "Sacar canciones de oído" (8 lecciones: tónica, mayor o menor, cuándo cambia el acorde, acordes I, IV y V y acordes de canciones reales) y modo "Sácala de oído" en cada canción (acordes ocultos, eliges el de cada compás y compruebas)
 - [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
+- [ ] Probar el curso de sacar de oído y el modo "Sácala de oído" en el móvil
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
