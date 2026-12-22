@@ -203,7 +203,7 @@ html[data-style=rock] .lrows .lnum,html[data-style=rock] .rt b{text-transform:no
 </style>
 <header class="top"><div class="wrap">
 <h1><img src="icons/icon-192.png" alt="">Oído de <span>guitarra</span></h1>
-<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><a href="#oido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3.2-2.4 4.3-3.3 6.6-.6 1.6-1.4 3.4-3.7 3.4a3 3 0 0 1-3-3"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.3-1.2 1.8-1.8 2.6"/></svg><span>Oído</span></a><a href="#escalas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><circle cx="5" cy="17" r="0.6"/></svg><span>Escalas</span></a><a href="#afinador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinador</span></a></nav>
+<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><a href="#oido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/></svg><span>Acordes</span></a><a href="#escalas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><circle cx="5" cy="17" r="0.6"/></svg><span>Escalas</span></a><a href="#afinador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg><span>Afinador</span></a></nav>
 <button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
 <div id="crumb" class="crumb" hidden></div>
@@ -567,7 +567,7 @@ html[data-style=vintage]{--dot:#1f1d1a;--dotink:#f3ebdb}
 <section class="view" id="v-oido">
 <div class="band lhero"><div class="wrap">
 <p class="eyebrow">Entrena el oído</p>
-<h2>Oído</h2>
+<h2>Acordes</h2>
 <p class="lsub">Aprende a reconocer los acordes escuchándolos. Primero los distingues, luego los tocas y la app te escucha por el micrófono.</p>
 <p class="hsum" id="hsum"></p>
 <div class="racha"></div>
@@ -2261,11 +2261,11 @@ $('#tunego').onclick=async()=>{
 $('#tref').onclick=()=>{const s=tsel>=0?STR[tsel]:null;ac();stopAll();const t=ctx.currentTime+.05;
  if(s)note(s.m,t,.7);else STR.forEach((x,i)=>note(x.m,t+i*.7,.6))};
 
-/* ---------- Secciones (Oído · Escalas · Afinador) ---------- */
+/* ---------- Secciones (Acordes, con ruta #oido · Escalas · Afinador) ---------- */
 const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICO={les:'<path d="M4 20h4v-5h4v-5h4V5h4"/>',toc:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/>',ent:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v6H5a1 1 0 0 1-1-1zM20 15h-3v6h2a1 1 0 0 0 1-1z"/>',aco:'<path d="M7 3v18M11 3v18M15 3v18M19 3v18M5 8h16M5 13h16M5 18h16"/>',apr:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',afi:'<path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/>',tun:'<path d="M8 3v18M16 3v18M4 7h4M16 7h4M4 12h4M16 12h4M4 17h4M16 17h4"/>',met:'<path d="M8 21h8l-3-18h-2zM12 15l6-8"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6M12 17h.01"/>'};
 const SECT={
- oido:{n:'Oído',items:[['primeros-pasos','Primeros pasos'],['lecciones','Lecciones'],['lecciones-ritmo','Ritmo y cambios'],['canciones','Canciones'],['tocar','Tocar'],['entrena','Entrena'],['acordes','Acordes'],['aprende','Aprende']]},
+ oido:{n:'Acordes',items:[['primeros-pasos','Primeros pasos'],['lecciones','Lecciones'],['lecciones-ritmo','Ritmo y cambios'],['canciones','Canciones'],['tocar','Tocar'],['entrena','Entrena'],['acordes','Diccionario'],['aprende','Aprende']]},
  escalas:{n:'Escalas'},
  afinador:{n:'Afinador',items:[['afinar','Afinador'],['afinaciones','Afinaciones'],['metronomo','Metrónomo']]}
 };
@@ -2293,7 +2293,7 @@ function renderHubs(){
   hubRow('#canciones',svgI('<path d="M4 5h16M4 9h16M4 13h10M4 17h7"/><circle cx="18" cy="17" r="3"/><path d="M21 17V9"/>'),'Canciones','Canciones tradicionales para tocar encima de una base con batería, bajo y melodía.',SONGS.filter(s=>sgP[s.id]!=null).length+' de '+SONGS.length),
   hubRow('#tocar',svgI(ICO.toc),'Tocar','Práctica libre con micrófono: escucha un acorde y búscalo en tu guitarra.'),
   hubRow('#entrena',svgI(ICO.ent),'Entrena','Sin guitarra: escucha y elige qué acorde ha sonado.'),
-  hubRow('#acordes',svgI(ICO.aco),'Acordes','Cualquier acorde en cualquier tono, con su diagrama y su sonido.'),
+  hubRow('#acordes',svgI(ICO.aco),'Diccionario de acordes','Cualquier acorde en cualquier tono, con su diagrama y su sonido.'),
   hubRow('#aprende',svgI(ICO.apr),'Aprende','Cómo sacar acordes de oído y cómo suena cada tipo de acorde.')].join('');
  const gs=[...new Set(SC.map(s=>s.g))];
  const de=LESE.filter((_,i)=>(lprogE[i]||0)>=1).length;

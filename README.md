@@ -5,8 +5,8 @@ Web gratuita para aprender guitarra y a sacar acordes de oído. En español, ing
 ## Qué tiene
 La app tiene 3 secciones (abajo en el móvil, arriba en el ordenador). Cada una tiene su portada y una barra para saltar entre sus apartados.
 
-### Oído
-- **Acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
+### Acordes
+- **Diccionario de acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
 - **Lecciones de acordes**: 42 lecciones en 8 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, antes de la cejilla, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
 - **Lecciones de ritmo y cambios**: 16 lecciones en 3 unidades (rasgueo, cambios de acorde, progresiones de canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
@@ -89,7 +89,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar la instalación en Android y en iPhone
 - [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
 - [x] Idiomas: inglés, portugués, francés, alemán e italiano, además de español. Se elige solo según el idioma del navegador y se cambia en Ajustes. Nombres de notas según el idioma (en alemán H y B) (21 dic)
-- [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Oído › Canciones y en Inicio
+- [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Acordes › Canciones y en Inicio
+- [x] La sección Oído pasa a llamarse Acordes, y su apartado Acordes (los diagramas) pasa a llamarse Diccionario (22 dic)
 - [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
 - [ ] Traducir privacidad.html y la descripción de la tienda/manifest
