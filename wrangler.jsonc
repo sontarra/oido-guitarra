@@ -1,0 +1,6 @@
+{
+  // Publica la web en Cloudflare. Es una web estática: no hay nada que compilar.
+  "name": "acordora",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

@@ -1,0 +1,11 @@
+# Archivos del repositorio que no se publican en la web
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+CNAME
+README.md
+herramientas
+supabase
