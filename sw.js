@@ -1,7 +1,7 @@
 /* Acordora: funciona sin conexión.
    La página se pide primero a internet (para recibir siempre la última versión)
    y, si no hay conexión, se usa la copia guardada. */
-const CACHE='og-v19';
+const CACHE='og-v20';
 const FILES=['./','index.html','cuenta.js','medir.js','privacidad.html','fonts.css','manifest.webmanifest','icons/auricorda-192.png','icons/auricorda-512.png','icons/auricorda-favicon.svg','icons/oreja.webp','icons/clavijero-s.webp','icons/metronomo-s.webp','icons/mastil-s.webp','icons/escalera-s.webp','icons/disco-s.webp','icons/guitarra-s.webp','icons/auriculares-s.webp','icons/libro-s.webp','icons/microfono-s.webp','icons/nota-s.webp','icons/pua-s.webp','icons/frente.webp','fonts/plus-jakarta-sans-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

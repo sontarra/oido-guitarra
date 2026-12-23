@@ -597,6 +597,7 @@ html.trw body{opacity:0}
 .lsteps button.ok::after{content:" ✓"}
 .lbarw{height:4px;background:#ffffff1a}.lbarw i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 @media(max-width:640px){.lsteps{width:100%}.lsteps li{flex:1}.lsteps button{width:100%;padding:0 6px}}
+@media(max-width:350px){.lsteps button{font-size:13px;padding:0 2px}}
 .lbody{padding:24px 16px 40px}
 .lbody h2{font-size:clamp(30px,6vw,46px);margin:4px 0 8px}
 .eyebrow2{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--acc);font-weight:700}
@@ -960,6 +961,8 @@ html[data-style] #v-inicio.preg .band{align-items:flex-start;padding:clamp(28px,
 #v-inicio.preg .iwrap{max-width:720px}
 html[data-sub=ob] nav{display:none}html[data-sub=ob] #cfgb{margin-left:auto}
 @media(max-width:640px){html[data-sub=ob] body{padding-bottom:0}html[data-sub=ob] #v-inicio .band{min-height:calc(100dvh - var(--toph,56px))}}
+#ini-hero .otra{margin:10px 0 20px;max-width:34em;font-size:15px}
+@media(max-width:640px){html[data-style=auri] #v-inicio:has(.otra) #oreja{height:min(24vh,220px)}}
 #ini-hero .obn{margin:0 0 6px;color:var(--bink2);font-size:16px}
 .preg #ini-hero h2{font-size:clamp(34px,8.5vw,58px);margin-bottom:clamp(14px,4vh,32px)}
 .obo button{display:block;width:100%;text-align:left;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--bink) 16%,transparent);color:var(--hl);font-family:var(--hfont);font-weight:var(--hw,700);font-size:clamp(23px,5.8vw,32px);line-height:1.2;padding:18px 0;min-height:68px;height:auto;transition:padding .2s}
@@ -1254,6 +1257,8 @@ html[data-modo=noche] #cfg .del,html[data-modo=noche] #cfg .del>svg{color:#ff9c8
 <button class="cr go" id="c-instb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar la app en este dispositivo</b></button>
 <div class="cr" id="c-ios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar<small>Para instalarla en iPhone: pulsa Compartir y luego "Añadir a pantalla de inicio".</small></b></div>
 <a class="cr go guias" href="guias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg><b>Guías de guitarra<small>Primeros acordes, Fa sin cejilla, sacar canciones de oído y más.</small></b></a>
+<button class="cr go" id="c-share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.7 10.8 14.8 7.2M8.7 13.2l6.1 3.6"/></svg><b>Compartir Acordora<small id="c-share-r" role="status"></small></b></button>
+<a class="cr go" id="c-op" href="mailto:acordora.app@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11h-9l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg><b>Enviar una opinión o un fallo<small>acordora.app@gmail.com</small></b></a>
 <a class="cr go" href="privacidad.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg><b>Privacidad<small>El sonido se analiza en tu dispositivo y no se envía.</small></b></a>
 </div>
 <p class="cf">Sonidos de guitarra y bajo: FluidR3 GM, de Frank Wen (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>).</p>
@@ -3478,12 +3483,15 @@ function courseOrder(){
 }
 const cdone=C=>C.list.every((_,i)=>(C.prog[i]||0)>=1);
 /* Bienvenida (solo la primera vez) y preguntas de una en una */
+/* TikTok, Instagram y otras abren los enlaces en su propio navegador, que no suele dejar usar el micrófono ni entrar con Google */
+const enOtraApp=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|Line\/|; wv\)/i.test(navigator.userAgent||'');
+async function copiaEnlace(u){try{await navigator.clipboard.writeText(u);return true}catch(e){return false}}
 let OB=null; // {k: -1 bienvenida, 0-2 preguntas; v: respuestas}
 const hola=v=>{try{if(v)localStorage.setItem('og-hola','1');return localStorage.getItem('og-hola')==='1'}catch(e){return false}};
 function obStart(){OB={k:PF.lv!=null||hola()?0:-1,v:{lv:PF.lv,obj:PF.obj,g:PF.lv!=null?RA.g:null},re:!!PF.done};renderInicio()}
 function renderOB(){
  const H=$('#ini-hero');document.documentElement.dataset.sub='ob';$('#v-inicio').classList.toggle('preg',OB.k>=0);
- if(OB.k<0){H.innerHTML=`<h2 tabindex="-1">Bienvenido</h2><p class="lsub">Aprende guitarra y entrena tu oído, a tu ritmo.</p><div class="row"><button class="pri" data-act="hola">Empezar</button></div>`;return}
+ if(OB.k<0){H.innerHTML=`<h2 tabindex="-1">Bienvenido</h2><p class="lsub">Aprende guitarra y entrena tu oído, a tu ritmo.</p>${enOtraApp?'<p class="otra">Aquí el micrófono puede no funcionar. Ábrela en Safari o Chrome desde el menú de esta aplicación, o copia el enlace.</p>':''}<div class="row"><button class="pri" data-act="hola">Empezar</button>${enOtraApp?'<button class="txt" data-act="copia">Copiar enlace</button>':''}</div>`;return}
  const[k,t,os]=OBQ[OB.k];
  H.innerHTML=`<p class="obn">${OB.k+1} de ${OBQ.length}</p><h2 tabindex="-1">${t}</h2><div class="obo">${os.map(([v,l,im])=>`<button data-ob="${k}" data-v="${v}" aria-pressed="${OB.v[k]===v}">${l}${im?`<canvas data-im="${im}" aria-hidden="true"></canvas>`:''}</button>`).join('')}</div>${OB.k||OB.re?`<button class="txt" data-act="obback">${OB.k?'Atrás':'Cancelar'}</button>`:''}`;imGo();
 }
@@ -3501,6 +3509,7 @@ $('#v-inicio').addEventListener('click',e=>{
  const b=e.target.closest('[data-ob],[data-act]');if(!b)return;
  const a=b.dataset.act,foc=()=>{window.scrollTo(0,0);const h=$('#ini-hero h2');if(h)h.focus({preventScroll:true})};
  if(a==='cuenta'){Cuenta.open();return}
+ if(a==='copia'){copiaEnlace('https://acordora.com/').then(ok=>{b.textContent=ok?'Enlace copiado':'acordora.com'});return}
  if(a==='hola'){hola(1);OB.k=0;renderOB();foc();return}
  if(a==='obback'){if(OB.k)OB.k--;else OB=null;if(OB)renderOB();else route();foc();return}
  if(!b.dataset.ob||OB.w)return;
@@ -3678,6 +3687,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#c-ins
 $('#c-instb').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('#c-instb').hidden=true};
 if(/iphone|ipad|ipod/i.test(navigator.userAgent||'')&&!navigator.standalone)$('#c-ios').hidden=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('#c-op').href='mailto:acordora.app@gmail.com?subject='+encodeURIComponent('Acordora')+'&body='+encodeURIComponent('\n\n---\n'+(navigator.userAgent||'')+'\n'+innerWidth+'x'+innerHeight+' · '+LANG);
+$('#c-share').onclick=async()=>{
+ const url='https://acordora.com/?utm_source=compartir',m=$('#c-share-r');
+ if(navigator.share){try{await navigator.share({title:'Acordora',url});return}catch(e){if(e.name==='AbortError')return}}
+ m.textContent=await copiaEnlace(url)?'Enlace copiado':'acordora.com';
+};
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.currentTarget.querySelector('b');if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
  clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();

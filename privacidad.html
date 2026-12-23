@@ -9,17 +9,19 @@
 <link rel="icon" href="icons/auricorda-favicon.svg" sizes="any" type="image/svg+xml">
 <style>
 body{margin:0;background:#f1e9da;color:#1d2a24;font:17px/1.6 'Plus Jakarta Sans Variable',system-ui,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid #ddd2bd}a{color:#17644e}header a{text-decoration:none;font-weight:600}
+html[lang=es] [data-l=en],html[lang=en] [data-l=es]{display:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #ddd2bd}a{color:#17644e}header a{text-decoration:none;font-weight:600}
 main{max-width:680px;margin:0 auto;padding:24px 20px 48px}
 h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.15}h1{font-size:34px;margin:0 0 6px}h2{font-size:22px;margin:32px 0 6px}
 .muted{color:#636a60}
 button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:12px;background:#17644e;color:#fff;cursor:pointer}
+header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decoration:underline}
 @media(prefers-color-scheme:dark){body{background:#16202b;color:#f6f2e9}header{border-color:#2f3f4f}a{color:#f2cd84}button{background:#f2cd84;color:#16202b}.muted{color:#a7b5c2}}
 </style>
 </head>
 <body>
-<header><a href="./">← Volver a la app</a></header>
-<main>
+<header><a href="./" data-l="es">← Volver a la app</a><a href="./" data-l="en">← Back to the app</a><button id="lang" type="button" class="lk"></button></header>
+<main data-l="es" lang="es">
 <h1>Privacidad</h1>
 <p class="muted">Última actualización: diciembre de 2026</p>
 
@@ -27,7 +29,7 @@ button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:12p
 <p>Acordora funciona en tu propio dispositivo. No tienes que crear ninguna cuenta. La app no envía nunca a ningún servidor ni tu voz ni el sonido de tu guitarra. Si no creas una cuenta, tampoco envía tu progreso. Contamos las visitas sin cookies y sin saber quién eres.</p>
 
 <h2>Micrófono</h2>
-<p>La app usa el micrófono solo en las pestañas Tocar, Lecciones y Afinar, y solo cuando tú lo activas. El sonido se analiza en el momento, dentro del navegador, para saber qué acorde o qué nota estás tocando. No se graba, no se guarda y no se envía a ningún sitio.</p>
+<p>La app usa el micrófono solo cuando tú lo activas, para tocar en las lecciones, los ejercicios y las canciones, y para afinar. El sonido se analiza en el momento, dentro del navegador, para saber qué acorde o qué nota estás tocando. No se graba, no se guarda y no se envía a ningún sitio.</p>
 
 <h2>Lo que se guarda en tu dispositivo</h2>
 <p>Tu progreso en las lecciones, tus estadísticas de los ejercicios y tus ajustes (modo, notas, volumen...) se guardan en el almacenamiento local del navegador, en tu móvil u ordenador. Puedes borrarlos cuando quieras desde Ajustes → "Borrar mi progreso", o borrando los datos del sitio en tu navegador.</p>
@@ -51,9 +53,9 @@ button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:12p
 <li>El país y la zona aproximados, el idioma, el tipo de dispositivo, el tamaño de la pantalla, el navegador y el sistema.</li>
 </ul>
 <p>No enviamos a Umami tu nombre, tu correo ni tu progreso, y no unimos estos datos con tu cuenta. Umami usa tu dirección IP un momento para calcular la zona y no contar dos veces la misma visita, pero no la guarda en las estadísticas. Puede quedar en sus registros técnicos de seguridad.</p>
-<p>Lo hacemos por nuestro interés legítimo en mejorar la app. Umami Software, Inc., una empresa de Estados Unidos, trata los datos por encargo nuestro, con las cláusulas de protección de datos aprobadas por la Unión Europea. Las estadísticas se guardan 6 meses.</p>
+<p>Lo hacemos por nuestro interés legítimo en mejorar la app. Umami Software, Inc., una empresa de Estados Unidos, trata los datos por encargo nuestro, con las cláusulas de protección de datos aprobadas por la Unión Europea. Las estadísticas se guardan en Europa durante 6 meses.</p>
 <p>Si no quieres que contemos tus visitas en este navegador, puedes desactivarlo aquí:</p>
-<p><button id="nocontar" type="button">No contar mis visitas</button> <span id="nocontar-r" class="muted" role="status"></span></p>
+<p><button class="nocontar" type="button">No contar mis visitas</button> <span class="muted nocontar-r" role="status"></span></p>
 
 <h2>Funcionamiento sin conexión</h2>
 <p>Para que la app funcione sin internet, el navegador guarda una copia de sus archivos (la página, las tipografías y los iconos). Esa copia no contiene datos personales.</p>
@@ -65,11 +67,63 @@ button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:12p
 <p>Responsable de los datos: Antón Cerdeira Vázquez.<br>Contacto: <a href="mailto:acordora.app@gmail.com">acordora.app@gmail.com</a></p>
 <p>Escríbenos para cualquier duda sobre privacidad o para ejercer tus derechos sobre tus datos.</p>
 </main>
+<main data-l="en" lang="en">
+<h1>Privacy</h1>
+<p class="muted">Last updated: December 2026. This is a translation of the Spanish version.</p>
+
+<h2>Summary</h2>
+<p>Acordora runs on your own device. You don't have to create an account. The app never sends your voice or the sound of your guitar to any server. If you don't create an account, it doesn't send your progress either. We count visits without cookies and without knowing who you are.</p>
+
+<h2>Microphone</h2>
+<p>The app only uses the microphone when you turn it on, to play along in lessons, exercises and songs, and to tune. The sound is analysed on the spot, inside the browser, to work out which chord or note you are playing. It is not recorded, stored or sent anywhere.</p>
+
+<h2>What is stored on your device</h2>
+<p>Your lesson progress, exercise statistics and settings (mode, notes, volume...) are kept in your browser's local storage, on your phone or computer. You can delete them at any time in Settings with the option to delete your progress, or by clearing the site data in your browser.</p>
+
+<h2>If you create an account (optional)</h2>
+<p>You can sign in with Google or with a code we email you, to keep a copy of your progress and continue on another device. Only then do we store:</p>
+<ul>
+<li>Your email address. If you sign in with Google, also the details Google gives us: your name, the address of your profile picture and an identifier. We don't receive your password.</li>
+<li>Your progress: lesson and song results, exercise statistics, daily streak and your answers about level and goal.</li>
+</ul>
+<p>We only use them so that you can recover your progress, because you ask us to when you create the account. We don't sell them or use them for advertising. They are stored with Supabase, the service that hosts the database, on servers in the European Union, for as long as you have the account. Google is only involved if you sign in with Google. If you sign in with your email, we use Resend, a mailing service, to send you the code.</p>
+<p>If you are under 14, ask your parent or guardian to create the account with you.</p>
+<h2>Deleting your account and your data</h2>
+<p>Go to <a href="./#cuenta">Settings → Account</a> and choose the option to delete your account. The account and the progress stored in it are deleted immediately. The progress on your device stays there, and you can remove it in Settings. You also have the right to ask for a copy of your data or to have it corrected, and to complain to the data protection authority in your country.</p>
+
+<h2>How we count visits</h2>
+<p>To know whether people like the app and what to improve, we use Umami, a visit counter with no cookies or advertising. It tells us:</p>
+<ul>
+<li>Which screens are opened and which website or social network people come from.</li>
+<li>Whether a lesson or song is finished, and whether the microphone is turned on. Never what is played.</li>
+<li>Approximate country and region, language, type of device, screen size, browser and operating system.</li>
+</ul>
+<p>We don't send Umami your name, your email or your progress, and we don't link this data to your account. Umami uses your IP address briefly to work out the region and to avoid counting the same visit twice, but doesn't keep it in the statistics. It may remain in its technical security logs.</p>
+<p>We do this because of our legitimate interest in improving the app. Umami Software, Inc., a company in the United States, processes the data on our behalf, under the data protection clauses approved by the European Union. The statistics are kept in Europe for 6 months.</p>
+<p>If you don't want us to count your visits in this browser, you can turn it off here:</p>
+<p><button class="nocontar" type="button">Don't count my visits</button> <span class="muted nocontar-r" role="status"></span></p>
+
+<h2>Working offline</h2>
+<p>So that the app works without internet, the browser keeps a copy of its files (the page, the fonts and the icons). That copy contains no personal data.</p>
+
+<h2>Third-party services</h2>
+<p>The app has no advertising. It uses Umami to count visits. If you create an account, it also uses Supabase to store your progress, and Google or Resend depending on whether you sign in with Google or with your email. The fonts are hosted on this website. The guitar and bass sounds are recordings from the FluidR3 GM sound bank, by Frank Wen, used under the Creative Commons Attribution 3.0 licence (CC BY 3.0) and also hosted on this website. If this changes, we will say so here before it takes effect.</p>
+
+<h2>Contact</h2>
+<p>Data controller: Antón Cerdeira Vázquez.<br>Contact: <a href="mailto:acordora.app@gmail.com">acordora.app@gmail.com</a></p>
+<p>Write to us with any question about privacy or to exercise your rights over your data.</p>
+</main>
 <script src="medir.js" data-pagina></script>
 <script>
-(()=>{const b=document.getElementById('nocontar'),r=document.getElementById('nocontar-r');
-const pinta=()=>{b.textContent=Medir.apagado?'Volver a contar mis visitas':'No contar mis visitas';r.textContent=Medir.apagado?'Ahora no contamos tus visitas.':''};
-b.onclick=()=>{Medir.apagar(!Medir.apagado);pinta()};pinta()})();
+(()=>{
+const D=document.documentElement,L=document.getElementById('lang'),bs=[...document.querySelectorAll('.nocontar')],rs=[...document.querySelectorAll('.nocontar-r')];
+const T=[['No contar mis visitas','Volver a contar mis visitas','Ahora no contamos tus visitas.'],["Don't count my visits",'Count my visits again',"We aren't counting your visits now."]];
+const pinta=()=>bs.forEach((b,i)=>{b.textContent=T[i][+Medir.apagado];rs[i].textContent=Medir.apagado?T[i][2]:''});
+bs.forEach(b=>b.onclick=()=>{Medir.apagar(!Medir.apagado);pinta()});pinta();
+/* español o, para los demás idiomas de la app, inglés; los buscadores ven el original */
+let l='es';try{l=/bot\b|crawl|spider/i.test(navigator.userAgent)?'es':localStorage.getItem('og-lang')||navigator.language||'es'}catch(e){}
+const pon=v=>{D.lang=v;L.textContent=v==='es'?'English':'Español';L.lang=v==='es'?'en':'es';document.title=(v==='es'?'Privacidad':'Privacy')+' · Acordora'};
+L.onclick=()=>pon(D.lang==='es'?'en':'es');pon(/^es/i.test(l)?'es':'en')})();
 </script>
 </body>
 </html>
