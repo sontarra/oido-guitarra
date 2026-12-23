@@ -288,11 +288,9 @@ nav a[aria-current]{background:var(--navact,var(--acc));color:var(--navactink,va
 .body{padding:22px 0 40px}
 #opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 #opts button{min-height:56px;font-weight:600;font-size:17px}
-#opts button.ok{background:var(--ok);color:#fff;box-shadow:none}
-#opts button.bad{background:var(--bad);color:#fff;box-shadow:none}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .slots div{height:60px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-size:22px;font-weight:800;text-align:center;line-height:1.1}
-.slots div.ok{border:0;background:var(--ok);color:#fff}.slots div.bad{border:0;background:var(--bad);color:#fff}
+.slots div.ok{border:0;background:var(--ok);color:var(--onok,#fff)}.slots div.bad{border:0;background:var(--bad);color:var(--onok,#fff)}
 .slots small{display:block;font-size:13px;font-weight:600}
 #fb{margin-top:18px}
 .fbbox{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;--sc:var(--ink)}
@@ -483,7 +481,7 @@ html.trw body{opacity:0}
 #eqdesc{color:var(--bink2);margin:14px 0 6px;max-width:70ch}
 .eqopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .eqopts button{min-height:56px;font-weight:600;font-size:17px}
-.eqopts button.ok{background:var(--ok);color:#fff;box-shadow:none}.eqopts button.bad{background:var(--bad);color:#fff;box-shadow:none}
+:is(.eqopts,#opts) button:is(.ok,.bad){--c:var(--ok);background:color-mix(in srgb,var(--c) 20%,var(--bg));color:var(--ink);box-shadow:inset 0 0 0 2px var(--c);opacity:1}:is(.eqopts,#opts) button.bad{--c:var(--bad)}
 #eqfb{margin-top:18px}
 #eqfb a{color:var(--acc);font-weight:600}
 /* Afinaciones y metrónomo */
@@ -626,13 +624,13 @@ html.trw body{opacity:0}
 .scn .nd .halo{display:none}.scn.lnv.tmode .nd.pl .halo{display:block}
 @keyframes halo{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
 @media (prefers-reduced-motion:reduce){.scn.lnv.tmode .nd.pl .halo{animation:none;opacity:.6;transform:scale(1.25)}}
-.scn.lnv.tmode .nd.ok circle{fill:var(--ok);stroke:#0005}.scn.lnv.tmode .nd.ok text{fill:#fff}
+.scn.lnv.tmode .nd.ok circle{fill:var(--ok);stroke:#0005}.scn.lnv.tmode .nd.ok text{fill:var(--onok,#fff)}
 .lleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--mut);margin:4px 0 10px}.lleg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--dot,#f7eddd);border:1.5px solid #0006}
 .lleg i.tg{background:#27c4ee;border-color:#fff;box-shadow:0 0 0 2px #27c4ee}.lleg i.rt{border:3px solid var(--acc)}.lleg i.ok{background:var(--ok)}
 .lneckS.tap .nd{cursor:pointer}
 .lneckS.tap .nd:not(.off):hover circle{stroke:var(--acc);stroke-width:4}
-.scn .nd.ok circle{fill:var(--ok)}.scn .nd.ok text{fill:#fff}
-.scn .nd.bad circle{fill:var(--bad)}.scn .nd.bad text{fill:#fff}
+.scn .nd.ok circle{fill:var(--ok)}.scn .nd.ok text{fill:var(--onok,#fff)}
+.scn .nd.bad circle{fill:var(--bad)}.scn .nd.bad text{fill:var(--onok,#fff)}
 .obq{margin:18px 0 4px}.obq>p{font-weight:700;margin:0 0 8px;color:var(--bink)}
 .obq .row{margin:0}.obq button{background:var(--bpanel);color:var(--bink);box-shadow:none}.obq button[aria-pressed=true]{background:var(--bink);color:var(--top);box-shadow:none}
 .today{margin:14px 0 6px}.today small{display:block;color:var(--bink2);font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}.today b{display:block;font-family:var(--hfont);font-size:clamp(24px,5.5vw,34px);line-height:1.15;margin:4px 0 2px;color:var(--bink)}.today span{color:var(--bink2)}
@@ -760,7 +758,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .sgfb button.f0{border-right:5px solid var(--ink)}
 .sgfb button:hover b,.sgfb button:focus-visible b{opacity:.35}
 .sgfb button b{width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);display:flex;align-items:center;justify-content:center;opacity:0;font-size:12px}
-.sgfb button.y b{opacity:1;background:var(--ok)}.sgfb button.n b{opacity:1;background:var(--bad);color:#fff}
+.sgfb button.y b{opacity:1;background:var(--ok)}.sgfb button.n b{opacity:1;background:var(--bad);color:var(--onok,#fff)}
 .sgfb button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 @media(max-width:640px){.tn{font-size:13px}.tnm span{font-size:11px}}
 </style>
@@ -1124,7 +1122,7 @@ html[data-style=auri] :is(.band,.tband){padding-bottom:44px!important}
 html[data-style=auri] #v-afinar .band{padding:16px 0 20px!important}
 html[data-style=auri]{--hfont:'Plus Jakarta Sans Variable',system-ui,sans-serif;--bfont:var(--hfont);--top:var(--bg);--band:var(--bg);--band1:var(--bg);--ocard:var(--card);--oart:var(--panel);--oshadow:none}
 /* modo noche: azul noche con tarjetas verdes */
-html[data-style=auri][data-modo=noche]{color-scheme:dark;--bg:#16202b;--ink:#f6f2e9;--mut:#a7b5c2;--line:#2f3f4f;--card:#1f5a48;--panel:#0f1720;--accink:#1a1405;--acc:#eec474;--hl:#f2cd84;--bink:#fbf7ec;--bink2:#c3d3cd;--topink:#f6f2e9;--gold1:#f2cd84;--goldink:#1a1405;--ok:#5fd6a0;--bad:#ff8f7c;--ocardh:#266b56;--cshadow:none}
+html[data-style=auri][data-modo=noche]{color-scheme:dark;--bg:#16202b;--ink:#f6f2e9;--mut:#a7b5c2;--line:#2f3f4f;--card:#1f5a48;--panel:#0f1720;--accink:#1a1405;--acc:#eec474;--hl:#f2cd84;--bink:#fbf7ec;--bink2:#c3d3cd;--topink:#f6f2e9;--gold1:#f2cd84;--goldink:#1a1405;--ok:#5fd6a0;--bad:#ff8f7c;--onok:#10201a;--ocardh:#266b56;--cshadow:none}
 /* modo día: crema con tarjetas verdes */
 html[data-style=auri][data-modo=dia]{color-scheme:light;--bg:#f1e9da;--ink:#1d2a24;--mut:#636a60;--line:#ddd2bd;--card:#fffaf0;--panel:#dcebdf;--accink:#fff;--acc:#17644e;--hl:#17644e;--bink:#1d2a24;--bink2:#59635b;--topink:#1d2a24;--gold1:#17644e;--goldink:#fff;--ok:#17855f;--okb:#17855f;--bad:#c23b22;--bpanel:#1d2a2412;--ocardh:#fff;--cshadow:0 1px 2px #5a442014,0 6px 18px #5a442012}
 html[data-style=auri][data-modo=dia] :is(.band,.tband,.crumb,.lhead,.btnow,#mpill){--acc:#17644e;--accink:#fff}
@@ -1161,7 +1159,14 @@ html[data-modo=dia] .orej{background:#17644e;border-radius:28px;overflow:hidden;
 .pat span b{font-size:28px;line-height:1;color:var(--acc)}.pat span.no b{color:var(--mut)}
 .pat span small{font-size:13px;color:var(--mut);font-weight:700}
 .pat span.on{background:var(--acc);opacity:1}.pat span.on b,.pat span.on small{color:var(--accink,#fff)}
-.band .pat span{background:var(--bpanel)}.band .pat span b{color:var(--hl)}.band .pat span small{color:var(--bink2)}.band .pat span.on{background:var(--acc)}
+.ryg .pat{margin:6px 0}.ryg .pat+.pat{margin-top:6px}.ryg .pat span{padding:5px 0 3px;min-width:0}.ryg .pat span b{font-size:20px}.ryg .pat span small{font-size:11px}.band .pat span{background:var(--bpanel)}.band .pat span b{color:var(--hl)}.band .pat span small{color:var(--bink2)}.band .pat span.on{background:var(--acc)}
+.band .pat span.on :is(b,small){color:var(--accink,#fff)}
+.patopts button:is(.ok,.bad) .pat :is(b,small){color:var(--ink)}.patopts button:is(.ok,.bad) .pat span{background:color-mix(in srgb,var(--ink) 9%,transparent)}.patopts button:is(.ok,.bad) .pat span.no{background:none;opacity:.7}
+.rystage{scroll-margin-top:130px}#lst-c.tocando .lsub2{display:none}
+.ryley{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 12px;font-size:13px;color:var(--mut)}.band .ryley{color:var(--bink2)}.ryley u{text-decoration:none}
+.pat.hoy{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px}
+.ryg .pat span.y:not(.on),.ryg .pat span.n:not(.on){--c:var(--ok);background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 0 0 1.5px var(--c);opacity:1}.ryg .pat span.n:not(.on){--c:var(--bad)}
+.ryg .pat span.y:not(.on) :is(b,small),.ryg .pat span.n:not(.on) :is(b,small){color:var(--c)}
 .eqopts.patopts{grid-template-columns:minmax(0,1fr);max-width:560px}
 .patopts button{height:auto;padding:10px 12px;display:flex;flex-direction:column;align-items:stretch;gap:4px}
 .patopts .pat{margin:0}.patopts .pn{font-weight:700}
@@ -2276,8 +2281,8 @@ function lesBar(){
  $('#lbar').style.width=(LS.step==='end'?100:100*(Math.max(0,k)+Math.min(1,f))/n)+'%';
 }
 function showStep(s){
- const prev=LS.step;LS.step=s;
- if(prev==='c'&&s!=='c'){spStop();if(RY.on)stopAll();ryStop();btStop();clearTimeout(armT);clearTimeout(nextT);if(mstate!=='off')mstate='idle'}
+ const prev=LS.step;LS.step=s;if(prev&&prev!==s)stopAll(); // lo que sonaba era del paso anterior
+ if(prev==='c'&&s!=='c'){spStop();ryStop();btStop();clearTimeout(armT);clearTimeout(nextT);if(mstate!=='off')mstate='idle'}
  ['a','b','c','end'].forEach(x=>$('#lst-'+x).hidden=x!==s);
  window.scrollTo(0,0);
  if(s==='a')stepA();else if(s==='b')stepB();else if(s==='c')stepC();
@@ -2506,66 +2511,120 @@ $('#lexit').onclick=()=>{location.hash='#'+(LS.c?CRS[LS.c].page:'lecciones')};
 
 
 /* ---------- Ritmo: demo, Escucha y Toca con micrófono ---------- */
-const RY={on:false,raf:0,td:null,hist:[],ons:[],lastOn:0,t0:0,bd:0,bars:0,seq:[],bar:[],click:false,timers:[],ui:''};
+const RY={on:false,raf:0,V:[],S:[],lastOn:0,ons:[],aj:0,extra:0,clics:[],lc:0,lat:undefined,fondo:[],min:1,t0:0,bd:0,bars:0,seq:[],bar:[],click:false,timers:[],ui:''};
+/* Tic del metrónomo en estas lecciones: agudo (5 kHz), fuera de la banda donde se buscan los rasgueos, para que no los confunda aunque suene por el altavoz */
+function ryTic(t,a){const s=ctx.createOscillator(),g=ctx.createGain(),v=a?.5:.3;s.frequency.value=a?6500:5200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.0015);g.gain.exponentialRampToValueAtTime(.001,t+.045);s.connect(g).connect(bus());s.start(t);s.stop(t+.06);live.push(s);s.onended=()=>{const i=live.indexOf(s);if(i>=0)live.splice(i,1)}}
 function rClick(t,a){const B=bus(),s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise();f.type='bandpass';f.frequency.value=a?2700:1900;f.Q.value=4;g.gain.setValueAtTime(a?2.4:1.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);s.connect(f).connect(g).connect(B);s.start(t,Math.random()*.5);s.stop(t+.06);live.push(s);s.onended=()=>{const i=live.indexOf(s);if(i>=0)live.splice(i,1)}}
 const patSlots=p=>[...PAT[p].s].map((c,k)=>[k,c]).filter(x=>x[1]!=='-');
 function strumBar(k,t,bd,pat){const c=kc(k),v=voicing(c.r,c.q);patSlots(pat).forEach(([i,d])=>gStrum(v,t+i*bd/8,d==='D'?'d':'u',d==='D'?.5:.38,bd/8*1.7))}
 function ryDemo(seq,pat,bpm,clicks){ac();stopAll();const bd=240/bpm,t0=ctx.currentTime+.1;seq.forEach((k,b)=>{strumBar(k,t0+b*bd,bd,pat);if(clicks)for(let j=0;j<4;j++)rClick(t0+b*bd+j*bd/4,j===0)})}
 const patHTML=(p,on)=>`<div class="pat">${[...PAT[p].s].map((c,k)=>`<span class="${on===k?'on':''}${c==='-'?' no':''}"><b>${c==='D'?'↓':c==='U'?'↑':'·'}</b><small>${k%2?'y':k/2+1}</small></span>`).join('')}</div>`;
+// los cuatro compases, con cada golpe marcado en cuanto se oye
+const ryGrid=(p,b0,i0)=>Array.from({length:4},(_,b)=>`<div class="pat${b===b0?' hoy':''}">${[...PAT[p].s].map((c,k)=>{const x=RY.S.find(y=>y.b===b&&y.i===k),e=x&&x.e;
+ return `<span class="${b===b0&&i0===k?'on':''}${c==='-'?' no':''}${e?' '+(e==='ok'?'y':'n'):''}"><b>${c==='D'?'↓':c==='U'?'↑':'·'}</b><small>${e?RYT[e]:k%2?'y':k/2+1}</small></span>`}).join('')}</div>`).join('');
+const RYT={ok:'✓',tarde:'▸',pronto:'◂',no:'–'};
+const RYLEY='<p class="ryley"><span>✓ <u>a tiempo</u></span><span>◂ <u>pronto</u></span><span>▸ <u>tarde</u></span><span>– <u>sin sonido</u></span></p>';
 const lesSeqM=L=>L.k==='r'?Array(4).fill(L.ch):Array.from({length:L.prog.length>4?L.prog.length:8},(_,b)=>L.prog[b%L.prog.length]);
-function ryStop(){RY.on=false;cancelAnimationFrame(RY.raf);RY.raf=0;RY.timers.forEach(clearTimeout);RY.timers=[]}
+function ryStop(){RY.on=false;$('#lst-c').classList.remove('tocando');cancelAnimationFrame(RY.raf);RY.raf=0;RY.timers.forEach(clearTimeout);RY.timers=[]}
 async function ryRun(){
  const ok=await pideMic();if(!ok){if(ok===false)$('#rymsg').innerHTML=micHelp();return}
  ryStop();ac();stopAll();mstate='idle';
  const L=curL(),bd=240/L.bpm,seq=lesSeqM(L),t0=ctx.currentTime+.35;
- Object.assign(RY,{bd,seq,bars:seq.length,t0:t0+bd,ons:[],hist:[],lastOn:0,on:true,ui:'',bar:seq.map(()=>({acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0}))});
+ Object.assign(RY,{bd,seq,bars:seq.length,t0:t0+bd,V:[],S:[],lastOn:0,ons:[],aj:0,extra:0,clics:[],lc:0,lat:undefined,fondo:[],min:1,on:true,ui:'',bar:seq.map(()=>({acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0,n:0,son:0,r:null}))});
+ if(L.k==='r')for(let b=0;b<RY.bars;b++)patSlots(L.pat).forEach(([i])=>RY.S.push({b,i,t:b*bd+i*bd/8,d:null,e:''}));
  RY.click=$('#ryclick')&&$('#ryclick').checked;
- for(let j=0;j<4;j++)rClick(t0+j*bd/4,j===0);
- if(RY.click)for(let b=0;b<seq.length;b++)for(let j=0;j<4;j++)rClick(RY.t0+b*bd+j*bd/4,j===0);
- if(!RY.td)RY.td=new Float32Array(an2.fftSize);
+ for(let j=0;j<4;j++)ryTic(t0+j*bd/4,j===0);
+ if(RY.click)for(let b=0;b<seq.length;b++)for(let j=0;j<4;j++)ryTic(RY.t0+b*bd+j*bd/4,j===0);
+ if(!RY.b3)RY.b3=new Float32Array(4096);
  $('#ryres').innerHTML='';document.querySelectorAll('[data-act="rygo"],[data-act="rydemo"]').forEach(b=>b.disabled=true);
+ if($('#rypat'))$('#rypat').innerHTML=ryGrid(L.pat);if($('#rybars'))$('#rybars').innerHTML=ryBars();
+ $('#lst-c').classList.add('tocando');$('#lst-c .rystage').scrollIntoView({behavior:'smooth',block:'start'});
  RY.raf=requestAnimationFrame(ryLoop);
- RY.timers.push(setTimeout(ryEval,(RY.t0+seq.length*bd-ctx.currentTime+.35)*1000));
+ RY.timers.push(setTimeout(ryEval,(RY.t0+seq.length*bd-ctx.currentTime+.75)*1000));
+}
+/* Rasgueo: cuánto sube el sonido entre 700 y 4500 Hz respecto a 30-40 ms antes, en logaritmo, para notar un golpe aunque las cuerdas ya estén sonando.
+   Devuelve el momento del golpe (un fotograma después) o 0. */
+function ryGolpe(b,sr,now){
+ const bw=sr/1024,a=Math.ceil(700/bw),z=Math.floor(4500/bw),esp=atras=>{const o=b.length-1024-Math.round(atras*sr),m=[];for(let i=0;i<1024;i++){GP.re[i]=b[o+i]*GP.w[i];GP.im[i]=0}fft(GP.re,GP.im,false);for(let k=a-1;k<=z+1;k++)m.push(Math.hypot(GP.re[k],GP.im[k]));return m};
+ const n=esp(0),p=esp(.03),q=esp(.04);let s=0;
+ for(let k=1;k<n.length-1;k++)s+=Math.max(0,Math.log((n[k]+.01)/(Math.max(p[k-1],p[k],p[k+1],q[k-1],q[k],q[k+1])+.01)));
+ const V=RY.V;V.push([now,s/(n.length-2)]);while(V[0][0]<now-.6)V.shift();const m=V.length;if(m<4)return 0;
+ const x=V[m-2];if(x[1]<=V[m-3][1]||x[1]<V[m-1][1]||x[0]-RY.lastOn<.19)return 0;
+ const o=V.map(v=>v[1]).sort((c,d)=>c-d);if(x[1]<=.05+1.5*o[m>>1])return 0;
+ RY.lastOn=x[0];return x[0];
+}
+const ryLat=()=>(RY.lat==null?.12:RY.lat);
+function ryLatencia(){ // retraso del aparato, medido con los clics de cuenta que el micro oye por el altavoz
+ const bt=RY.bd/4,d=[];for(let j=0;j<4;j++){const t=RY.t0-RY.bd+j*bt,c=RY.clics.find(x=>x>t&&x<t+Math.min(.4,bt*.8));if(c)d.push(c-t)}
+ const med=d.sort((a,b)=>a-b)[d.length>>1];RY.lat=d.filter(x=>Math.abs(x-med)<.03).length>=3?med:null;
+ const F=RY.fondo.sort((a,b)=>a-b);RY.min=Math.max(.25,3*Math.min(.6,F[F.length>>2]||0));
+}
+function ryNota(g){
+ RY.ons.push(g);ryPon(g);
+ // sin clics de referencia (auriculares) el retraso se saca de los primeros rasgueos, y se vuelven a colocar
+ if(RY.lat===null&&[4,8,12].includes(RY.ons.length)){const D=RY.S.filter(y=>y.d!=null).map(y=>y.d).sort((a,b)=>a-b);RY.aj+=D[D.length>>1]||0;RY.extra=0;RY.S.forEach(x=>{x.d=null;x.e=''});RY.ons.forEach(ryPon)}
+}
+function ryPon(g){ // coloca un rasgueo en el golpe del patrón que le toca
+ const w=RY.bd/8,o=g-RY.t0-ryLat()-RY.aj-RYK;let x=null;for(const y of RY.S)if(!x||Math.abs(o-y.t)<Math.abs(o-x.t))x=y;
+ if(!x||Math.abs(o-x.t)>Math.min(.3,.95*w)){if(o>-.3*w&&o<RY.bars*RY.bd-.3*w)RY.extra++;return}
+ if(x.d!=null){if(Math.abs(o-x.t)>.6*w)RY.extra++;return}
+ x.d=o-x.t;ryJuzga(x);const e=$('#rynx');if(e)e.textContent=x.e==='ok'?'a tiempo':x.e;
+}
+const RYK=.02; // un rasgueo se detecta algo más tarde que un clic
+function ryJuzga(x){ // lo que se repite en todos los golpes suele ser retraso del aparato: se descuenta
+ const D=RY.S.filter(y=>y.d!=null).map(y=>y.d).sort((a,b)=>a-b),m=D.length>=4?D[D.length>>1]:0,off=RY.lat==null?m:Math.max(-.08,Math.min(.08,m)),d=x.d-off,tol=Math.min(.14,.4*RY.bd/8);
+ x.e=Math.abs(d)<=tol?'ok':d>0?'tarde':'pronto';
 }
 function ryLoop(){
  if(!RY.on)return;RY.raf=requestAnimationFrame(ryLoop);
- an2.getFloatTimeDomainData(RY.td);const n=512;let e=0;for(let i=RY.td.length-n;i<RY.td.length;i++)e+=RY.td[i]*RY.td[i];e=Math.sqrt(e/n);
- const now=ctx.currentTime,prev=RY.hist.length?Math.min(...RY.hist):e;RY.hist.push(e);if(RY.hist.length>6)RY.hist.shift();
- if(e>Math.max(.004,floor*4)&&e>prev*1.8&&now-RY.lastOn>.08){RY.lastOn=now;RY.ons.push(now-.012)}
+ const L=curL(),now=ctx.currentTime,rel=now-RY.t0,bd=RY.bd,sr=an3?leeTono(RY.b3):0;let key;
+ if(sr){
+  if(rel<0&&now-RY.lc>.2&&golpe(RY.b3,sr,4700,7500)>.8){RY.lc=now;RY.clics.push(now)}
+  if(rel>=0&&RY.lat===undefined)ryLatencia();
+  if(L.k==='r'){const g=ryGolpe(RY.b3,sr,now);if(g&&rel>-.1)ryNota(g)}
+  else{golpe(RY.b3,sr,90,700);if(rel<0)RY.fondo.push(GP.niv);else{const x=rel-ryLat(),B=RY.bar[Math.floor(x/bd)];if(x>=0&&B){B.n++;if(GP.niv>RY.min)B.son++}}}
+ }
  // pantalla
- const L=curL(),rel=now-RY.t0,bd=RY.bd;let key;
  if(rel<0){const beat=Math.max(0,Math.floor((rel+bd)/(bd/4)));key='c'+beat;if(key!==RY.ui){RY.ui=key;$('#ryst').textContent='Prepárate: '+['1','2','3','4'][Math.min(3,beat)]+'…';$('#rych').textContent=kn(RY.seq[0]);$('#rynx').textContent='';ryBeats(beat,true)}return}
- const b=Math.floor(rel/bd);if(b>=RY.bars)return;
- const pos=rel-b*bd,beat=Math.floor(pos/(bd/4)),slot=Math.floor(pos/(bd/8));key=b+':'+slot;
+ const oido=rel-ryLat()-RY.aj-RYK;let cambia=false;
+ for(const x of RY.S)if(!x.e&&oido>x.t+Math.min(.3,.95*bd/8)+.05){x.e='no';cambia=true}
+ if(L.k==='c')RY.bar.forEach((B,b)=>{if(!B.r&&rel>(b+1)*bd+ryLat()+RETA){B.r=ryBar(b);cambia=true}});
+ if(cambia&&$('#rybars'))$('#rybars').innerHTML=ryBars();
+ const b=Math.min(RY.bars-1,Math.floor(rel/bd)),fin=rel>=RY.bars*bd,pos=rel-b*bd,beat=Math.floor(pos/(bd/4)),slot=fin?-1:Math.floor(pos/(bd/8));
+ if($('#rypat')){const k=slot+'|'+b+'|'+RY.S.map(x=>x.e).join();if(k!==RY.pk){RY.pk=k;$('#rypat').innerHTML=ryGrid(L.pat,b,slot)}}
+ if(fin)return;key=b+':'+slot;
  if(key===RY.ui)return;RY.ui=key;
  $('#ryst').textContent='Compás '+(b+1)+' de '+RY.bars;$('#rych').textContent=kn(RY.seq[b]);
- $('#rynx').textContent=b+1<RY.bars&&RY.seq[b+1]!==RY.seq[b]?'Después: '+kn(RY.seq[b+1]):'';
- ryBeats(beat,false);if(L.k==='r'&&$('#rypat'))$('#rypat').innerHTML=patHTML(L.pat,slot);
+ if(L.k==='c')$('#rynx').textContent=b+1<RY.bars&&RY.seq[b+1]!==RY.seq[b]?'Después: '+kn(RY.seq[b+1]):'';
+ else if(b&&RY.S.every(x=>x.d==null))$('#rynx').textContent='no te oigo';
+ ryBeats(beat,false);
  $('#lbar').style.width=(100*(2+(b+pos/bd)/RY.bars)/3)+'%';
 }
+// compás b de una lección de cambios: el acorde bueno compite con todos los demás
+function ryBar(b){
+ const B=RY.bar[b],exp=kc(RY.seq[b]);if(B.acc.reduce((a,x)=>a+x,0)<1e-6||B.son<.3*B.n)return{b,ok:false,h:null};
+ const pool=[...new Set(curL().prog)].map(kc),bm=Math.max(...B.bv),bass=B.nb&&bm>=.4*B.nb?B.bv.indexOf(bm):null,R=rank(B.acc,ALL7.concat(pool.filter(p=>!ALL7.some(c=>same(c,p)))),bass),g=R.find(x=>same(x.c,exp)).s>=R[0].s-.05;
+ return{b,ok:g,h:g?exp:R[0].c};
+}
+const ryBars=()=>RY.seq.map((k,b)=>{const x=RY.bar[b].r;return `<span class="${x?x.ok?'y':'n':''}"><small>${b+1}</small>${kn(k)}${x&&!x.ok?`<em>${x.h?'oí '+cn(x.h.r,x.h.q):'sin sonido'}</em>`:''}</span>`}).join('');
 function ryBeats(k,ci){document.querySelectorAll('#rybeats i').forEach((x,j)=>{x.classList.toggle('on',j===k);x.classList.toggle('ci',ci)})}
 function ryChroma(c){ // llamado desde tick(): acumula el cromagrama de cada compás
- if(!RY.on)return;const rel=ctx.currentTime-RY.t0;if(rel<0)return;const b=Math.floor(rel/RY.bd),pos=rel-b*RY.bd;
- if(b>=RY.bars||pos<.15||pos>RY.bd-.05)return;const B=RY.bar[b];for(let i=0;i<12;i++)B.acc[i]+=c[i];if(fbass!=null){B.bv[fbass]++;B.nb++}
+ if(!RY.on||RY.lat===undefined)return;const rel=ctx.currentTime-RY.t0-ryLat()-RETA;if(rel<0)return;const b=Math.floor(rel/RY.bd),pos=rel-b*RY.bd;
+ if(b>=RY.bars||pos<.06||pos>RY.bd-.06)return;const B=RY.bar[b];for(let i=0;i<12;i++)B.acc[i]+=c[i];if(fbass!=null){B.bv[fbass]++;B.nb++}
 }
 function ryEval(){
  const L=curL();ryStop();document.querySelectorAll('[data-act="rygo"],[data-act="rydemo"]').forEach(b=>b.disabled=false);ryBeats(-1);
  let sc=0,line='',msg='',err=[],det='';
  if(L.k==='c'){
-  const pool=[...new Set(L.prog)].map(kc);let ok=0;
-  const res=RY.bar.map((B,b)=>{const tot=B.acc.reduce((a,x)=>a+x,0),exp=kc(RY.seq[b]);if(tot<1e-6)return{b,ok:false,h:null};
-   const bm=Math.max(...B.bv),bass=B.nb&&bm>=.4*B.nb?B.bv.indexOf(bm):null,R=rank(B.acc,ALL7.concat(pool.filter(p=>!ALL7.some(c=>same(c,p)))),bass),g=R.find(x=>same(x.c,exp)).s>=R[0].s-.05,r=g?{c:exp}:R[0];fsAdd(exp,g);if(g)ok++;else err.push([kn(RY.seq[b]),cn(r.c.r,r.c.q)]);return{b,ok:g,h:r.c}});
+  let ok=0;RY.bar.forEach((B,b)=>{const x=B.r=B.r||ryBar(b),exp=kc(RY.seq[b]);if(!x.h)return;fsAdd(exp,x.ok);if(x.ok)ok++;else err.push([kn(RY.seq[b]),cn(x.h.r,x.h.q)])});
   sc=ok/RY.bars;line=`${ok} de ${RY.bars} compases con el acorde bueno`;
-  det=`<h3 class="grp">Compás a compás</h3><div class="ryres">${res.map(x=>`<span class="${x.ok?'y':'n'}"><small>${x.b+1}</small>${kn(RY.seq[x.b])}${x.ok?'':`<em>${x.h?'oí '+cn(x.h.r,x.h.q):'sin sonido'}</em>`}</span>`).join('')}</div>`;
+  det=`<h3 class="grp">Compás a compás</h3><div class="ryres">${ryBars()}</div>`;
   msg=sc>=.9?'¡Cambios limpios y a tiempo!':sc>=.6?'Bien. Fíjate en los compases en rojo: ahí el cambio llegó tarde o el acorde no sonó claro.':'Ve más despacio: prepara los dedos del siguiente acorde durante el último pulso del compás.';
  }else{
-  const bd=RY.bd,exp=[];for(let b=0;b<RY.bars;b++)patSlots(L.pat).forEach(([i])=>exp.push(RY.t0+b*bd+i*bd/8));
-  const O=RY.ons.filter(t=>t>RY.t0-.2&&t<RY.t0+RY.bars*bd+.1),dif=[];
-  exp.forEach(e=>{let best=null;O.forEach(o=>{if(Math.abs(o-e)<.25&&(best==null||Math.abs(o-e)<Math.abs(best-e)))best=o});if(best!=null)dif.push(best-e)});
-  dif.sort((a,b)=>a-b);const off=dif.length?dif[dif.length>>1]:0,tol=Math.min(.09,bd/8*.45),used=new Set();let hits=0;
-  exp.forEach(e=>{let bi=-1,bv=1;O.forEach((o,k)=>{if(used.has(k))return;const d=Math.abs(o-off-e);if(d<tol&&d<bv){bv=d;bi=k}});if(bi>=0){used.add(bi);hits++}});
-  const extra=O.length-used.size;sc=Math.max(0,(hits-.5*extra)/exp.length);
-  line=`${hits} de ${exp.length} golpes a tiempo`;det=extra>2?`<p class="hint">Además he oído ${extra} golpes de más. Recuerda: en los huecos la mano se mueve, pero sin tocar las cuerdas.</p>`:'';
+  RY.S.forEach(x=>{if(x.d!=null)ryJuzga(x);else x.e='no'});const N=RY.S.length,ct=e=>RY.S.filter(x=>x.e===e).length,hits=ct('ok'),ta=ct('tarde'),pr=ct('pronto'),no=ct('no'),extra=RY.extra;
+  sc=Math.max(0,(hits-.25*extra)/N);
+  line=`${hits} de ${N} golpes a tiempo`;
+  det=`<h3 class="grp">Golpe a golpe</h3><div class="ryg">${ryGrid(L.pat)}</div>${RYLEY}${hits<N?`<p class="hint">Tarde: ${ta}. Pronto: ${pr}. Sin oír: ${no}.</p>`:''}${extra>2?`<p class="hint">Además he oído ${extra} golpes de más. Recuerda: en los huecos la mano se mueve, pero sin tocar las cuerdas.</p>`:''}`;
   msg=sc>=.9?'¡Muy buen ritmo!':sc>=.6?'Vas bien. Mantén la mano moviéndose siempre, aunque no toques.':'Prueba más despacio o escucha antes cómo suena. Si el micro no te oye bien, acércate un poco más.';
  }
  const st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0,C=CRS.m,prev=C.prog[LS.i]||0;
@@ -2600,9 +2659,9 @@ function stepCm(L){
  return `<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 3 · Toca</p>
  <div class="rystage"><div class="rych"><small>Acorde</small><b id="rych">${kn(L.k==='r'?L.ch:L.prog[0])}</b><span id="rynx"></span></div>
  <div><div class="rybeats" id="rybeats"><i></i><i></i><i></i><i></i></div><p class="qtext" id="ryst">Pulsa "Empezar" y toca a la vez</p><p class="lsub2">Sonarán 4 golpes de cuenta atrás y después ${L.k==='r'?'4 compases':lesSeqM(L).length+' compases'}. Sigue los puntos: cada uno es un pulso.</p></div></div>
- ${L.k==='r'?`<div id="rypat">${patHTML(L.pat)}</div>`:''}
+ ${L.k==='r'?`<div id="rypat" class="ryg">${patHTML(L.pat)}</div>${RYLEY}`:`<div class="ryres" id="rybars"></div>`}
  <div class="row"><button class="pri" data-act="rygo">Empezar</button><button data-act="rydemo">Escuchar cómo suena</button></div>
- <label class="ryck"><input type="checkbox" id="ryclick"> Oír el metrónomo mientras toco (mejor con auriculares: por el altavoz puede confundir al micrófono)</label><div id="rymsg"></div></div></div>
+ <label class="ryck"><input type="checkbox" id="ryclick" checked> Oír el metrónomo mientras toco</label><div id="rymsg"></div></div></div>
  <div class="wrap body"><div id="ryres"></div><details class="tips"><summary>Consejos para que te reconozca bien</summary><ul><li>Toca cerca del móvil u ordenador, en un sitio sin ruido.</li><li>La guitarra tiene que estar afinada.</li><li>${L.k==='r'?'Los golpes hacia arriba suelen sonar más flojos: dales un poco más de fuerza.':'Lo que cuenta es que en cada compás suene el acorde bueno: si un cambio se te escapa, no pares y sigue con el siguiente.'}</li></ul></details></div>`;
 }
 
