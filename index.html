@@ -172,7 +172,6 @@ nav a[aria-current]{background:var(--navact,var(--acc));color:var(--navactink,va
 <button id="modob"></button><button id="cfgb" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </div></header>
 <div id="crumb" class="crumb" hidden></div>
-<div id="otra" class="wrap" hidden><p>Aquí el micrófono puede no funcionar. Ábrela en Safari o Chrome desde el menú de esta aplicación, o copia el enlace.</p><button class="txt" id="otra-c">Copiar enlace</button><button id="otra-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
 <style>
 .view{display:none}.view.on{display:block}
@@ -962,10 +961,6 @@ html[data-style] #v-inicio.preg .band{align-items:flex-start;padding:clamp(28px,
 #v-inicio.preg .iwrap{max-width:720px}
 html[data-sub=ob] nav{display:none}html[data-sub=ob] #cfgb{margin-left:auto}
 @media(max-width:640px){html[data-sub=ob] body{padding-bottom:0}html[data-sub=ob] #v-inicio .band{min-height:calc(100dvh - var(--toph,56px))}}
-#otra:not([hidden]){display:grid;grid-template-columns:1fr 44px;align-items:start;padding-block:12px;background:var(--card);border-bottom:1px solid var(--line);max-width:none}
-#otra p{margin:0;font-size:15px;line-height:1.45;max-width:44em}#otra .txt{grid-column:1;justify-self:start;margin-left:-6px}
-#otra-x{grid-column:2;grid-row:1;padding:0;min-height:44px;margin:-8px -8px 0 0;background:none;box-shadow:none}#otra-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media(max-width:640px){html[data-otra][data-sub=ob] #v-inicio .band{min-height:0}html[data-otra][data-style=auri] #oreja{height:min(24vh,220px)}}
 #ini-hero .obn{margin:0 0 6px;color:var(--bink2);font-size:16px}
 .preg #ini-hero h2{font-size:clamp(34px,8.5vw,58px);margin-bottom:clamp(14px,4vh,32px)}
 .obo button{display:block;width:100%;text-align:left;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--bink) 16%,transparent);color:var(--hl);font-family:var(--hfont);font-weight:var(--hw,700);font-size:clamp(23px,5.8vw,32px);line-height:1.2;padding:18px 0;min-height:68px;height:auto;transition:padding .2s}
@@ -1773,7 +1768,12 @@ let lastHeard=null;
 const MINRMS=.0022; // nivel mínimo para empezar a escuchar un rasgueo (más bajo = se puede tocar más suave)
 let an3k=1,an3b=null;
 let usoT=0,mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
-function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>`}
+/* TikTok, Instagram y otras abren los enlaces en su propio navegador. En algunas el micrófono funciona (Instagram en iPhone, probado el 23 dic),
+   así que no se avisa de antemano: solo si falla, con un botón para llevarse el enlace a Safari o Chrome.
+   En iPhone, un navegador que no dice «Safari/» es el de otra aplicación (salvo Acordora instalada, que es standalone). */
+const enOtraApp=(u=>/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|Line\/|; wv\)/i.test(u)||/iPhone|iPad|iPod/.test(u)&&!/Safari\//.test(u)&&!navigator.standalone)(navigator.userAgent||'');
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copia]');if(b)b.textContent=await copiaEnlace('https://acordora.com/')?'Enlace copiado':'acordora.com'});
+function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>${enOtraApp?'<button data-copia>Copiar enlace</button>':''}`}
 /* El sistema puede cortar el micrófono (llamada, permiso retirado, otro aparato): se suelta para poder activarlo otra vez */
 function micOff(){
  if(!mic)return;clearInterval(micT);mic=null;mstate='off';clearTimeout(armT);clearTimeout(nextT);document.documentElement.classList.remove('mic');
@@ -1796,7 +1796,7 @@ async function abreMic(){
   an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
   an3=ctx.createAnalyser();an3.fftSize=4096*k;an3k=k;an3b=new Float32Array(4096*k);src.connect(an3);
   td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
-  mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';if(enOtraApp)verOtra(false);medir('Micrófono activado',true);
+  mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';medir('Micrófono activado',true);
   return true;
  }catch(e){medir('Micrófono sin permiso',true);setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
 }
@@ -3486,14 +3486,6 @@ function courseOrder(){
 }
 const cdone=C=>C.list.every((_,i)=>(C.prog[i]||0)>=1);
 /* Bienvenida (solo la primera vez) y preguntas de una en una */
-/* TikTok, Instagram y otras abren los enlaces en su propio navegador, que no suele dejar usar el micrófono ni entrar con Google.
-   El aviso sale en cualquier pantalla, se entre por donde se entre, y se quita al cerrarlo o si el micrófono funciona.
-   En iPhone, un navegador que no dice «Safari/» es el de otra aplicación (salvo Acordora instalada, que es standalone). */
-const enOtraApp=(u=>/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|Line\/|; wv\)/i.test(u)||/iPhone|iPad|iPod/.test(u)&&!/Safari\//.test(u)&&!navigator.standalone)(navigator.userAgent||'');
-function verOtra(v){$('#otra').hidden=!v;document.documentElement.toggleAttribute('data-otra',v);if(!v)try{sessionStorage.setItem('og-otra','1')}catch(e){}}
-try{if(enOtraApp&&!sessionStorage.getItem('og-otra'))verOtra(true)}catch(e){if(enOtraApp)verOtra(true)}
-$('#otra-x').onclick=()=>verOtra(false);
-$('#otra-c').onclick=async e=>{const b=e.currentTarget;b.textContent=await copiaEnlace('https://acordora.com/')?'Enlace copiado':'acordora.com'};
 async function copiaEnlace(u){try{await navigator.clipboard.writeText(u);return true}catch(e){return false}}
 let OB=null; // {k: -1 bienvenida, 0-2 preguntas; v: respuestas}
 const hola=v=>{try{if(v)localStorage.setItem('og-hola','1');return localStorage.getItem('og-hola')==='1'}catch(e){return false}};

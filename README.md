@@ -151,4 +151,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Comprobar en el panel de Umami que llegan las visitas, y desactivar las propias desde la página de privacidad
 - [ ] Poner etiquetas utm_ en los enlaces de los vídeos y de los perfiles de redes
 - [x] Preparar el lanzamiento (23 dic): aviso al abrir la app dentro de TikTok, Instagram y otras (ahí el micrófono suele fallar), con botón para copiar el enlace; compartir y enviar opiniones o fallos desde Ajustes. Quien llega por un enlace compartido se cuenta en Umami como `utm_source=compartir`
-- [x] El aviso del micrófono dentro de TikTok e Instagram sale en cualquier pantalla, no solo en la bienvenida (23 dic)
+- [x] Sin aviso previo del micrófono dentro de TikTok e Instagram, porque en Instagram de iPhone funciona: si falla, el mensaje de ayuda deja copiar el enlace (23 dic)
+- [ ] Probar el micrófono dentro de TikTok y en Android
