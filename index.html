@@ -1751,6 +1751,7 @@ const rank=(c,pool,bass)=>pool.map(x=>({c:x,s:score(c,x,bass)})).sort((a,b)=>b.s
 
 let lastHeard=null;
 const MINRMS=.0022; // nivel mínimo para empezar a escuchar un rasgueo (más bajo = se puede tocar más suave)
+let an3k=1,an3b=null;
 let usoT=0,mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
 function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>`}
 /* El sistema puede cortar el micrófono (llamada, permiso retirado, otro aparato): se suelta para poder activarlo otra vez */
@@ -1758,20 +1759,32 @@ function micOff(){
  if(!mic)return;clearInterval(micT);mic=null;mstate='off';clearTimeout(armT);clearTimeout(nextT);document.documentElement.classList.remove('mic');
  tuneStop();$('#tunego').hidden=false;$('#tustat').textContent='Activa el micrófono y toca una cuerda al aire';$('#tgo').textContent='Activar micrófono y empezar';setStat('Activa el micrófono','Toca cerca del dispositivo, rasguea una vez y deja que suene.');
 }
-async function startMic(){
+/* El permiso puede tardar: dos pulsaciones comparten la misma petición, y si al llegar ya se ha cambiado de pantalla no se empieza nada (null) */
+let micP=null;
+const startMic=()=>micP||(micP=abreMic().finally(()=>{micP=null}));
+async function pideMic(){const w=()=>location.hash+LS.step+ML.on,h=w(),ok=await startMic();return w()===h?ok:null}
+async function abreMic(){
  if(mic)return true;
  try{
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
   ac();
   const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   mic=s;document.documentElement.classList.add('mic');const src=ctx.createMediaStreamSource(s);
-  an=ctx.createAnalyser();an.fftSize=16384;an.smoothingTimeConstant=0;src.connect(an);
+  // tarjetas de sonido a 96 o 192 kHz: ventanas con la misma duración que a 48 kHz
+  const k=Math.max(1,Math.min(4,Math.round(ctx.sampleRate/48000)));
+  an=ctx.createAnalyser();an.fftSize=Math.min(32768,16384*k);an.smoothingTimeConstant=0;src.connect(an);
   an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
-  an3=ctx.createAnalyser();an3.fftSize=4096;src.connect(an3);
+  an3=ctx.createAnalyser();an3.fftSize=4096*k;an3k=k;an3b=new Float32Array(4096*k);src.connect(an3);
   td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
   mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';
   return true;
  }catch(e){setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
+}
+/* Últimas 4096 muestras a unos 48 kHz como mucho: devuelve la frecuencia de muestreo con la que quedan */
+function leeTono(b){
+ if(an3k===1)an3.getFloatTimeDomainData(b);
+ else{an3.getFloatTimeDomainData(an3b);for(let i=0;i<b.length;i++){let v=0;for(let j=0;j<an3k;j++)v+=an3b[i*an3k+j];b[i]=v/an3k}}
+ return ctx.sampleRate/an3k;
 }
 function frameChroma(learn){
  an.getFloatFrequencyData(fd);
@@ -1900,7 +1913,7 @@ $('#tfb').addEventListener('click',e=>{
  if(b.dataset.t==='ok')playT();
  else{mstate='idle';const c=lastHeard;if(c){playSeq([voicing(c.r,c.q)],0);armT=setTimeout(arm,2300)}}
 });
-$('#tgo').onclick=async()=>{if(await startMic()){$('#tgo').textContent='Nuevo ejercicio';newT()}};
+$('#tgo').onclick=async()=>{if(await pideMic()){$('#tgo').textContent='Nuevo ejercicio';newT()}};
 $('#trep').onclick=playT;
 $('#tagain').onclick=()=>{clearTimeout(nextT);arm()};
 $('#tnext').onclick=newT;
@@ -2403,11 +2416,11 @@ function spStart(){tuHist=[];tuM=null;tuR=null;tuE=[];tuOn=-1e9;SP.lastOn=perfor
 function spStop(){cancelAnimationFrame(SP.raf);SP.raf=0}
 function spLoop(now){
  SP.raf=requestAnimationFrame(spLoop);if(now-SP.t<15||!an3)return;SP.t=now;
- if(!SP.buf)SP.buf=new Float32Array(an3.fftSize);an3.getFloatTimeDomainData(SP.buf);
+ if(!SP.buf)SP.buf=new Float32Array(4096);const sr=leeTono(SP.buf);
  if(now<(SP.mute||0)){SP.pend=null;return} // mientras suena la demo no se escucha
  // la misma nota otra vez: el volumen apenas sube, pero el ataque se nota en el espectro
- if(now-tuOn>130&&golpe(SP.buf,ctx.sampleRate,90,5000)>.4){tuOn=now;tuHist=[]}
- const r=tuneStep(SP.buf,ctx.sampleRate,now);
+ if(now-tuOn>130&&golpe(SP.buf,sr,90,5000)>.4){tuOn=now;tuHist=[]}
+ const r=tuneStep(SP.buf,sr,now);
  // un fallo solo cuenta si la nota equivocada se mantiene un momento y no llega la buena
  if(SP.pend){const P=SP.pend;if(r&&tuM!=null&&Math.abs(tuM-P.m)<.5)P.n++;
   if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+'. Busca la nota azul que parpadea.';spRender()}}}
@@ -2470,7 +2483,7 @@ $('#v-leccion').addEventListener('click',e=>{
  else if(a==='eba'&&(LS.c==='m'||QC(LS.c))){const q=EB.q,k=+b.dataset.k,ok=k===q.ai;b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button')[q.ai].classList.add('ok');ebAnswer(ok,q.lab[k],q.lab[q.ai])}
  else if(a==='eba'){const q=EB.q,c=q.opts[+b.dataset.k],ok=same(c,q.target);if(EB.first&&!EB.ans)fsAdd(q.target,ok,!!curL().rev);b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button').forEach(x=>{if(same(q.opts[+x.dataset.k],q.target))x.classList.add('ok')});ebAnswer(ok,cn(c.r,c.q),cn(q.target.r,q.target.q))}
  else if(a==='ebnext')ebNew();
- else if(a==='smic'){startMic().then(ok=>{if(ok){b.hidden=true;spStart();spRender()}else $('#spmsg').innerHTML=micHelp()})}
+ else if(a==='smic'){pideMic().then(ok=>{if(ok===null)return;if(ok){b.hidden=true;spStart();spRender()}else $('#spmsg').innerHTML=micHelp()})}
  else if(a==='sskip'){if(SP.k<SP.seq.length){SP.k++;SP.msg='';SP.pend=null;spRender();if(SP.k>=SP.seq.length)spDone()}}
  else if(a==='sreset'){SP.k=0;SP.miss=0;SP.msg='';SP.pend=null;SP.hit=[];spRender()}
  else if(a==='limp'){const L=curL();esc.id=L.sc;esc.rr[L.sc]=L.r;btStart(+b.dataset.t);document.querySelectorAll('[data-act="limp"]').forEach(x=>x.classList.toggle('pri',x===b));$('#limst').textContent='Improvisa: '+b.textContent}
@@ -2494,7 +2507,7 @@ const patHTML=(p,on)=>`<div class="pat">${[...PAT[p].s].map((c,k)=>`<span class=
 const lesSeqM=L=>L.k==='r'?Array(4).fill(L.ch):Array.from({length:L.prog.length>4?L.prog.length:8},(_,b)=>L.prog[b%L.prog.length]);
 function ryStop(){RY.on=false;cancelAnimationFrame(RY.raf);RY.raf=0;RY.timers.forEach(clearTimeout);RY.timers=[]}
 async function ryRun(){
- if(!await startMic()){$('#rymsg').innerHTML=micHelp();return}
+ const ok=await pideMic();if(!ok){if(ok===false)$('#rymsg').innerHTML=micHelp();return}
  ryStop();ac();stopAll();mstate='idle';
  const L=curL(),bd=240/L.bpm,seq=lesSeqM(L),t0=ctx.currentTime+.35;
  Object.assign(RY,{bd,seq,bars:seq.length,t0:t0+bd,ons:[],hist:[],lastOn:0,on:true,ui:'',bar:seq.map(()=>({acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0}))});
@@ -2680,9 +2693,9 @@ function tuneStep(b,sr,now){ // devuelve el estado a mostrar, o null si no hay n
 function tuneLoop(now){
  tuRaf=requestAnimationFrame(tuneLoop);
  if(now-tuLast<15)return;tuLast=now;
- if(!tuBuf)tuBuf=new Float32Array(an3.fftSize);
- an3.getFloatTimeDomainData(tuBuf);
- const r=tuneStep(tuBuf,ctx.sampleRate,now),nd=$('#gneedle');
+ if(!tuBuf)tuBuf=new Float32Array(4096);
+ const sr=leeTono(tuBuf);
+ const r=tuneStep(tuBuf,sr,now),nd=$('#gneedle');
  if(!r){if(tuM!=null&&now-tuT>4000&&now-tuT<1e4){tuM=null;tuHist=[];nd.classList.remove('on','ok')}return}
  const m=r.m,s=r.s,fm=440*2**((m-69)/12);
  const ce=Math.round((m-s.m)*100),ok=Math.abs(ce)<=5;
@@ -3084,7 +3097,7 @@ function sgIdle(){
  if(ML.on){$('#sgmic').textContent=ML.lis?'Parar el micro':'Tocar con el micro';mmNow()}
 }
 async function sgStart(mic,range){
- if(mic&&!await startMic()){$('#sgmsg').innerHTML=micHelp();return}
+ if(mic){const ok=await pideMic();if(!ok){if(ok===false)$('#sgmsg').innerHTML=micHelp();return}}
  if(ML.lis)mmUnlisten();sgStop();ac();mStop();btStop();ryStop();stopAll();ML.hl=-1;
  const S=sgPrep(SGI[sgCur]),G=SGR[S.g]||GR[S.g],n=G.n||16,bpm=+$('#sgtempo').value||S.bpm,bd=S.m*60/bpm,aur=$('#sgaur').checked,t=ctx.currentTime+.15,b0=range?range[0]:0;
  SG={S,G,n,bpm,bd,mic,b0,range:!!range,tot:SA.on?sgOne(S):S.bars.length,full:!mic||aur,mel:(ML.on||$('#sgmel').checked)&&(!mic||aur),sh:ML.on?S.tsh:0,gui:!mic&&$('#sggui').checked,step:0,t,t0:t+bd,mi:range?Math.max(0,S.mel.findIndex(e=>e.p>=b0*S.m)):0,nb:range?range[1]:S.bars.length,ui:'',tr:[],lt:0,gol:[],clics:[],hist:[],fondo:[],lg:0,lc:0,pg:0,lat:undefined,cells:[...document.querySelectorAll('#sgchart .sgb')]};
@@ -3148,8 +3161,7 @@ function sgOye(c){ // llamado desde tick(): suma lo que se oye al acorde que toc
 /* Rasgueos y volumen por debajo de 700 Hz, donde el clic del metrónomo casi no llega. Los clics del compás de cuenta,
    si el micro los oye por el altavoz, dan el retraso del aparato (altavoz + micro). */
 function sgPulso(now,rel){
- if(!an3)return;if(!RY.b3)RY.b3=new Float32Array(an3.fftSize);an3.getFloatTimeDomainData(RY.b3);
- const sr=ctx.sampleRate;
+ if(!an3)return;if(!RY.b3)RY.b3=new Float32Array(4096);const sr=leeTono(RY.b3);
  if(rel<0&&now-SG.lc>.2&&golpe(RY.b3,sr,1500,3200)>.8){SG.lc=now;SG.clics.push(now)}
  const g=golpe(RY.b3,sr,90,700),H=SG.hist;H.push([now,GP.niv]);while(H[0][0]<now-.3)H.shift();
  if(rel<0)SG.fondo.push(GP.niv);
@@ -3165,8 +3177,8 @@ function sgPulso(now,rel){
   if(!an.length||!de.length||de.sort((a,b)=>a-b)[de.length>>1]>Math.max(SG.min||0,1.1*Math.min(...an)))SG.gol.push(SG.pg);SG.pg=0}
  if(!SG.pg&&now-SG.lg>.18&&g>.35)SG.lg=SG.pg=now;
 }
-// segundos entre el principio del acorde y el rasgueo más cercano (un rasgueo se detecta unos 20 ms más tarde que un clic)
-const sgDif=T=>{const t=SG.t0+T.t+sgLat()+.02,p=60/SG.bpm;let r=null;for(const g of SG.gol)if(g-t>-.4*p&&g-t<.55*p&&(r==null||Math.abs(g-t)<Math.abs(r)))r=g-t;return r};
+// segundos entre el principio del acorde y el rasgueo más cercano (un rasgueo se detecta unos 60 ms más tarde que un clic, medido con acordes grabados)
+const sgDif=T=>{const t=SG.t0+T.t+sgLat()+.06,p=60/SG.bpm;let r=null;for(const g of SG.gol)if(g-t>-.4*p&&g-t<.55*p&&(r==null||Math.abs(g-t)<Math.abs(r)))r=g-t;return r};
 function sgTempo(T){ // 0 a tiempo, 1 tarde, -1 pronto, null si no se sabe
  let d=sgDif(T);if(d==null)return null;
  if(SG.lat==null){ // sin clics de referencia (auriculares): se compara con cómo entra en los demás acordes
@@ -3320,7 +3332,7 @@ function mmMode(on){
  sgIdle();
 }
 async function mmListen(){
- if(SG)sgStop();if(!await startMic()){$('#sgmsg').innerHTML=micHelp();return}
+ if(SG)sgStop();const ok=await pideMic();if(!ok){if(ok===false)$('#sgmsg').innerHTML=micHelp();return}
  if(!ML.act||SP.k>=SP.seq.length){ML.act=true;mmReset()}
  ML.lis=true;SP.host=MMH;$('#sgmsg').textContent='';spStart();mmRender();
 }
@@ -3364,7 +3376,7 @@ $('#sgmpb').addEventListener('click',e=>{const b=e.target.closest('button[data-m
 });
 $('#sgfb').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||!ML.ear)return;const T=SGI[sgCur].tab,n=T[SP.k];if(!n)return;
  const m=OPEN[+b.dataset.s]+ +b.dataset.f,ok=m===n.m||Math.abs(m-n.m)===12;mmPlay([{m,p:0,d:1.4}]);
- b.classList.remove('y','n');b.classList.add(ok?'y':'n');b.querySelector('b').textContent=nm(m%12);clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('y','n');b.querySelector('b').textContent=''},ok?600:900);
+ b.classList.remove('y','n');b.classList.add(ok?'y':'n');b.querySelector('b').textContent=ok?mmN(n):nm(m%12);clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('y','n');b.querySelector('b').textContent=''},ok?600:900);
  if(ok){SP.k++;SP.msg='';if(SP.k>=SP.seq.length)mmDone();else mmRender()}
  else{SP.miss++;SP.msg=`Es ${nm(m%12)}. La que buscas es más ${m<n.m?'aguda':'grave'}.`;mmRender()}
 });
