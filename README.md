@@ -139,6 +139,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Canciones con el micro: se corrige cada acorde del compás por separado y ya no da por bueno uno parecido
 - [x] Nombres de las notas bien escritos en acordes, tonalidades, escalas y melodías: Mi mayor lleva Sol#, no Lab (23 dic)
 - [x] Cribado de fallos: permiso del micro que llegaba tarde, afinador y melodías con tarjetas de sonido a 96 kHz, y tempo que marcaba «tarde» de más
+- [x] Canciones: pulsos del compás a la vista, con cada acorde en el pulso en que entra; aviso de «pronto» o «tarde» solo cuando el desvío es claro; Cumpleaños feliz cambia a Re en el tercer pulso
 - [ ] Probar el rediseño en un móvil de verdad
 - [x] Guías para Google: 6 páginas con diagramas, sonido y ejercicios, mapa del sitio y título y descripción de la portada (23 dic)
 - [ ] Dar de alta acordora.com en Google Search Console y enviar el mapa del sitio
