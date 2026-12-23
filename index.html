@@ -702,7 +702,7 @@ html.trw body{opacity:0}
 .sgopt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:16px;color:var(--bink2);font-size:15px}
 .sgopt label{display:flex;align-items:center;gap:6px}.sgopt label.off{opacity:.45}.sgopt input[type=range]{width:120px}
 .sgaur{margin-top:10px;gap:8px;flex-wrap:nowrap;align-items:flex-start}.sgaur input{margin-top:3px}.sgopt input{accent-color:var(--hl)}
-.sgnow{position:sticky;top:var(--toph,0);z-index:3;background:var(--bg);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.sgnow{position:sticky;top:calc(var(--toph,0px) + var(--crh,0px));z-index:3;background:var(--bg);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .sgnow small{flex-basis:100%;color:var(--mut);font-size:14px;font-weight:600}
 .sgnow b{font-family:var(--hfont);font-size:46px;line-height:1}
 .sgnow span{color:var(--mut);font-size:16px;font-weight:600}
@@ -710,6 +710,7 @@ html.trw body{opacity:0}
 .sgpul i{flex:1;max-width:98px;font-style:normal;font-weight:600;font-size:15px;line-height:26px;text-align:center;color:var(--mut);border-bottom:3px solid var(--line)}
 .sgpul i.ac{color:var(--ink);font-weight:700;font-size:18px}.sgpul i.on{color:var(--accink);background:var(--acc);border-color:var(--acc);border-radius:6px}
 .sgb.on u.no{opacity:.45}
+@media(max-height:480px){.sgnow{position:relative;top:0}}
 .sgchart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 8px;border-left:3px solid var(--ink)}
 .sgb{position:relative;border-right:2px solid var(--line);border-bottom:1px solid var(--line);padding:18px 10px 14px;min-height:68px}
 .sgb:nth-child(4n){border-right-color:var(--ink)}
@@ -3213,6 +3214,11 @@ function sgMark(T){
  c.classList.add(mal.length?'n':'y');
  c.insertAdjacentHTML('beforeend',`<em>${mal.length?mal.map(x=>`<s>${x}</s>`).join(''):'✓'}${t==null?'':`<i class="${t?'mal':''}">${TPT[t]}</i>`}</em>`);
 }
+/* Mueve la página para que se vean lo que suena (e) y la fila que viene (sig), entre la franja fija de arriba y la barra de abajo */
+function sgVer(e,sig){
+ const w=$('#sgnow'),nav=$('nav'),n=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight,r=e.getBoundingClientRect(),cs=getComputedStyle(w),fija=cs.position==='sticky',top=fija?parseFloat(cs.top)+w.offsetHeight:$('#crumb').getBoundingClientRect().bottom;
+ if((r.top<top||sig.getBoundingClientRect().bottom>n-8)&&Math.abs(r.top-top-12)>4)scrollBy({top:r.top-top-12,behavior:'smooth'});
+}
 function sgLoop(){
  if(!SG)return;SG.raf=requestAnimationFrame(sgLoop);
  const now=ctx.currentTime,rel=now-SG.t0,bd=SG.bd,S=SG.S;
@@ -3229,7 +3235,7 @@ function sgLoop(){
  $('#sgst').textContent=SG.mic&&ci&&SG.tx?SG.tx:'Compás '+(b%SG.tot+1)+' de '+SG.tot;sgShow(b,ci);
  SG.cells.forEach((c,k)=>{c.classList.toggle('on',k===b);if(k<b)c.style.setProperty('--f',0)});
  if(!SA.on&&SG.cells[b]){const j=row.slice(1,ci+1).filter((k,i)=>k!==row[i]).length;SG.cells[b].querySelectorAll('u').forEach((u,i)=>u.classList.toggle('no',i!==j))}
- const c=SG.cells[b];if(c){const r=c.getBoundingClientRect(),top=$('#sgnow').getBoundingClientRect().bottom;if(r.bottom>innerHeight-10||r.top<top)scrollBy({top:r.top-top-12,behavior:'smooth'})}
+ if(!ML.on&&SG.cells[b])sgVer(SG.cells[b],SG.cells[Math.min(b+4,SG.nb-1)]);
 }
 function sgFinish(){
  const mic=SG.mic,S=SG.S;
@@ -3330,6 +3336,7 @@ function mmRender(){
   $('#sgmpb').innerHTML=fin?`<button data-mm="reset">Empezar de nuevo</button>`:ML.ear?`<button data-mm="one">Oír esta nota</button><button data-mm="bar">Oír el compás</button><button data-mm="show">Enséñamela</button><button data-mm="reset">Empezar de nuevo</button>`:`<button data-mm="one">Oír esta nota</button><button data-mm="skip">Saltar esta nota</button><button data-mm="reset">Empezar de nuevo</button>`;
   $('#sgmpmsg').textContent=SP.msg||''}
  if(!SG)mmNow();
+ if(!ML.lis||ML.ear)ML.vk=-1;else if(SP.k!==ML.vk&&SP.k<S.tab.length){ML.vk=SP.k;mmVer(SP.k)} // tocando con el micro, la tablatura baja sola
 }
 function mmFB(){ // mástil de 6 cuerdas y trastes 0 a 5 para buscar las notas
  let h='<i></i>'+[0,1,2,3,4,5].map(f=>`<i>${f}</i>`).join('');
@@ -3373,8 +3380,9 @@ function mmHL(rel){ // marca en la tablatura la nota que suena
  document.querySelectorAll('#sgtab .on').forEach(e=>e.classList.remove('on'));
  if(i<0)return;document.querySelectorAll(`#sgtab [data-i="${i}"]`).forEach(e=>e.classList.add('on'));
  const n=T[i],hid=ML.ear&&i>=SP.k;$('#sgch').textContent=hid?'?':mmN(n);$('#sgnx').textContent=hid?'':mmPos(n);
- const e=$(`#sgtab .tn[data-i="${i}"]`);if(e){const r=e.getBoundingClientRect(),top=$('#sgnow').getBoundingClientRect().bottom;if(r.bottom>innerHeight-40||r.top<top)scrollBy({top:r.top-top-30,behavior:'smooth'})}
+ mmVer(i);
 }
+function mmVer(i){const e=$(`#sgtab .tn[data-i="${i}"]`),f=e&&e.closest('.tbr');if(f)sgVer(f,f.nextElementSibling||f)}
 const SGM={a:'Tocar los acordes',m:'Melodía nota a nota',s:'Sacar los acordes de oído',ms:'Sacar la melodía de oído'};
 function sgOpen(id,m){
  medir('Canción abierta');
@@ -3642,7 +3650,7 @@ function route(){
  if(v==='tocar'&&menu&&mstate!=='off')mstate='idle';
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
 }
-const setTopH=()=>document.documentElement.style.setProperty('--toph',($('.top').offsetHeight||0)+'px');
+const setTopH=()=>{const s=document.documentElement.style;s.setProperty('--toph',($('.top').offsetHeight||0)+'px');s.setProperty('--crh',$('#crumb').offsetHeight+'px')};
 /* Pantalla encendida mientras suena una base, una canción o el metrónomo, o mientras el micrófono escucha (hasta 5 minutos sin tocar nada).
    El sistema suelta el bloqueo al salir de la app: se vuelve a pedir al regresar. */
 let wl=null,wlP=false;
