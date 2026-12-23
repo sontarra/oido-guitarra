@@ -153,3 +153,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Preparar el lanzamiento (23 dic): aviso al abrir la app dentro de TikTok, Instagram y otras (ahí el micrófono suele fallar), con botón para copiar el enlace; compartir y enviar opiniones o fallos desde Ajustes. Quien llega por un enlace compartido se cuenta en Umami como `utm_source=compartir`
 - [x] Sin aviso previo del micrófono dentro de TikTok e Instagram, porque en Instagram de iPhone funciona: si falla, el mensaje de ayuda deja copiar el enlace (23 dic)
 - [ ] Probar el micrófono dentro de TikTok y en Android
+- [x] App preparada para servirse desde Cloudflare (`wrangler.jsonc` y `.assetsignore`), sin perder el uso sin conexión (23 dic)
+- [x] Si no se puede enviar el código por correo, la app propone entrar con Google (23 dic)
+- [ ] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
+- [ ] Pasar acordora.com de GitHub Pages a Cloudflare
