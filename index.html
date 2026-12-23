@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#16202b">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Acordora</title>
+<title>Acordora: aprende guitarra y saca acordes de oído</title>
 <meta name="claude:search" content="Aplicación para aprender a sacar acordes de guitarra de oído. Incluye una biblioteca de acordes con diagramas y sonido de guitarra sintetizado, explicaciones de cada tipo de acorde y ejercicios de entrenamiento auditivo: mayor o menor, tipo de acorde, grados en una tonalidad y progresiones. Estilo de mástil de palisandro con trastes dorados, parecido a un entrenador de oído musical.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,7 +15,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Acordora">
-<meta name="description" content="Aprende a sacar acordes de guitarra de oído: lecciones con micrófono, entrenamiento auditivo y afinador. Gratis y en español.">
+<meta name="description" content="Aprende guitarra y saca acordes de oído, gratis: lecciones que te escuchan por el micrófono, canciones, escalas, afinador y metrónomo. Sin instalar nada.">
+<link rel="canonical" href="https://acordora.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Acordora">
+<meta property="og:title" content="Acordora: aprende guitarra y saca acordes de oído">
+<meta property="og:description" content="Aprende guitarra y saca acordes de oído, gratis: lecciones que te escuchan por el micrófono, canciones, escalas, afinador y metrónomo. Sin instalar nada.">
+<meta property="og:url" content="https://acordora.com/">
+<meta property="og:image" content="https://acordora.com/guias/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Acordora","url":"https://acordora.com/","inLanguage":"es"},{"@type":"WebApplication","name":"Acordora","url":"https://acordora.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
 <style>
 :root{--band:radial-gradient(120% 90% at 30% 40%,#e9a23b 0,#b94a1a 45%,#2a1208 95%);--bink:#fff;--hl:#ffd27a;--top:#1e0f08;--hw:#d7dde2;--bink2:color-mix(in srgb,var(--bink) 72%,transparent);--bpanel:color-mix(in srgb,var(--bink) 12%,transparent);color-scheme:light dark;--bg:light-dark(#fbf8f4,#130c09);--ink:light-dark(#22160f,#f3ebe1);--mut:light-dark(#6b584b,#b9a796);--line:light-dark(#e7ddd0,#382820);--card:light-dark(#fff,#1d130f);--wood:light-dark(#3a2118,#24150f);--ivory:#f7eddd;--acc:#ff5a36;--brass:#dcaa48;--ok:#2f9e6a;--bad:#e0453a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -661,7 +672,7 @@ html.trw body{opacity:0}
 </section>
 
 <section class="view" id="v-inicio">
-<div class="band ihero"><div class="wrap iwrap"><div class="orej"><canvas id="oreja" width="660" height="968" aria-hidden="true"></canvas></div><div id="ini-hero"></div></div></div>
+<div class="band ihero"><div class="wrap iwrap"><div class="orej"><canvas id="oreja" width="660" height="968" aria-hidden="true"></canvas></div><div id="ini-hero"></div></div><p class="wrap guias"><a href="guias/">Guías de guitarra para leer</a></p></div>
 </section>
 
 <section class="view" id="v-lecciones-escalas">
@@ -1123,6 +1134,7 @@ html[data-style=auri] #cfgb{box-shadow:inset 0 0 0 1px var(--line)}
 html[data-style=auri][data-modo=dia] #lsteps button:not([aria-current]):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--line)}
 @media(max-width:640px){html[data-style=auri] nav{border-top:1px solid var(--line)}}
 #modob{display:none;width:44px;padding:0;place-items:center;border-radius:50%;background:none;box-shadow:none;color:var(--topink)}#modob svg{width:22px;height:22px}
+/* las guías solo están en español */html:not([lang=es]) .guias,html[data-sub=ob] #v-inicio .guias{display:none!important}#v-inicio .guias{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:15px;margin:0 auto}#v-inicio .guias a{color:var(--bink2);display:inline-block;padding:10px}@media(max-width:640px),(max-height:680px){#v-inicio .guias{display:none}}/* ahí taparía otros textos: queda en Ajustes */
 html[data-style=auri] #modob{display:grid}html[data-sub=ob] #modob{display:none!important}@media(max-width:640px){html:is([data-sub=in],[data-sub=lec]) #modob{display:none!important}#modob{margin-left:auto}}
 html[data-style=auri] .tdisp{border-radius:22px;padding:14px 20px 12px;--okb:#7deab4}
 html[data-style=auri][data-modo=noche] .tdisp{background:var(--panel)}
@@ -1231,6 +1243,7 @@ html[data-modo=noche] #cfg .del,html[data-modo=noche] #cfg .del>svg{color:#ff9c8
 <h3>Aplicación</h3><div class="cc">
 <button class="cr go" id="c-instb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar la app en este dispositivo</b></button>
 <div class="cr" id="c-ios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar<small>Para instalarla en iPhone: pulsa Compartir y luego "Añadir a pantalla de inicio".</small></b></div>
+<a class="cr go guias" href="guias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg><b>Guías de guitarra<small>Primeros acordes, Fa sin cejilla, sacar canciones de oído y más.</small></b></a>
 <a class="cr go" href="privacidad.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg><b>Privacidad<small>El micrófono se analiza en tu dispositivo y no se envía nada.</small></b></a>
 </div>
 <p class="cf">Sonidos de guitarra y bajo: FluidR3 GM, de Frank Wen (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>).</p>
@@ -1248,7 +1261,7 @@ const LANGS=[['es','Español'],['en','English'],['pt','Português'],['fr','Fran�
 const LAN={es:LA.slice(),it:LA.slice(),en:LA.slice(),de:LA.slice(),fr:['Do','Do#','Ré','Mib','Mi','Fa','Fa#','Sol','Lab','La','Sib','Si'],pt:['Dó','Dó#','Ré','Mib','Mi','Fá','Fá#','Sol','Láb','Lá','Sib','Si']};
 const SOLF=()=>!['en','de'].includes(LANG),snm=r=>(SOLF()?LA:NO)[r];
 const NO0=NO.slice(),NOL={de:['C','C#','D','Es','E','F','F#','G','As','A','B','H']};
-let LANG=(()=>{try{const v=localStorage.getItem('og-lang');if(v)return v}catch(e){}const n=(navigator.language||'es').slice(0,2).toLowerCase();return LANGS.some(l=>l[0]===n)?n:'en'})();
+let LANG=(()=>{try{const v=localStorage.getItem('og-lang');if(v)return v}catch(e){}if(/bot\b|crawl|spider/i.test(navigator.userAgent))return 'es';/* los buscadores no eligen idioma: ven el original */const n=(navigator.language||'es').slice(0,2).toLowerCase();return LANGS.some(l=>l[0]===n)?n:'en'})();
 let TR=null,TP=[],trObs=null;
 const trOK=g=>!/\s·\s/.test(g)&&trT(g.trim(),1)!=null||!/\s·\s/.test(g)&&!/[a-záéíóúñ]{3,}/.test(g.replace(/maj|sus|add|dim|aug|bpm|Hz/g,''));
 const ROOT=/^((?:[A-H]|Do|Dó|Re|Ré|Mi|Fa|Fá|Sol|La|Lá|Si|Es|As)[#b♭]?)\s(.+)$/;

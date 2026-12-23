@@ -35,7 +35,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar y privacidad).
 
 ## Cómo probarla
-Online: https://sontarra.github.io/oido-guitarra/ (también en el móvil).
+Online: https://acordora.com (también en el móvil).
 
 En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono.
 
@@ -46,6 +46,8 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
+- `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
+- `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
 - `lang/`: traducciones (en, pt, fr, de, it). La app está escrita en español y traduce los textos al mostrarlos.
 - `samples/`: sonidos grabados de guitarra y bajo.
 
@@ -135,3 +137,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Notas repetidas en las melodías y escalas, tempo al tocar los acordes con el micro e Himno de la alegría en Do (empieza en Mi, Mi, Fa, Sol)
 - [x] Canciones con el micro: se corrige cada acorde del compás por separado y ya no da por bueno uno parecido
 - [ ] Probar el rediseño en un móvil de verdad
+- [x] Guías para Google: 6 páginas con diagramas, sonido y ejercicios, mapa del sitio y título y descripción de la portada (23 dic)
+- [ ] Dar de alta acordora.com en Google Search Console y enviar el mapa del sitio
+- [ ] A los 2 o 3 meses, ver qué guías reciben visitas y ampliar por ahí
