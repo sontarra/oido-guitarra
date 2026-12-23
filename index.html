@@ -706,6 +706,10 @@ html.trw body{opacity:0}
 .sgnow small{flex-basis:100%;color:var(--mut);font-size:14px;font-weight:600}
 .sgnow b{font-family:var(--hfont);font-size:46px;line-height:1}
 .sgnow span{color:var(--mut);font-size:16px;font-weight:600}
+.sgpul{flex-basis:100%;display:flex;gap:8px;margin-top:4px}.melm .sgpul,.sacar .sgpul{display:none}
+.sgpul i{flex:1;max-width:98px;font-style:normal;font-weight:600;font-size:15px;line-height:26px;text-align:center;color:var(--mut);border-bottom:3px solid var(--line)}
+.sgpul i.ac{color:var(--ink);font-weight:700;font-size:18px}.sgpul i.on{color:var(--accink);background:var(--acc);border-color:var(--acc);border-radius:6px}
+.sgb.on u.no{opacity:.45}
 .sgchart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 8px;border-left:3px solid var(--ink)}
 .sgb{position:relative;border-right:2px solid var(--line);border-bottom:1px solid var(--line);padding:18px 10px 14px;min-height:68px}
 .sgb:nth-child(4n){border-right-color:var(--ink)}
@@ -714,7 +718,7 @@ html.trw body{opacity:0}
 .sgb em{display:block;font-style:normal;font-size:12px;color:var(--bad);font-weight:600}
 .sgb::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:calc(var(--f,0)*100%);background:var(--acc);opacity:0}
 .sgb.on{background:color-mix(in srgb,var(--acc) 13%,transparent)}.sgb.on::after{opacity:1}
-.sgb.y span,.sgb.y em{color:var(--ok)}.sgb.n span{color:var(--bad)}.conmic .sgb{min-height:104px}.sgb u,.sgb s{text-decoration:none}.sgb s{display:block}.sgb:not(.on) u.y{color:var(--ok)}.sgb:not(.on) u.n{color:var(--bad)}.sgb em i{display:block;font-style:normal;color:var(--ok)}.sgb em i.mal{color:var(--bad)}
+.sgb.y span,.sgb.y em{color:var(--ok)}.sgb.n span{color:var(--bad)}.conmic .sgb{min-height:104px}.sgb u,.sgb s{text-decoration:none}.sgb s{display:block}.sgb:not(.on) u.y{color:var(--ok)}.sgb:not(.on) u.n{color:var(--bad)}.sgb em i{display:block;font-style:normal;color:var(--ok)}.sgb em i.mal{color:var(--mut)}
 .sgdias{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 24px}
 .sgd{all:unset;--sc:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;width:92px;text-align:center}
 .sgd b{font-size:18px}.sgd:focus-visible{outline:2px solid var(--acc);border-radius:8px}
@@ -780,7 +784,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 <label class="sgopt sgaur"><input type="checkbox" id="sgaur"> Llevo auriculares: con el micro, que suene también la base</label><dl class="facts" id="sgf"></dl></details>
 </div></div>
 <div class="wrap sbody">
-<div class="sgnow" id="sgnow"><small id="sgst"></small><b id="sgch">–</b><span id="sgnx"></span></div>
+<div class="sgnow" id="sgnow"><small id="sgst"></small><b id="sgch">–</b><span id="sgnx"></span><div class="sgpul" id="sgpul" aria-hidden="true"></div></div>
 <div class="sgsa" id="sgsa" hidden><p class="lead">Escucha la canción y elige el acorde de cada compás. El primero te lo damos. Toca un compás para cambiarlo.</p><p class="sgsast" id="sgsast"></p><div class="sgpal" id="sgpal"></div><div class="row"><button id="sgsabar">Escuchar este compás</button><button class="pri" id="sgsachk">Comprobar</button></div></div>
 <div class="sgmp" id="sgmp" hidden><p class="sgsast" id="sgmpst"></p><div class="sgfb" id="sgfb"></div><div class="row" id="sgmpb"></div><p class="hint" id="sgmpmsg"></p></div>
 <div class="sgchart" id="sgchart"></div>
@@ -3044,7 +3048,7 @@ const SONGS=[
   me:'E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|E5:1.5 D5:.5 D5:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2|D5 D5 E5 C5|D5 E5:.5 F5:.5 E5 C5|D5 E5:.5 F5:.5 E5 D5|C5 D5 G4:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2'},
  {id:'estrellita',lv:0,n:'Estrellita, ¿dónde estás?',o:'Melodía francesa del siglo XVIII',bpm:100,m:4,g:'folk',ch:'G|C G|C G|D G|G C|G D|G C|G D|G|C G|C G|D G',
   me:'G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2|D5 D5 C5 C5|B4 B4 A4:2|D5 D5 C5 C5|B4 B4 A4:2|G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2'},
- {id:'cumple',lv:1,n:'Cumpleaños feliz',o:'Melodía de 1893, hoy de dominio público',bpm:104,m:3,g:'vals',up:1,ch:'G|D|D|G|G|C|G D|G',
+ {id:'cumple',lv:1,n:'Cumpleaños feliz',o:'Melodía de 1893, hoy de dominio público',bpm:104,m:3,g:'vals',up:1,ch:'G|D|D|G|G|C|G G D|G',
   me:'D4:.75 D4:.25|E4 D4 G4|F#4:2 D4:.75 D4:.25|E4 D4 A4|G4:2 D4:.75 D4:.25|D5 B4 G4|F#4 E4 C5:.75 C5:.25|B4 G4 A4|G4:3'},
  {id:'jingle',lv:1,n:'Jingle Bells',o:'James Lord Pierpont (1857)',bpm:116,m:4,g:'dos',ch:'G|G|G|G|C|G|A7|D|G|G|G|G|C|G|D|G',
   me:'B4 B4 B4:2|B4 B4 B4:2|B4 D5 G4:1.5 A4:.5|B4:4|C5 C5 C5:1.5 C5:.5|C5 B4 B4 B4:.5 B4:.5|B4 A4 A4 B4|A4:2 D5:2|B4 B4 B4:2|B4 B4 B4:2|B4 D5 G4:1.5 A4:.5|B4:4|C5 C5 C5:1.5 C5:.5|C5 B4 B4 B4:.5 B4:.5|D5 D5 C5 A4|G4:4'},
@@ -3095,7 +3099,7 @@ function renderSong(id){
  $('#sgres').innerHTML='';$('#sgmsg').textContent='';mmMode(wm);
 }
 function sgIdle(){
- const S=SGI[sgCur];const mj=(SA.on?saP:sgP)[sgCur];$('#sgst').textContent=mj!=null?'Tu mejor resultado: '+starTxt(mj):'Pulsa Escuchar';$('#sgch').textContent=kn(S.bars[0][0]);$('#sgnx').textContent='';
+ const S=SGI[sgCur];const mj=(SA.on?saP:sgP)[sgCur];$('#sgst').textContent=mj!=null?'Tu mejor resultado: '+starTxt(mj):'Pulsa Escuchar';$('#sgch').textContent=kn(S.bars[0][0]);$('#sgnx').textContent='';sgPul(S,0,-1);
  $('#sgplay').textContent='Escuchar';$('#sgmic').textContent='Tocar con el micro';$('#sgplay').classList.add('pri');$('#sgsabar').textContent='Escuchar este compás';$('#sgmic').disabled=SA.on;
  if(ML.on){$('#sgmic').textContent=ML.lis?'Parar el micro':'Tocar con el micro';mmNow()}
 }
@@ -3143,6 +3147,11 @@ function sgTick(hz){
   SG.t+=s16;SG.step++;
  }
 }
+/* Los pulsos del compás: en cada uno, el acorde que entra o el número del pulso; p es el pulso que suena (-1, ninguno) */
+function sgPul(S,b,p){
+ const r=S.bars[b],e=$('#sgpul'),v=[S.id,b,p,kn(r[0])].join();if(e.dataset.v===v)return;e.dataset.v=v;
+ e.innerHTML=Array.from({length:S.m},(_,i)=>{const j=i*r.length/S.m,k=Number.isInteger(j)&&(!j||r[j]!==r[j-1])?r[j]:null;return `<i class="${k?'ac':''}${i===p?' on':''}">${k?kn(k):i+1}</i>`}).join('');
+}
 function sgShow(b,ci){
  const S=SG.S,cur=S.bars[b][ci];let nx=null;
  for(let k=b;k<S.bars.length&&!nx;k++){const r=S.bars[k];for(let j=k===b?ci+1:0;j<r.length;j++)if(r[j]!==cur){nx=r[j];break}}
@@ -3181,12 +3190,13 @@ function sgPulso(now,rel){
  if(!SG.pg&&now-SG.lg>.18&&g>.35)SG.lg=SG.pg=now;
 }
 // segundos entre el principio del acorde y el rasgueo más cercano (un rasgueo se detecta unos 60 ms más tarde que un clic, medido con acordes grabados)
-const sgDif=T=>{const t=SG.t0+T.t+sgLat()+.06,p=60/SG.bpm;let r=null;for(const g of SG.gol)if(g-t>-.4*p&&g-t<.55*p&&(r==null||Math.abs(g-t)<Math.abs(r)))r=g-t;return r};
+const sgDif=T=>{const t=SG.t0+T.t+sgLat()+.06,p=60/SG.bpm;let r=null;for(const g of SG.gol)if(Math.abs(g-t)<.48*p&&(r==null||Math.abs(g-t)<Math.abs(r)))r=g-t;return r};
 function sgTempo(T){ // 0 a tiempo, 1 tarde, -1 pronto, null si no se sabe
  let d=sgDif(T);if(d==null)return null;
- if(SG.lat==null){ // sin clics de referencia (auriculares): se compara con cómo entra en los demás acordes
-  const o=[];for(const x of SG.tr){const v=sgDif(x);if(v!=null)o.push(v);if(x===T)break}if(o.length<4)return null;d-=o.sort((x,y)=>x-y)[o.length>>1]}
- const tol=Math.max(.08,Math.min(.12,.17*60/SG.bpm));return d>tol?1:d<-tol?-1:0;
+ // lo que se repite en todos los acordes suele ser retraso del aparato y no fallo de quien toca: se descuenta (con clics de referencia, solo hasta 40 ms)
+ const o=[];for(const x of SG.tr){const v=sgDif(x);if(v!=null)o.push(v);if(x===T)break}
+ if(o.length>=4){const m=o.sort((x,y)=>x-y)[o.length>>1];d-=SG.lat==null?m:Math.max(-.04,Math.min(.04,m))}else if(SG.lat==null)return null;
+ const tol=Math.max(.12,Math.min(.16,.22*60/SG.bpm))*(SG.lat==null?1.3:1);return d>tol?1:d<-tol?-1:0; // casi un cuarto de pulso: por debajo está el pulso normal de quien empieza
 }
 const TPT={0:'a tiempo',1:'tarde','-1':'pronto'};
 /* Qué acorde se oye en un tramo. Compite con todos los acordes, no solo con los de la canción, para no dar por bueno uno parecido */
@@ -3209,15 +3219,16 @@ function sgLoop(){
  if(SG.mic){sgPulso(now,rel);if(rel>=0)for(const T of SG.tr)if(!T.fin&&rel>T.f+sgLat()+RETA)sgMark(T)}
  if(SG.tEnd&&now>SG.tEnd+(SG.mic?sgLat()+RETA+.05:0)){sgFinish();return}
  if(ML.on&&S.tab)mmHL(rel);
- if(rel<0){const bt0=Math.min(S.m-1,Math.max(0,Math.floor((rel+bd)/(bd/S.m)))),key='c'+bt0;if(key!==SG.ui){SG.ui=key;$('#sgst').textContent='Prepárate: '+(bt0+1)+'…';sgShow(SG.b0,0)}return}
+ if(rel<0){const bt0=Math.min(S.m-1,Math.max(0,Math.floor((rel+bd)/(bd/S.m)))),key='c'+bt0;if(key!==SG.ui){SG.ui=key;$('#sgst').textContent='Prepárate: '+(bt0+1)+'…';sgShow(SG.b0,0);sgPul(S,SG.b0,-1)}return}
  const b=SG.b0+Math.floor(rel/bd);if(b>=SG.nb){if(SG.ui!=='end'){SG.ui='end';SG.cells.forEach(c=>c.classList.remove('on'))}return}
  const f=(rel-(b-SG.b0)*bd)/bd,row=S.bars[b],ci=Math.min(row.length-1,Math.floor(f*row.length)),key=b+':'+ci;
- if(SG.cells[b])SG.cells[b].style.setProperty('--f',f.toFixed(3));
+ if(SG.cells[b])SG.cells[b].style.setProperty('--f',f.toFixed(3));sgPul(S,b,Math.min(S.m-1,Math.floor(f*S.m)));
  if(SG.mic&&now-SG.lt>.2){const x=rel-sgLat()-RETA,T=sgEn(x);
-  if(T&&x-T.t>.35){SG.lt=now;const r=sgHear(T),tp=r.h?sgTempo(T):null,t='Compás '+(b%SG.tot+1)+' de '+SG.tot+' · '+(r.h?'oigo '+cn(r.h.r,r.h.q):'no te oigo')+(tp==null?'':' · '+TPT[tp]);if(SG.tx!==t){SG.tx=t;$('#sgst').textContent=t}}}
+  if(T&&x-T.t>.35){SG.lt=now;const r=sgHear(T),t='Compás '+(b%SG.tot+1)+' de '+SG.tot+' · '+(r.h?'oigo '+cn(r.h.r,r.h.q):'no te oigo');if(SG.tx!==t){SG.tx=t;$('#sgst').textContent=t}}}
  if(key===SG.ui)return;SG.ui=key;
  $('#sgst').textContent=SG.mic&&ci&&SG.tx?SG.tx:'Compás '+(b%SG.tot+1)+' de '+SG.tot;sgShow(b,ci);
  SG.cells.forEach((c,k)=>{c.classList.toggle('on',k===b);if(k<b)c.style.setProperty('--f',0)});
+ if(!SA.on&&SG.cells[b]){const j=row.slice(1,ci+1).filter((k,i)=>k!==row[i]).length;SG.cells[b].querySelectorAll('u').forEach((u,i)=>u.classList.toggle('no',i!==j))}
  const c=SG.cells[b];if(c){const r=c.getBoundingClientRect(),top=$('#sgnow').getBoundingClientRect().bottom;if(r.bottom>innerHeight-10||r.top<top)scrollBy({top:r.top-top-12,behavior:'smooth'})}
 }
 function sgFinish(){
@@ -3225,7 +3236,7 @@ function sgFinish(){
  if(!mic){const q=SG.range||SA.on;sgStop();if(!q)$('#sgmsg').textContent=ML.on?(ML.ear?'':'¿Ya te la sabes? Pulsa Tocar con el micro y toca la melodía nota a nota: la app te espera en cada una.'):'¿Ya te la sabes? Quita la guitarra de la base y toca tú los acordes, o pulsa Tocar con el micro para que la app te puntúe.';return}
  $('#sgmsg').textContent='';SG.tr.forEach(T=>{if(!T.fin)sgMark(T)});const TR=SG.tr,ok=TR.filter(x=>x.ok).length;
  const tp=TR.map(x=>x.tp).filter(x=>x!=null),nt=x=>tp.filter(y=>y===x).length,tn=nt(1),pr=nt(-1),
-  ptxt=tp.length<TR.length/2?'':`<p>Tempo: ${nt(0)} de ${tp.length} acordes a tiempo.${Math.max(tn,pr)<tp.length/4?'':tn>=pr?' Sueles entrar tarde: prepara el acorde siguiente en el último pulso.':' Sueles adelantarte: espera al clic.'}</p>`;
+  ptxt=tp.length<TR.length/2?'':`<p>Tempo: ${nt(0)} de ${tp.length} acordes a tiempo.${Math.max(tn,pr)<tp.length/3?'':tn>=pr?' Sueles entrar tarde: prepara el acorde siguiente en el último pulso.':' Sueles adelantarte: espera al clic.'}</p>`;
  const sc=ok/TR.length,st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0;
  if(sgP[sgCur]==null||st>sgP[sgCur]){sgP[sgCur]=st;sgSave()}rAdd();medir('Canción terminada');
  sgStop();
