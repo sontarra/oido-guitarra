@@ -32,7 +32,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
 
-- **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar y privacidad).
+- **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar, compartir, enviar una opinión y privacidad).
 
 ## Cómo probarla
 Online: https://acordora.com (también en el móvil).
@@ -98,7 +98,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar con guitarra el paso Toca de las lecciones de escalas (ahora con margen de afinación y espera antes de contar un fallo)
 - [ ] Escuchar las bases en el móvil y ajustar el volumen de batería, bajo y guitarra si hace falta
 - [ ] Probar la instalación en Android y en iPhone
-- [ ] Decidir monetización: anuncios + pago para quitarlos (necesita dominio propio y aviso de cookies)
+- [x] Decidir monetización: gratis y, más adelante, un pago único; sin anuncios (22 dic)
 - [x] Idiomas: inglés, portugués, francés, alemán e italiano, además de español. Se elige solo según el idioma del navegador y se cambia en Ajustes. Nombres de notas según el idioma (en alemán H y B) (21 dic)
 - [x] Canciones (22 dic): 12 canciones tradicionales y de dominio público (Martinillo, Himno de la alegría, Estrellita, Cumpleaños feliz, Jingle Bells, When the Saints, Noche de paz, Blues en La, Greensleeves, La casa del sol naciente, La bamba, Canon de Pachelbel). Acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás. En Acordes › Canciones y en Inicio
 - [x] La sección Oído pasa a llamarse Acordes, y su apartado Acordes (los diagramas) pasa a llamarse Diccionario (22 dic)
@@ -108,10 +108,11 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar las canciones con guitarra: que las melodías suenen bien y que el micro puntúe con justicia
 - [ ] Probar el curso de sacar de oído y el modo "Sácala de oído" en el móvil
 - [ ] Revisar las traducciones con hablantes nativos (las hizo Claude)
-- [ ] Traducir privacidad.html y la descripción de la tienda/manifest
+- [x] privacidad.html en español e inglés (inglés para el resto de idiomas) (23 dic)
+- [ ] Traducir la descripción de la tienda/manifest
 - [x] Nombre nuevo, Auricorda, y logo nuevo: oreja con seis clavijas (22 dic)
 - [x] Nombre definitivo: Acordora (22 dic; antes Auricorda). El logo no cambia. No se tocan los archivos icons/auricorda-*, las claves og-* ni el prefijo AURICORDA1. de los códigos de progreso
-- [ ] Registrar el dominio
+- [x] Registrar el dominio (acordora.com, 22 dic)
 - [ ] Más adelante, con la app en Google Play: elegir el color del icono en Ajustes, con temas de temporada (Navidad)
 - [x] Cuenta opcional para guardar el progreso y seguirlo en otro dispositivo: código y pruebas con servidor simulado (22 dic)
 - [x] Proyecto «auricorda» creado en Supabase (plan gratuito, París) (22 dic)
@@ -144,8 +145,9 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Lecciones de rasgueo: nuevo reconocimiento de los golpes, cada golpe marcado mientras se toca, metrónomo que no confunde al micro, el sonido se corta al cambiar de paso y respuestas legibles de día y de noche
 - [ ] Probar el rediseño en un móvil de verdad
 - [x] Guías para Google: 6 páginas con diagramas, sonido y ejercicios, mapa del sitio y título y descripción de la portada (23 dic)
-- [ ] Dar de alta acordora.com en Google Search Console y enviar el mapa del sitio
+- [x] Dar de alta acordora.com en Google Search Console y enviar el mapa del sitio (23 dic)
 - [ ] A los 2 o 3 meses, ver qué guías reciben visitas y ampliar por ahí
 - [x] Contador de visitas anónimo con Umami en la app, las guías y la página de privacidad (23 dic)
 - [ ] Comprobar en el panel de Umami que llegan las visitas, y desactivar las propias desde la página de privacidad
 - [ ] Poner etiquetas utm_ en los enlaces de los vídeos y de los perfiles de redes
+- [x] Preparar el lanzamiento (23 dic): aviso al abrir la app dentro de TikTok, Instagram y otras (ahí el micrófono suele fallar), con botón para copiar el enlace; compartir y enviar opiniones o fallos desde Ajustes. Quien llega por un enlace compartido se cuenta en Umami como `utm_source=compartir`
