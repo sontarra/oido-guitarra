@@ -45,6 +45,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
+- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado» y «Micrófono sin permiso». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
 - `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
@@ -54,7 +55,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, la web se actualiza sola. No hace falta subir archivos a mano.
 
 ## Técnica
-- La app es un solo archivo HTML, sin dependencias externas.
+- La app es un solo archivo HTML. Lo único que carga de fuera es el contador de visitas, y funciona igual sin él.
 - Sonido de guitarra sintetizado (Karplus-Strong mejorado: punto de pulsación, pérdidas por frecuencia, resonancia de caja, reverberación suave y rasgueo humanizado). Acero o nylon, a elegir en Ajustes.
 - Reconocimiento de acordes: cromagrama del micrófono comparado con varias plantillas por acorde (abierto, cejilla en forma de Mi y de La, teórica), con corrección automática de afinación y pista del bajo.
 
@@ -119,7 +120,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Probar la entrada con Google en el móvil y en el ordenador con una cuenta real (22 dic)
 - [ ] Verificar la marca en Google para que al entrar ponga «Acordora» y no la dirección de supabase.co
 - [x] Entrada con un código por correo (Resend, desde hola@acordora.com) (22 dic)
-- [ ] Añadir el registro DMARC de acordora.com en Cloudflare para que los correos no caigan en spam
+- [x] Registro DMARC de acordora.com en Cloudflare para que los correos no caigan en spam (22 dic)
 - [x] Responsable y correo de contacto en privacidad.html (22 dic)
 - [x] Copiar y pegar el progreso en Ajustes, sin cuenta, para cambiar de dirección web o de dispositivo (22 dic)
 - [x] Rediseño de la interfaz (22 dic): estilo Acordora, una sola barra arriba en el móvil, menos texto, racha solo en Inicio, afinador con esfera y aguja, y portada de Acordes por grupos
@@ -141,3 +142,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Guías para Google: 6 páginas con diagramas, sonido y ejercicios, mapa del sitio y título y descripción de la portada (23 dic)
 - [ ] Dar de alta acordora.com en Google Search Console y enviar el mapa del sitio
 - [ ] A los 2 o 3 meses, ver qué guías reciben visitas y ampliar por ahí
+- [x] Contador de visitas anónimo con Umami en la app, las guías y la página de privacidad (23 dic)
+- [ ] Comprobar en el panel de Umami que llegan las visitas, y desactivar las propias desde la página de privacidad
+- [ ] Poner etiquetas utm_ en los enlaces de los vídeos y de los perfiles de redes

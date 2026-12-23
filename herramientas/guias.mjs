@@ -229,7 +229,8 @@ ${o.b.replace(/<(p|ul|ol)>/g,'<$1 class="t">')}
 ${tarjetas(o.otras.map(s=>GUIAS.find(x=>x.s===s)),'../',up)}`:o.b}
 </main>
 <footer><div class="w"><span>Acordora es una app gratuita para aprender guitarra y sacar acordes de oído.</span><a href="${up}">La app</a>${o.s?'<a href="../">Todas las guías</a>':''}<a href="${up}privacidad.html">Privacidad</a><a href="mailto:acordora.app@gmail.com">Contacto</a></div></footer>
-${o.s?`<script src="${up}guias/guias.js?v=${ver('guias/guias.js')}" defer></script>\n`:''}</body>
+${o.s?`<script src="${up}guias/guias.js?v=${ver('guias/guias.js')}" defer></script>\n`:''}<script src="${up}medir.js" data-pagina defer></script>
+</body>
 </html>
 `;}
 function tarjetas(l,pre,up){return `<ul class="mas">${l.map(x=>`<li><a href="${pre}${x.s}/"><img src="${up}guias/img/${x.im}.webp" alt="" loading="lazy"><span><b>${x.corto}</b><small>${x.res}</small></span></a></li>`).join('')}</ul>`}
