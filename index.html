@@ -1365,10 +1365,22 @@ function applyCfg(){
  try{localStorage.setItem('og-cfg',JSON.stringify(cfgS))}catch(e){}
 }
 const nm=r=>(lat?LA:NO)[r];
-const cn=(r,q)=>nm(r)+QI[q].sym;
+/* Escribe cada nota según su papel en el acorde o la escala: en Mi mayor la tercera es Sol#, no Lab.
+   r = tónica, m = tercera menor (con ella se usa Sol#, no Lab), i = semitonos, g = grado (1 a 13), T = tabla de nombres */
+const NAT=[0,2,4,5,7,9,11],LET=[0,0,1,2,2,3,3,4,5,5,6,6];
+const bem=n=>LANG==='de'&&!LA.includes(n)?({H:'B',E:'Es',A:'As'}[n]||n+'es'):n+'b';
+function sp(r,m,i,g,T=lat?LA:NO){
+ const l=((r===8&&m?4:LET[r])+g-1)%7,pc=(r+i)%12,a=(pc-NAT[l]+18)%12-6,n=T[NAT[l]];
+ return Math.abs(a)>1?T[pc]:a>0?n+'#':a<0?bem(n):n; // sin dobles sostenidos ni dobles bemoles
+}
+const qm=q=>QI[q].iv.includes(3),qg=q=>QI[q].f.split(' · ').map(x=>+x.replace(/\D/g,''));
+const cr=(r,q,T)=>sp(r,qm(q),0,1,T),scr=(r,q)=>cr(r,q,SOLF()?LA:NO);
+const cnt=(r,q,pc)=>{const k=QI[q].iv.findIndex(i=>(r+i)%12===pc);return k<0?nm(pc):sp(r,qm(q),QI[q].iv[k],qg(q)[k])};
+const cn=(r,q)=>cr(r,q)+QI[q].sym;
 
 let VOV=null; // digitaciones propias de la lección abierta (p. ej. Fa fácil)
-function voicing(r,qid){
+function voicing(r,qid){return{...voic(r,qid),r,q:qid}}
+function voic(r,qid){
  if(VOV&&VOV[r+':'+qid])return VOV[r+':'+qid];
  const q=QI[qid],o=OP[r+':'+qid];
  if(o)return{fr:o,barre:null};
@@ -1398,7 +1410,7 @@ function dia(v,lbl){
   if(f==null)s+=`<text x="${x(i)}" y="${y0-14}">✕</text>`;
   else if(f===0)s+=`<circle class="o" cx="${x(i)}" cy="${y0-19}" r="6"/>`;
   else s+=`<circle class="d" cx="${x(i)}" cy="${y0+(f-base+.5)*dy}" r="11"/>`;
-  if(f!=null)s+=`<text x="${x(i)}" y="${y0+5*dy+24}" style="font-size:12px;opacity:.8">${nm((OPEN[i]+f)%12)}</text>`;
+  if(f!=null)s+=`<text x="${x(i)}" y="${y0+5*dy+24}" style="font-size:12px;opacity:.8">${v.q?cnt(v.r,v.q,(OPEN[i]+f)%12):nm((OPEN[i]+f)%12)}</text>`;
  });
  return s+'</svg>';
 }
@@ -1525,12 +1537,12 @@ const lib={r:0,q:'maj'};
 function renderLib(){
  const v=voicing(lib.r,lib.q),q=QI[lib.q];
  $('#cname').textContent=cn(lib.r,lib.q);
- $('#cfull').textContent=snm(lib.r)+' '+q.n.toLowerCase()+(lat||!SOLF()?'':'  ·  '+NO[lib.r]+(q.sym||' mayor'));
- $('#cnotes').textContent=q.iv.map(i=>nm((lib.r+i)%12)).join(' · ');
+ $('#cfull').textContent=scr(lib.r,lib.q)+' '+q.n.toLowerCase()+(lat||!SOLF()?'':'  ·  '+cr(lib.r,lib.q,NO)+(q.sym||' mayor'));
+ $('#cnotes').textContent=q.iv.map(i=>cnt(lib.r,lib.q,(lib.r+i)%12)).join(' · ');
  $('#cform').textContent=q.f;
  $('#cfeel').textContent=q.feel;
  $('#cdia').innerHTML=dia(v,'Diagrama de '+cn(lib.r,lib.q));
- $('#roots').innerHTML=NO.map((_,r)=>`<option value="${r}"${r===lib.r?' selected':''}>${nm(r)}</option>`).join('');
+ $('#roots').innerHTML=NO.map((_,r)=>`<option value="${r}"${r===lib.r?' selected':''}>${cr(r,lib.q)}</option>`).join('');
  $('#qgroups').innerHTML=[...new Set(Q.map(q=>q.g))].map(g=>`<optgroup label="${g}">${Q.filter(q=>q.g===g).map(q=>`<option value="${q.id}"${q.id===lib.q?' selected':''}>${q.n}</option>`).join('')}</optgroup>`).join('');
 }
 $('#roots').onchange=e=>{lib.r=+e.target.value;renderLib();playSeq([voicing(lib.r,lib.q)],0)};
@@ -1578,7 +1590,7 @@ const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const S=()=>st[mode]||(st[mode]={ok:0,n:0,s:0,b:0});
 const degPool=()=>cfg.grado==='all'?[0,1,2,3,4,5,6]:[0,3,4,5];
 const dv=(k,d)=>voicing((k+DOF[d])%12,DQ[d]);
-const dname=(k,d)=>cn((k+DOF[d])%12,DQ[d]);
+const dname=(k,d)=>sp(k,false,DOF[d],d+1)+QI[DQ[d]].sym;
 
 function renderStats(){const s=S();$('#sok').textContent=s.ok;$('#spct').textContent=s.n?Math.round(100*s.ok/s.n)+'%':'–';$('#sstr').textContent=s.s;$('#sbest').textContent=s.b;$('#v-entrena .score').hidden=!s.n}
 function renderModes(){
@@ -2252,7 +2264,7 @@ function stepA(){
   const ch=L.c==='MM'?[{r:5,q:'maj'},{r:11,q:'min'},{r:1,q:'min'},{r:8,q:'maj'}]:lchords(L);
   const intro=L.intro?L.intro:L.rev?'Estos son los acordes que más has fallado. Repásalos con calma: mira el diagrama, escúchalos y fíjate en qué los diferencia.':L.c==='MM'?'Repaso final: puede sonar cualquier acorde mayor o menor. Todos salen de dos formas con cejilla, la de Mi y la de La; aquí tienes algunos ejemplos.':L.pair===4?'Un acorde suspendido cambia la tercera (la nota que lo hace mayor o menor) por la segunda (sus2) o la cuarta (sus4). Suena abierto, "en el aire", y suele volver al mayor. Fíjate en qué dedo se mueve.':L.vo?'Mira el diagrama: es distinto del Fa con cejilla que verás en la siguiente unidad. Cuando este te salga limpio, la cejilla te costará mucho menos.':L.pair?'En esta lección comparas acordes con el mismo bajo. Fíjate en el color: mayor suena alegre, menor triste y la séptima "tira" hacia otro acorde.':'Antes de nada, mira cómo se toca cada acorde y escucha cómo suena. Después te los pondré de oído y luego los tocarás tú.';
   h=`<div class="wrap lbody"><p class="eyebrow2">Paso 1 · Aprende</p><h2>${L.n}</h2><p class="lead">${L.d} ${intro}</p>
-  <div class="lchs">${ch.map(c=>`<div class="lch">${L.nodia?'':`<div class="ld">${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div>`}<div class="lct"><b>${cn(c.r,c.q)}</b><small>${snm(c.r)} ${QI[c.q].n.toLowerCase()}</small><p>${ctip(c.r,c.q)}</p><button data-act="pc" data-r="${c.r}" data-q="${c.q}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Escuchar</button></div></div>`).join('')}</div>
+  <div class="lchs">${ch.map(c=>`<div class="lch">${L.nodia?'':`<div class="ld">${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div>`}<div class="lct"><b>${cn(c.r,c.q)}</b><small>${scr(c.r,c.q)} ${QI[c.q].n.toLowerCase()}</small><p>${ctip(c.r,c.q)}</p><button data-act="pc" data-r="${c.r}" data-q="${c.q}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Escuchar</button></div></div>`).join('')}</div>
   ${ch.length>1?`<div class="row"><button data-act="pall">Escuchar todos seguidos</button></div>`:''}
   <div class="row lnav">${nextBtn('a')}</div></div>`;
  }else{
@@ -2532,7 +2544,7 @@ function stepAm(L){
  return `<div class="wrap lbody"><p class="eyebrow2">Paso 1 · Aprende</p><h2>${L.n}</h2><p class="lead">${L.d} ${intro}</p>
  ${L.k==='r'?patHTML(L.pat):`<div class="ryprog">${L.prog.map((k,b)=>`<span><small>${b+1}</small>${kn(k)}</span>`).join('')}</div>`}
  <p class="hint">Tempo: ${L.bpm} pulsos por minuto.</p>
- <div class="lchs">${chs.map(k=>{const c=kc(k);return `<div class="lch"><div class="ld">${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div><div class="lct"><b>${cn(c.r,c.q)}</b><small>${snm(c.r)} ${QI[c.q].n.toLowerCase()}</small><p>${ctip(c.r,c.q)}</p><button data-act="pc" data-r="${c.r}" data-q="${c.q}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Escuchar</button></div></div>`}).join('')}</div>
+ <div class="lchs">${chs.map(k=>{const c=kc(k);return `<div class="lch"><div class="ld">${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div><div class="lct"><b>${cn(c.r,c.q)}</b><small>${scr(c.r,c.q)} ${QI[c.q].n.toLowerCase()}</small><p>${ctip(c.r,c.q)}</p><button data-act="pc" data-r="${c.r}" data-q="${c.q}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Escuchar</button></div></div>`}).join('')}</div>
  <div class="row"><button data-act="rydemo">Escuchar cómo suena, con metrónomo</button></div>
  <div class="row lnav">${nextBtn('a')}</div></div>`;
 }
@@ -2768,6 +2780,7 @@ SC.forEach(s=>s.tr.forEach(t=>{t.prog=t.p.split(' ').map(x=>{const[a,b]=x.split(
 const SCI=Object.fromEntries(SC.map(s=>[s.id,s]));
 const GRN={shuffle:'Shuffle',rock:'Rock',pop:'Pop',ballad:'Balada',funk:'Funk',latin:'Latino',metal:'Metal'};
 const IVL={0:'1',1:'♭2',2:'2',3:'♭3',4:'3',5:'4',6:'♭5',7:'5',8:'♭6',9:'6',10:'♭7',11:'7'};
+const enn=(s,r,i,T)=>sp(r,s.iv.includes(3),i,+ivl(s,i).replace(/\D/g,''),T); // nota de una escala
 const ivl=(s,i)=>i===6&&s.sharp4?'♯4':IVL[i];
 const esc={id:'pmen',rr:{},pos:0,lab:'n',ct:null,lastId:null};
 const curSc=()=>SCI[esc.id]||SC[0],escR=()=>esc.rr[esc.id]??curSc().r;
@@ -2787,7 +2800,7 @@ function scPos(s,r){ // posiciones: 2 notas por cuerda (pentatónicas) o 3 (esca
 function scNeck(s,r,cells){
  const W=1100,H=236,y0=30,y1=H-46,x0=50,K=(W-x0-10)/(1-2**(-NF/12)),fx=n=>x0+K*(1-2**(-n/12)),L=!!cfgS.left,X=x=>L?W-x:x,ys=st=>y1-st*(y1-y0)/5,id='sn'+(++nkid);
  const on=cells?new Set(cells.map(c=>c[0]+'-'+c[1])):null;
- let o=`<svg viewBox="0 0 ${W} ${H}" class="scn" role="img" aria-label="${s.n} de ${nm(r)} en el mástil"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NECK.wood[0]}"/><stop offset="1" stop-color="${NECK.wood[1]}"/></linearGradient></defs>`;
+ let o=`<svg viewBox="0 0 ${W} ${H}" class="scn" role="img" aria-label="${s.n} de ${enn(s,r,0)} en el mástil"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NECK.wood[0]}"/><stop offset="1" stop-color="${NECK.wood[1]}"/></linearGradient></defs>`;
  const bx=Math.min(X(x0),X(fx(NF)));o+=`<rect x="${bx}" y="${y0-16}" width="${fx(NF)-x0}" height="${y1-y0+32}" rx="4" fill="url(#${id})"/>`;
  o+=`<rect x="${L?X(x0):X(x0)-7}" y="${y0-16}" width="7" height="${y1-y0+32}" fill="#efe6cf"/>`;
  const inl=[3,5,7,9,12,15,17],ym=(y0+y1)/2,dc='#e9e1cf';
@@ -2798,7 +2811,7 @@ function scNeck(s,r,cells){
  for(let st=0;st<6;st++){const w=2.8-st*.36;o+=`<rect x="${Math.min(X(x0-34),X(fx(NF)))}" y="${ys(st)-w/2}" width="${fx(NF)-x0+34}" height="${w}" fill="${st<3?'#cfc8ba':'#e4e6e8'}" opacity=".95"/>`}
  o+=`<text x="${X(x0-26)}" y="${H-12}" class="fn">0</text>`;
  for(let st=0;st<6;st++)for(let f=0;f<=NF;f++){const pc=((OPEN[st]+f-r)%12+12)%12;if(!s.iv.includes(pc))continue;
-  const cx=X(f===0?x0-24:(fx(f-1)+fx(f))/2),cy=ys(st),k=st+'-'+f,t=esc.lab==='i'?ivl(s,pc):nm((r+pc)%12);
+  const cx=X(f===0?x0-24:(fx(f-1)+fx(f))/2),cy=ys(st),k=st+'-'+f,t=esc.lab==='i'?ivl(s,pc):enn(s,r,pc);
   o+=`<g class="nd${pc===0?' rt':''}${pc===s.blue?' bl':''}${on&&!on.has(k)?' off':''}" data-k="${k}" data-pc="${(r+pc)%12}"><circle cx="${cx}" cy="${cy}" r="15"/><text x="${cx}" y="${cy+4.5}"${t.length>2?' style="font-size:11px"':''}>${t}</text></g>`}
  return o+'</svg>';
 }
@@ -2806,12 +2819,12 @@ function renderEsc(){
  const s=curSc(),r=escR(),P=scPos(s,r);
  if(esc.pos>=P.length)esc.pos=0;
  $('#sname').textContent=s.n;
- $('#sin').textContent='en '+snm(r)+(lat||!SOLF()?'':' ('+NO[r]+')');
+ $('#sin').textContent='en '+enn(s,r,0,SOLF()?LA:NO)+(lat||!SOLF()?'':' ('+enn(s,r,0,NO)+')');
  $('#sfeel').textContent=s.feel;
- $('#snotes').textContent=s.iv.map(i=>nm((r+i)%12)).join(' · ');
+ $('#snotes').textContent=s.iv.map(i=>enn(s,r,i)).join(' · ');
  $('#sform').textContent=s.iv.map(i=>ivl(s,i)).join(' · ');
  $('#suse').textContent=s.use;
- $('#sroots').innerHTML=NO.map((_,k)=>`<option value="${k}"${k===r?' selected':''}>${nm(k)}</option>`).join('');
+ $('#sroots').innerHTML=NO.map((_,k)=>`<option value="${k}"${k===r?' selected':''}>${enn(s,k,0)}</option>`).join('');
  $('#sposs').innerHTML=`<option value="-1"${esc.pos<0?' selected':''}>Todo</option>`+P.map((_,k)=>`<option value="${k}"${esc.pos===k?' selected':''}>${k+1}</option>`).join('');
  $('#slab').value=esc.lab;
  drawEscNeck();
@@ -2823,7 +2836,7 @@ function drawEscNeck(){
  const s=curSc(),r=escR(),P=scPos(s,r),cells=esc.pos>=0?P[esc.pos]:null;
  $('#sneck').innerHTML=scNeck(s,r,cells);
  markCT();
- let lg=`<span><i class="rt"></i>Tónica (${nm(r)})</span><span><i></i>Notas de la escala</span>`;
+ let lg=`<span><i class="rt"></i>Tónica (${enn(s,r,0)})</span><span><i></i>Notas de la escala</span>`;
  if(s.blue!=null)lg+=`<span><i class="bl"></i>Blue note</span>`;
  if(bt)lg+=`<span><i class="ct"></i>Notas del acorde que suena</span>`;
  if(cells){const fr=cells.map(c=>c[1]);lg+=`<span>Posición ${esc.pos+1}: trastes ${Math.min(...fr)}–${Math.max(...fr)}</span>`}
@@ -3237,13 +3250,13 @@ let melP={},saM={};try{melP=JSON.parse(localStorage.getItem('og-cancM')||'{}');s
 const mmSave=()=>{try{localStorage.setItem('og-cancM',JSON.stringify(melP));localStorage.setItem('og-sacarM',JSON.stringify(saM))}catch(e){}};
 function sgTab(S){ // una vuelta de la melodía, en primera posición (trastes 0 a 4)
  if(S.tab||!S.me)return S.tab;
- let p=-(S.up||0);const ev=[];S.me.replace(/\|/g,' ').trim().split(/\s+/).forEach(t=>{const[n,d]=t.split(':'),du=d?+d:1;if(n!=='r')ev.push({m:sgMidi(n),p,d:du});p+=du});
+ let p=-(S.up||0);const ev=[];S.me.replace(/\|/g,' ').trim().split(/\s+/).forEach(t=>{const[n,d]=t.split(':'),du=d?+d:1;if(n!=='r')ev.push({m:sgMidi(n),p,d:du,sos:n[1]==='#'});p+=du});
  const lo=Math.min(...ev.map(e=>e.m)),hi=Math.max(...ev.map(e=>e.m));S.tsh=hi<=68&&lo>=40?0:-12;
  S.tab=ev.map(e=>{const m=e.m+S.tsh;let s=5;while(s>0&&OPEN[s]>m)s--;return {...e,m,s,f:m-OPEN[s]}});
  return S.tab;
 }
 const mmPos=n=>(6-n.s)+'ª cuerda, '+(n.f?'traste '+n.f:'al aire');
-const mmN=n=>nm(((n.m%12)+12)%12);
+const mmN=n=>{const p=((n.m%12)+12)%12;return n.sos?nm(p-1)+'#':nm(p)};
 function mmTabHTML(){
  const S=SGI[sgCur],T=S.tab,one=sgOne(S),up=S.up||0,per=ML.per=innerWidth<640?2:4,cells=[];
  if(up)cells.push({b:-1,st:-up,bt:up});for(let b=0;b<one;b++)cells.push({b,st:b*S.m,bt:S.m});
@@ -3474,7 +3487,7 @@ $('#eqopts').addEventListener('click',e=>{const b=e.target.closest('button[data-
  if(eq.first){eq.n++;if(ok){eq.ok++;eq.str++}else eq.str=0}
  if(!ok){b.classList.add('bad');b.disabled=true;eq.first=false;$('#eqtext').textContent='No es esa. Escucha otra vez y prueba.';$('#eqok').textContent=eq.ok;$('#eqn').textContent=eq.n;$('#eqstr').textContent=eq.str;$('#v-esc-oido .score').hidden=!eq.n;return}
  eq.done=true;renderEq();$('#eqtext').textContent=eq.first?'¡Correcto!':'Esa es.';$('#eqplay').textContent='Siguiente';$('#eqnext').disabled=false;
- $('#eqfb').innerHTML=`<div class="fbbox nodia"><div><h4 class="y">${s.n} de ${nm(eq.r)}</h4><p><b>${s.iv.map(i=>ivl(s,i)).join(' · ')}</b>. ${s.ear}</p><p><a href="#escala/${s.id}">Ver la ${s.n.toLowerCase()} en el mástil</a></p></div></div>`;
+ $('#eqfb').innerHTML=`<div class="fbbox nodia"><div><h4 class="y">${s.n} de ${enn(s,eq.r,0)}</h4><p><b>${s.iv.map(i=>ivl(s,i)).join(' · ')}</b>. ${s.ear}</p><p><a href="#escala/${s.id}">Ver la ${s.n.toLowerCase()} en el mástil</a></p></div></div>`;
 });
 
 /* ---------- Afinaciones ---------- */

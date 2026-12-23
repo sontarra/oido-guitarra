@@ -134,4 +134,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Canciones con el micro: cada compás se corrige al momento, se ve qué acorde se oye y avisa si no llega sonido
 - [x] Notas repetidas en las melodías y escalas, tempo al tocar los acordes con el micro e Himno de la alegría en Do (empieza en Mi, Mi, Fa, Sol)
 - [x] Canciones con el micro: se corrige cada acorde del compás por separado y ya no da por bueno uno parecido
+- [x] Nombres de las notas bien escritos en acordes, tonalidades, escalas y melodías: Mi mayor lleva Sol#, no Lab (23 dic)
 - [ ] Probar el rediseño en un móvil de verdad
