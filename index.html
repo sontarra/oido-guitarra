@@ -1244,15 +1244,17 @@ html[data-modo=noche] #cfg .del,html[data-modo=noche] #cfg .del>svg{color:#ff9c8
 <button class="cr go" id="c-instb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar la app en este dispositivo</b></button>
 <div class="cr" id="c-ios" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><b>Instalar<small>Para instalarla en iPhone: pulsa Compartir y luego "Añadir a pantalla de inicio".</small></b></div>
 <a class="cr go guias" href="guias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg><b>Guías de guitarra<small>Primeros acordes, Fa sin cejilla, sacar canciones de oído y más.</small></b></a>
-<a class="cr go" href="privacidad.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg><b>Privacidad<small>El micrófono se analiza en tu dispositivo y no se envía nada.</small></b></a>
+<a class="cr go" href="privacidad.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg><b>Privacidad<small>El sonido se analiza en tu dispositivo y no se envía.</small></b></a>
 </div>
 <p class="cf">Sonidos de guitarra y bajo: FluidR3 GM, de Frank Wen (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>).</p>
 </div></dialog>
 
+<script src="medir.js"></script>
 <script src="cuenta.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
+const medir=(n,una)=>{if(window.Medir)Medir.accion(n,una)}; // contador anónimo (medir.js)
 const X=null;
 const NO=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const LA=['Do','Do#','Re','Mib','Mi','Fa','Fa#','Sol','Lab','La','Sib','Si'];
@@ -1769,9 +1771,9 @@ async function startMic(){
   an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
   an3=ctx.createAnalyser();an3.fftSize=4096;src.connect(an3);
   td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
-  mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';
+  mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';medir('Micrófono activado',true);
   return true;
- }catch(e){setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
+ }catch(e){medir('Micrófono sin permiso',true);setStat('Sin acceso al micrófono','');$('#tmsg').innerHTML=micHelp();return false}
 }
 function frameChroma(learn){
  an.getFloatFrequencyData(fd);
@@ -2234,7 +2236,7 @@ function openLesson(c,i){
  LS.c=c;LS.i=i;LS.done={};const L=curL();VOV=L.vo||null;
  LS.steps=c==='e'&&L.imp!=null?['a','c']:QC(c)?(L.k==='q'?['a','b']:L.k==='ch'?['a','c']:L.qs?['a','b','c']:['a','c']):['a','b','c'];
  $('#lhu').textContent=c==='x'?'Acordes · Repaso':CNAME[c]+' · Unidad '+(L.u+1)+' · Lección '+(i+1);
- $('#lhn').textContent=L.n;
+ $('#lhn').textContent=L.n;medir('Lección abierta');
  showStep('a');
 }
 function closeLesson(soft){
@@ -2433,6 +2435,7 @@ function spDone(){
 }
 /* Final */
 function lesShowEnd(st,line,msg,err,det,lbl){
+ medir('Lección terminada');
  const C=CRS[LS.c],nx=LS.c!=='x'&&LS.i+1<C.list.length,hit=rAdd(),sk=rStreak(),t=rToday();
  const rl=`<p class="rend">${FLAME}<span>${hit?`¡Objetivo de hoy cumplido! ${sk===1?'Primer día de tu racha.':'Llevas '+sk+' días seguidos.'}`:t>=RA.g?`Hoy llevas ${t} ${t===1?'lección':'lecciones'}. Racha: ${sk} ${sk===1?'día':'días'}.`:`Hoy: ${t} de ${RA.g} lecciones. Te ${RA.g-t===1?'queda una':'quedan '+(RA.g-t)} para mantener la racha.`}</span></p>`;
  const conf={};err.forEach(([t,h])=>{const k=t+' → '+h;conf[k]=(conf[k]||0)+1});
@@ -3212,7 +3215,7 @@ function sgFinish(){
  const tp=TR.map(x=>x.tp).filter(x=>x!=null),nt=x=>tp.filter(y=>y===x).length,tn=nt(1),pr=nt(-1),
   ptxt=tp.length<TR.length/2?'':`<p>Tempo: ${nt(0)} de ${tp.length} acordes a tiempo.${Math.max(tn,pr)<tp.length/4?'':tn>=pr?' Sueles entrar tarde: prepara el acorde siguiente en el último pulso.':' Sueles adelantarte: espera al clic.'}</p>`;
  const sc=ok/TR.length,st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0;
- if(sgP[sgCur]==null||st>sgP[sgCur]){sgP[sgCur]=st;sgSave()}rAdd();
+ if(sgP[sgCur]==null||st>sgP[sgCur]){sgP[sgCur]=st;sgSave()}rAdd();medir('Canción terminada');
  sgStop();
  $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${TR.length} acordes bien</p>${ptxt}<p>${sc>=.9?'¡Canción completa! Prueba a subir el tempo.':sc>=.6?'Muy bien. Mira los compases en rojo: ahí el cambio llegó tarde o el acorde no sonó claro.':'Baja el tempo y prepara los dedos del siguiente acorde en el último pulso de cada compás.'}</p></div>`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
@@ -3245,7 +3248,7 @@ function saRender(){
 function saCheck(){
  const S=SGI[sgCur],one=sgOne(S);let ok=0;for(let b=1;b<one;b++)if(SA.picks[b]&&saSame(SA.picks[b],S.bars[b][0]))ok++;
  const N=one-1,sc=ok/N,st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0;SA.chk=true;if(SG)sgStop();
- if(saP[sgCur]==null||st>saP[sgCur]){saP[sgCur]=st;saSave()}rAdd();saRender();
+ if(saP[sgCur]==null||st>saP[sgCur]){saP[sgCur]=st;saSave()}rAdd();medir('Canción terminada');saRender();
  $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ok} de ${N} compases sacados de oído</p><p>${sc>=.9?'¡La has sacado entera! Ahora vuelve atrás, elige Tocar los acordes y tócala.':sc>=.6?'Muy bien. En rojo tienes el acorde que era: escúchalos otra vez para notar la diferencia.':'Ve por partes: busca primero la tónica y los compases donde cambia el bajo. Después prueba el I, el IV y el V.'}</p></div>`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -3334,7 +3337,7 @@ function mmPlay(list){ // toca unas notas de la melodía a su ritmo
 function mmDone(){
  spStop();ML.lis=false;const S=SGI[sgCur],N=SP.seq.length-(ML.ear?1:0),mi=SP.miss,r=mi/Math.max(1,N);
  const st=ML.ear?(r<=.1?3:r<=.25?2:1):(mi<=Math.max(0,Math.floor(N*.02))?3:mi<=Math.max(2,Math.round(N*.08))?2:1);
- const P=ML.ear?saM:melP;if(P[sgCur]==null||st>P[sgCur]){P[sgCur]=st;mmSave()}rAdd();mmRender();
+ const P=ML.ear?saM:melP;if(P[sgCur]==null||st>P[sgCur]){P[sgCur]=st;mmSave()}rAdd();medir('Canción terminada');mmRender();
  $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ML.ear?`${N} notas sacadas de oído con ${mi} ${mi===1?'fallo':'fallos'}.`:`${N} notas con ${mi} ${mi===1?'fallo':'fallos'}.`}</p><p>${ML.ear?(st===3?'¡La has sacado de oído! Ahora tócala en tu guitarra con el micro.':'Para la próxima, antes de probar en el mástil decide si la nota sube o baja y si el salto es pequeño o grande.'):(st===3?'¡Melodía completa! Ahora prueba con la base: pulsa Escuchar y toca a la vez.':'Repite las partes donde fallas, despacio. Mira el nombre de la nota bajo la tablatura.')}</p></div>`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -3351,6 +3354,7 @@ function mmHL(rel){ // marca en la tablatura la nota que suena
 }
 const SGM={a:'Tocar los acordes',m:'Melodía nota a nota',s:'Sacar los acordes de oído',ms:'Sacar la melodía de oído'};
 function sgOpen(id,m){
+ medir('Canción abierta');
  renderSong(id);if(!SGI[id].tab&&m[0]==='m')m=m==='m'?'a':'s';
  $('#sgmt').textContent=SGM[m];mmMode(m[0]==='m');
  if(m==='s'){SA.on=true;saRender();sgIdle()}else if(m==='ms')mmEar(true);
@@ -3596,6 +3600,7 @@ function route(){
  if(v==='leccion'&&!(CRS[p]&&CRS[p].list[+p2])){location.replace('#inicio');return}
  if(v==='cancion'&&!SGI[p]){location.replace('#toca-canciones');return}
  const ok=v==='entrena'?MODES.some(m=>m.id===p):v==='tocar'?!!LV[p]:v==='esc-oido'?!!EQL[p]:v==='cancion'?!!SGM[p2]:false,menu=!!MENU[v]&&!ok;
+ if(window.Medir)Medir.vista(v==='inicio'?'/':'/'+[v,p,p2].filter(Boolean).join('/').replace(/[^\w\/-]/g,'').slice(0,60));
  if(v!=='inicio')OB=null;
  elCur=menu?[v,p]:null;
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+(menu?'elige':v)));
