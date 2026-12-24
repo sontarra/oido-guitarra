@@ -4,7 +4,7 @@
 -- Nadie puede leer ni escribir las tablas desde la web: todo pasa por estas dos funciones.
 create table public.retos_semana (
   semana int not null,        -- 0 = 24 a 27 dic 2026; después, de lunes a domingo (rtSem en index.html)
-  puntos smallint not null check (puntos between 1 and 35),
+  puntos smallint not null check (puntos between 1 and 115),
   n int not null default 0 check (n >= 0),
   primary key (semana, puntos)
 );
@@ -24,14 +24,15 @@ language plpgsql security definer set search_path = '' as $$
 declare
   hoy int := (now() at time zone 'utc')::date - date '2026-12-23';
   s int := floor((p_reto + 2) / 7.0);
+  vale int := (array[2, 3, 3, 2, 4, 4, 5])[(p_reto + 2) % 7 + 1]; -- quinta parte de lo que vale el reto, de lunes a domingo (smVal en index.html)
   total int;
 begin
   -- en algún lugar del mundo ya es mañana; los resultados sin conexión pueden llegar hasta una semana después
   if p_reto is null or p_res is null or p_antes is null or p_reto < 1 or p_reto not between hoy - 7 and hoy + 1
-     or p_res not between 1 and 5 or p_antes not between 0 and 30 then
+     or p_res not between 1 and 5 or p_antes not between 0 and 105 then
     raise exception 'dato no válido' using errcode = '22023';
   end if;
-  total := p_antes + case when p_res = 5 then 1 else 6 - p_res end;
+  total := p_antes + vale * (6 - p_res);
   if p_antes > 0 then
     update public.retos_semana set n = n - 1 where semana = s and puntos = p_antes and n > 0;
   end if;

@@ -743,7 +743,7 @@ html.trw body{opacity:0}
 .smb{display:block;position:relative;height:12px;margin:18px 0 4px;border-radius:99px;background:color-mix(in srgb,var(--bink) 16%,transparent)}.smb i{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ocard,var(--card))}
 .smd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 0;padding:0;list-style:none;text-align:center}.smd small{display:block;font-size:13px;color:var(--bink2);margin-bottom:4px}.smd b{display:grid;place-items:center;height:44px;border-radius:12px;background:var(--bpanel);color:var(--bink2);font-size:18px;box-sizing:border-box}.smd .y b{background:var(--ok);color:var(--onok,#fff)}.smd .n b{background:none;border:2px solid color-mix(in srgb,var(--bink) 28%,transparent);color:var(--bink)}.smd .z b{background:none;border:2px dashed color-mix(in srgb,var(--bink) 28%,transparent)}
 #sm h3{margin:24px 0 6px;font-size:20px;color:var(--bink)}.sml{margin:0;padding:0;list-style:none}.sml li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bink) 14%,transparent);color:var(--bink)}.sml li:first-child{border:0}.sml b,.sml small{display:block}.sml small{font-size:14px;color:var(--bink2)}
-#sm .row{margin-top:20px}#sm .row+.hint{margin-top:16px}#sm .hint a,#rt-sm a{color:inherit;display:inline-block;padding:4px 0}#rt-sm:empty{display:none}
+#sm .row{margin-top:20px}#sm .row+.hint{margin-top:16px}#sm .hint a,#rt-sm a{color:inherit;display:inline-block;padding:4px 0}#rt-sm:empty{display:none}#rt-sm b{display:block;font-size:20px;color:var(--bink)}
 #v-reto .wrap{max-width:560px}#v-reto #rt-d{margin:0 0 14px}#rt-d b{display:block;font-size:20px;color:var(--bink);margin-bottom:2px}
 #rt-b{align-items:center}#rt-b button{display:inline-flex;align-items:center;gap:6px}#rt-b svg{width:20px;height:20px;margin-left:-4px}#rt-b .nu{outline:3px solid var(--hl);outline-offset:2px}#rt-h{margin:10px 0 0;color:var(--bink2)}#rt-h:empty{display:none}@media(max-width:360px){#rt-g .rtf>span{font-size:14px}#rt-g .rtf{gap:6px}}
 #rt-g{display:grid;gap:8px;margin:12px 0 10px}
@@ -4077,7 +4077,7 @@ const rtNom=d=>RT.t==='ca'||RT.t==='dz'?SGI[d].n:RT.t==='cu'?`${tt(6-(d>>1)+'ª'
 function rtRender(){
  const F=rtFin(),r=rtRes(RT.n),pas=RT.n<rtN(),IC={y:'✓',n:'✕'},AL={y:'en su sitio',n:'no va aquí'},ca=RT.u,L=RT.seq.length,nf=RT.a.length,K=nm(RT.k);
  $('#v-reto h2').textContent=pas?'Reto anterior':'Reto del día';
- $('#rt-d').innerHTML=(pas?`<span>${rtFecha(RT.n)}</span>`:'')+(F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]} <small class="rtv">${rtNiv(RT.n)}</small></b><span>${rtQue()||RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.f==='me'?'las':'los')+' de oído.'}</span>`);
+ $('#rt-d').innerHTML=(pas?`<span>${rtFecha(RT.n)}</span>`:'')+(F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]} <small class="rtv">${rtNiv(RT.n)}${pas?'':` · ${smMax(RT.n)} puntos`}</small></b><span>${rtQue()||RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.f==='me'?'las':'los')+' de oído.'}</span>`);
  const ay=RTAY[RT.t].slice(0,F?9:nf);if(F&&RT.t==='dz')ay.push(['ori','La canción sin disfraz']);
  $('#rt-b').innerHTML=`<button class="pri" data-rt="play">${rtPlayI}Escuchar</button>${ay.map(([k,t],i)=>`<button data-rt="ay" data-k="${k}"${!F&&RT.nu&&i===nf-1?' class="nu"':''}>${t}</button>`).join('')}`;
  $('#rt-h').textContent=F?'':RT.t==='ca'?`Intento ${nf+1} de ${RTMAX}.`+(nf===3?' Pista: '+SGI[RT.seq[0]].o:''):nf<RTAY[RT.t].length?(nf?(RT.t==='fa'?'':'Escucha tu intento y compáralo con el reto.'):'Con cada fallo se abre una ayuda para oírlo mejor.'):'';
@@ -4126,12 +4126,14 @@ function rtStats(F){
  <p>Intentos que necesitas para acertar</p><ol class="rtx">${D.map((x,i)=>`<li${rtGana(hr)&&Math.min(hr,4)===i+1?' class="hoy"':''}><span>${i+1}</span><i style="width:${Math.round(8+92*x/top)}%">${x}</i></li>`).join('')}</ol></details>`;
 }
 /* ---------- Resumen de la semana ----------
-   Puntos: a la primera 5, luego 4, 3 y 2; sin acertar, 1 por jugar. Solo cuentan los retos hechos en su día.
+   Puntos: a la primera, 10, 15, 20 o 25 según la dificultad (rtNiv). Cada fallo quita una quinta parte y, sin acertar, queda la última por jugar.
+   Solo cuentan los retos hechos en su día. Si cambia la dificultad de un día, hay que cambiarla también en reto_sumar (supabase/retos.sql).
    Para saber el puesto se suman los resultados de todos sin nombre ni identificador (supabase/retos.sql): solo hay cuántas personas llevan cada total.
    Con «No contar mis visitas» (privacidad.html) tampoco se envía esto. */
 const SMURL='https://ftzufdwvmzffqiccytkz.supabase.co/rest/v1/rpc/',SMK='sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',SMMIN=20; // con menos gente el puesto no dice nada
 const smOn=()=>location.hostname==='acordora.com'&&!(window.Medir&&Medir.apagado);
-const smPts=r=>!r?0:r>5?1:Math.max(2,6-r),smDias=w=>[-2,-1,0,1,2,3,4].map(i=>w*7+i),smTot=w=>smDias(w).reduce((a,n)=>a+smPts(RTR[n]),0);
+const smVal=n=>[2,3,4,5][RTNIV.indexOf(rtNiv(n))],smMax=n=>n>0?smVal(n)*5:0; // lo que vale una quinta parte, y el reto entero
+const smPts=n=>{const r=RTR[n];return !r?0:smVal(n)*(r>5?1:Math.max(2,6-r))},smDias=w=>[-2,-1,0,1,2,3,4].map(i=>w*7+i),smTot=w=>smDias(w).reduce((a,n)=>a+smPts(n),0);
 let smQ=[];try{const q=JSON.parse(localStorage.getItem('og-reto-cola')||'[]');if(Array.isArray(q))smQ=q}catch(e){} // resultados de este dispositivo que faltan por sumar
 const smQs=()=>{try{localStorage.setItem('og-reto-cola',JSON.stringify(smQ))}catch(e){}};
 async function smPide(f,b){const r=await fetch(SMURL+f,{method:'POST',headers:{apikey:SMK,'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});if(!r.ok){const e=new Error('error '+r.status);e.st=r.status;throw e}return r.status===204?null:r.json()}
@@ -4141,7 +4143,7 @@ function smEnvia(){
  if(smB||!smQ.length||!smOn())return smB||Promise.resolve();
  return smB=(async()=>{try{while(smQ.length){
   const n=smQ[0],r=RTR[n],w=rtSem(n);
-  if(r&&n>=rtN()-6)try{await smPide('reto_sumar',{p_reto:n,p_res:Math.min(r,5)-(r===5),p_antes:smDias(w).reduce((a,d)=>a+(smQ.includes(d)?0:smPts(RTR[d])),0)})}catch(e){if(e.st!==400)throw e}
+  if(r&&n>=rtN()-6)try{await smPide('reto_sumar',{p_reto:n,p_res:Math.min(r,5)-(r===5),p_antes:smDias(w).reduce((a,d)=>a+(smQ.includes(d)?0:smPts(d)),0)})}catch(e){if(e.st!==400)throw e}
   smQ=smQ.filter(x=>x!==n);smQs();delete SMD[w];
  }}catch(e){/* sin conexión: se envía la próxima vez */}smB=null})();
 }
@@ -4151,7 +4153,7 @@ async function smLee(w){if(!smOn())return null;await smEnvia();const c=SMD[w];if
 /* puesto: p, el tanto por ciento de los demás que lleva menos puntos; top, nadie lleva más; f, puntos que faltan para la mitad de arriba */
 function smPos(w,d){
  const m=smTot(w),S=d&&d.s||[],T=S.reduce((a,x)=>a+x[1],0);if(!m||T<SMMIN)return null;
- const baj=k=>S.reduce((a,x)=>a+(x[0]<k?x[1]:0),0),yo=S.some(x=>x[0]===m)?1:0,N=T-yo,b=baj(m);let f=0;while(m+f<35&&baj(m+f)<N/2)f++;
+ const baj=k=>S.reduce((a,x)=>a+(x[0]<k?x[1]:0),0),yo=S.some(x=>x[0]===m)?1:0,N=T-yo,b=baj(m);let f=0;while(m+f<115&&baj(m+f)<N/2)f++;
  return{p:Math.floor(100*b/N),top:!S.some(x=>x[0]>m),f};
 }
 const smTit=n=>{const t=rtTipo(n),x=RTTX[t][0];return t==='co'?x:x.split(',')[0]}; // sin «el reto difícil»
@@ -4164,7 +4166,7 @@ function smOpen(){
  SM={w,d:SMD[w]&&SMD[w].d};smRender();smLee(w).then(d=>{if(SM&&SM.w===w&&d&&$('#v-semana').classList.contains('on')){SM.d=d;smRender()}});
 }
 function smRender(){
- const{w,d}=SM,c=smCur(),ya=w<c,D=smDias(w),H=rtN(),t=smTot(w),P=smPos(w,d),mx=D.filter(n=>n>0).length*5,ant=smTot(w-1),J=D.filter(n=>RTR[n]),fal=D.filter(n=>n>0&&n<H&&!RTR[n]).length;
+ const{w,d}=SM,c=smCur(),ya=w<c,D=smDias(w),H=rtN(),t=smTot(w),P=smPos(w,d),mx=D.reduce((a,n)=>a+smMax(n),0),ant=smTot(w-1),J=D.filter(n=>RTR[n]),Fa=D.filter(n=>n>0&&n<H&&!RTR[n]),fal=Fa.length;
  $('#v-semana h2').textContent=ya?'Tu semana':'Tu semana hasta hoy';
  const nav=`<div class="row">${w>0&&smTot(w-1)?`<button data-go="#semana/${w-1}">Semana anterior</button>`:''}${ya?`<button data-go="#semana/${w+1}">Semana siguiente</button>`:''}</div>`;
  let h=`<p class="smf" translate="no">${smFechas(w)}</p>`;
@@ -4175,28 +4177,28 @@ function smRender(){
  if(P)h+=`<span class="smb" aria-hidden="true"><i style="left:calc(11px + (100% - 22px)*${(P.top?100:P.p)/100})"></i></span>`;
  if(P&&!alto)h+=`<p>Vas por delante del ${smPct(P.p)} de los jugadores.</p>${P.f?`<p>${ya?smN(P.f,'Te faltó 1 punto para la mitad de arriba.','Te faltaron # puntos para la mitad de arriba.'):smN(P.f,'Con 1 punto más entras en la mitad de arriba.','Con # puntos más entras en la mitad de arriba.')}</p>`:''}`;
  if(!P&&smOn())h+=`<p>Cuando juegue más gente, aquí verás tu puesto entre todos.</p>`;
- h+=`<ol class="smd">${D.map(n=>{const r=RTR[n],g=rtGana(r),q=g?'y':r?'n':'z';return `<li class="${q}" aria-label="${rtF(n,{weekday:'long'})}: ${g?smPts(r)+' '+tt('puntos'):tt(r?'sin acertar':'sin hacer')}"><small aria-hidden="true">${rtF(n,{weekday:'narrow'})}</small><b aria-hidden="true">${r?smPts(r):''}</b></li>`}).join('')}</ol></div>`;
+ h+=`<ol class="smd">${D.map(n=>{const r=RTR[n],g=rtGana(r),q=g?'y':r?'n':'z';return `<li class="${q}" aria-label="${rtF(n,{weekday:'long'})}: ${g?smPts(n)+' '+tt('puntos'):tt(r?'sin acertar':'sin hacer')}"><small aria-hidden="true">${rtF(n,{weekday:'narrow'})}</small><b aria-hidden="true">${r?smPts(n):''}</b></li>`}).join('')}</ol></div>`;
  const L=[];
  /* el mejor: el que menos gente acertó o, si aún no se sabe, el más difícil con menos intentos */
  const G=J.filter(n=>rtGana(RTR[n])).map(n=>{const x=d&&d.r&&d.r[n],T=x?x.reduce((a,b)=>a+b,0):0;return{n,a:T>=SMMIN?Math.max(1,Math.round(100*(T-x[4])/T)):null,k:RTNIV.indexOf(rtNiv(n))*10-RTR[n]}}).sort((a,b)=>(a.a??101)-(b.a??101)||b.k-a.k)[0];
  if(G)L.push([`Tu mejor reto: <span>${smTit(G.n)}</span>`,G.a!=null&&G.a<70?`Solo lo acertó el ${smPct(G.a)} de los jugadores.`:['A la primera.','En dos intentos.','En tres intentos.','En cuatro intentos.'][Math.min(RTR[G.n],4)-1]]);
  if(ya&&ant&&w>1){const x=t-ant;L.push([x>0?smN(x,'1 punto más que la semana anterior','# puntos más que la semana anterior'):x<0?smN(-x,'1 punto menos que la semana anterior','# puntos menos que la semana anterior'):'Los mismos puntos que la semana anterior','']);}
- if(fal)L.push([smN(fal,'Te faltó 1 día','Te faltaron # días'),`Podías haber sumado hasta ${fal*5} puntos más.`]);
+ if(fal)L.push([smN(fal,'Te faltó 1 día','Te faltaron # días'),`Podías haber sumado hasta ${Fa.reduce((a,n)=>a+smMax(n),0)} puntos más.`]);
  else if(J.length===7)L.push(['Semana completa','Has jugado los siete días.']);
  const rac=rtRacha();if(rac>1)L.push([`${rac} retos seguidos`,RTR[H]?'Vuelve mañana para no perder la racha.':'Juega hoy para no perder la racha.']);
  h+=`<h3>Lo más destacado</h3><ul class="sml">${L.map(([a,b])=>`<li><b>${a}</b>${b?`<small>${b}</small>`:''}</li>`).join('')}</ul>
  <div class="row"><button class="pri" data-sm="share">Compartir mi semana</button>${RTR[H]?'':'<button data-go="#reto">Jugar el reto de hoy</button>'}</div><p class="hint" id="sm-s" role="status"></p>`;
  /* lo que viene: del reto siguiente al domingo; si ya es domingo, la semana que viene */
  const h1=RTR[H]?H+1:H,F=smDias(rtSem(h1)).filter(n=>n>=h1);
- h+=`<h3>Lo que viene</h3><ul class="sml">${F.map(n=>`<li><b>${smTit(n)}</b><small>${rtF(n,{weekday:'long'})} · ${tt(rtNiv(n))}</small></li>`).join('')}</ul>${nav}
- <p class="hint">A la primera, 5 puntos. Después, 4, 3 y 2. Si no sale, 1 por jugar. Solo cuentan los retos hechos en su día.</p>${smOn()?'<p class="hint">Para compararte sumamos tu resultado al de todos, sin tu nombre ni nada que te identifique. <a href="privacidad.html">Privacidad</a></p>':''}`;
+ h+=`<h3>Lo que viene</h3><ul class="sml">${F.map(n=>`<li><b>${smTit(n)}</b><small>${rtF(n,{weekday:'long'})} · ${tt(rtNiv(n))} · ${tt(smMax(n)+' puntos')}</small></li>`).join('')}</ul>${nav}
+ <p class="hint">A la primera, un reto fácil vale 10 puntos; uno medio, 15; uno difícil, 20, y uno muy difícil, 25. Con cada fallo vale menos, y si no sale te llevas algunos por jugar. Solo cuentan los retos hechos en su día.</p>${smOn()?'<p class="hint">Para compararte sumamos tu resultado al de todos, sin tu nombre ni nada que te identifique. <a href="privacidad.html">Privacidad</a></p>':''}`;
  $('#sm').innerHTML=h;smImg=null;smPinta(w,t,mx,P,D).then(b=>{if(SM&&SM.w===w)smImg=b},()=>{});
 }
 /* tarjeta de Inicio: el resumen de la semana pasada, hasta que se abre */
 const smCard=()=>{const w=smCur()-1,t=smTot(w);let v=null;try{v=localStorage.getItem('og-semana')}catch(e){}return !t||v!==null&&+v>=w?'':`<a class="rth" href="#semana/${w}"><span class="rq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>El resumen de tu semana</b><small>${smN(t,'1 punto. Mira cómo has quedado.','# puntos. Mira cómo has quedado.')}</small></span></a>`};
 /* al acabar el reto de hoy: cómo va la semana */
 function smLinea(){
- const w=smCur(),t=smTot(w),pon=P=>{const e=$('#rt-sm');if(e)e.innerHTML=`${smN(t,'Llevas 1 punto esta semana.','Llevas # puntos esta semana.')}${P?P.top?' <span>Nadie lleva más que tú.</span>':P.p>=50?` <span>Vas por delante del ${smPct(P.p)} de los jugadores.</span>`:P.f?` <span>${smN(P.f,'Con 1 punto más entras en la mitad de arriba.','Con # puntos más entras en la mitad de arriba.')}</span>`:'':''} <a href="#semana/${w}">Ver mi semana</a>`};
+ const w=smCur(),t=smTot(w),pon=P=>{const e=$('#rt-sm');if(e)e.innerHTML=`<b>+${smPts(rtN())} puntos</b>${smN(t,'Llevas 1 punto esta semana.','Llevas # puntos esta semana.')}${P?P.top?' <span>Nadie lleva más que tú.</span>':P.p>=50?` <span>Vas por delante del ${smPct(P.p)} de los jugadores.</span>`:P.f?` <span>${smN(P.f,'Con 1 punto más entras en la mitad de arriba.','Con # puntos más entras en la mitad de arriba.')}</span>`:'':''} <a href="#semana/${w}">Ver mi semana</a>`};
  if(!t)return;pon(smPos(w,SMD[w]&&SMD[w].d));smLee(w).then(d=>{if(d&&RT&&RT.n===rtN())pon(smPos(w,d))});
 }
 /* imagen para compartir (1080 x 1350) */
@@ -4213,7 +4215,7 @@ async function smPinta(w,t,mx,P,D){
  const tx=alto?tt('de los jugadores sumó menos puntos que yo.'):P&&P.top?tt('Nadie ha sumado más puntos que yo.'):tt(`puntos de ${mx} posibles`);
  let y=620,l='';g.font=`600 44px ${f}`;for(const p of tx.split(' ')){if(l&&g.measureText(l+' '+p).width>530){T(l,80,y,44,'#fffdf7',600);y+=56;l=p}else l+=(l?' ':'')+p}T(l,80,y,44,'#fffdf7',600);
  if(alto)T(tt(`${t} de ${mx} puntos`),80,y+72,40,'#c3d3cd',600);
- D.forEach((n,i)=>{const r=RTR[n],x=80+i*134,k=rtGana(r);T(rtF(n,{weekday:'narrow'}),x+58,930,34,'#c3d3cd',600,'center');g.beginPath();g.roundRect(x,952,116,116,26);if(k){g.fillStyle='#5fd6a0';g.fill()}else{g.strokeStyle='#ffffff66';g.lineWidth=4;g.stroke()}if(r)T(''+smPts(r),x+58,1030,58,k?'#10201a':'#fffdf7',800,'center')});
+ D.forEach((n,i)=>{const r=RTR[n],x=80+i*134,k=rtGana(r);T(rtF(n,{weekday:'narrow'}),x+58,930,34,'#c3d3cd',600,'center');g.beginPath();g.roundRect(x,952,116,116,26);if(k){g.fillStyle='#5fd6a0';g.fill()}else{g.strokeStyle='#ffffff66';g.lineWidth=4;g.stroke()}if(r)T(''+smPts(n),x+58,1030,58,k?'#10201a':'#fffdf7',800,'center')});
  T(tt('¿Me ganas la semana que viene?'),80,1190,48,'#fffdf7');T('acordora.com',80,1262,42,'#f2cd84',700);
  return new Promise((s,n)=>c.toBlob(b=>b?s(b):n(),'image/png'));
 }
