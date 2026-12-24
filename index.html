@@ -696,6 +696,9 @@ html.trw body{opacity:0}
 .racha .rg{font-size:14px;color:var(--bink2)}.racha .rg b{color:var(--bink)}
 .racha select{background:var(--bpanel);color:var(--bink);border:0;border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;margin-left:4px}
 .racha select option{color:#222;background:#fff}
+.avq{margin:22px 0 4px;padding:16px 18px;border-radius:var(--rad,18px);background:var(--ocard,var(--bpanel));color:var(--bink);text-align:left;max-width:520px;box-sizing:border-box}.avq:empty{display:none}
+.avq h3{margin:0 0 4px!important;font-size:20px!important;color:var(--bink)}.avq p{margin:0 0 12px;color:var(--bink2);font-size:16px}.avq p:last-child{margin:0}.avq label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;font-weight:600;color:var(--bink)}
+.avq select{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--bpanel);color:var(--bink);font:600 16px var(--bfont)}.avq select option{background:var(--card);color:var(--ink)}.avq .row{margin:0}
 .rend{display:flex;align-items:center;gap:8px;font-weight:700;margin:4px 0 14px;color:var(--bink)}
 .bigstars{font-size:46px;letter-spacing:6px;color:var(--hl);line-height:1.1;margin:4px 0}
 .limch{margin:0 0 10px;font-size:17px}.limch b{font-family:var(--hfont);font-size:24px;color:var(--acc)}
@@ -2595,7 +2598,7 @@ function lesShowEnd(st,line,msg,err,det,lbl){
  const conf={};err.forEach(([t,h])=>{const k=t+' → '+h;conf[k]=(conf[k]||0)+1});
  const cl=Object.entries(conf).sort((a,b)=>b[1]-a[1]);
  $('#lst-end').innerHTML=`<div class="band lband"><div class="wrap lend"><p class="eyebrow">${st?'Lección terminada':'Casi'}</p><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${line}</p><p class="lsub2">${msg}</p>${rl}
- <div class="row"><button data-act="go" data-s="${LS.steps.at(-1)}">Repetir</button>${nx?`<button class="pri" data-act="nextles">Siguiente lección</button>`:''}<button data-act="back">Volver a las lecciones</button></div></div></div>
+ <div class="row"><button data-act="go" data-s="${LS.steps.at(-1)}">Repetir</button>${nx?`<button class="pri" data-act="nextles">Siguiente lección</button>`:''}<button data-act="back">Volver a las lecciones</button></div><div class="avq">${avCard()}</div></div></div>
  ${cl.length?`<div class="wrap body"><h3 class="grp">Lo que has confundido</h3><ul class="rows">${cl.map(([k,n])=>{const[t,h]=k.split(' → ');return `<li><div class="rt"><b>${(lbl||'Sonaba %t y te oí %h').replace('%t',t).replace('%h',h)}</b><small>${n>1?n+' veces':'1 vez'}. ${[t,h].map(x=>{const c=ALL7.find(y=>cn(y.r,y.q)===x);return c?x+': '+QI[c.q].feel.toLowerCase():''}).filter(Boolean).join(' ')}</small></div></li>`}).join('')}</ul></div>`:''}${det?`<div class="wrap body">${det}</div>`:''}`;
  showStep('end');
 }
@@ -3995,7 +3998,7 @@ function rtRender(){
  if(!F){$('#rt-r').innerHTML='';return}
  const T=Object.values(RTR),g=T.filter(x=>x<=RTMAX).length,ok=r<=RTMAX;
  $('#rt-r').innerHTML=`<div class="rte"><h3>${ok?(r===1?'¡A la primera!':'¡Lo tienes!'):'Hoy no ha salido'}</h3><p>${ok?'':'Eran '+RT.seq.map(d=>dname(RT.k,d)).join(' – ')+'. '}Retos acertados: ${g} de ${T.length}. Mañana hay otro.</p>
- <div class="row"><button class="pri" data-rt="share">Compartir resultado</button>${avPuede()&&!AV.on?'<button data-rt="av">Recuérdamelo cada día</button>':''}</div><p class="hint" id="rt-s" role="status"></p>
+ <div class="row"><button class="pri" data-rt="share">Compartir resultado</button></div><p class="hint" id="rt-s" role="status"></p><div class="avq">${avCard()}</div>
  <p>Ahora tócalos en tu guitarra:</p><div class="rtd">${[...new Set(RT.seq)].map(d=>`<div><b>${dname(RT.k,d)}</b>${dia(dv(RT.k,d),'Diagrama de '+dname(RT.k,d))}</div>`).join('')}</div></div>`;
 }
 function rtSuena(seq,k,m){ // toca los acordes y va marcando los de la fila k
@@ -4015,7 +4018,6 @@ $('#v-reto').addEventListener('click',async e=>{
  if(a==='share'){const t=rtShare();medir('Reto compartido');
   if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x.name==='AbortError')return}}
   const ok=await copiaEnlace(t);$('#rt-s').textContent=ok?'Copiado. Pégalo donde quieras.':t;return}
- if(a==='av'){b.disabled=true;const ok=await avOn(AV.h);if(ok){b.remove();$('#rt-s').textContent='Te avisaremos a las '+avHora(AV.h)+'. Puedes cambiarlo en Ajustes.'}else{b.disabled=false;$('#rt-s').textContent=avMsg}return}
  if(rtFin())return;
  if(a==='d'){const d=+b.dataset.d;rtT.forEach(clearTimeout);playSeq([dv(RT.k,d)],0);if(RT.c.length<4)RT.c.push(d)}
  else if(a==='del')RT.c.pop();
@@ -4041,7 +4043,7 @@ const avHora=h=>new Intl.DateTimeFormat(LANG,{hour:'numeric',minute:'2-digit'}).
 const avZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 const avHoy=()=>rToday()>=RA.g?dkey(new Date()):null;
 const avPide=async o=>{const r=await fetch(AVU,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined});if(!r.ok)throw new Error('aviso '+r.status)};
-const avReg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sin service worker')),10000))]);
+const avReg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sin service worker')),30000))]);
 async function avOn(h){
  avMsg='';
  if(!avPuede()){avMsg=avIOS()?'En iPhone y iPad, primero instala la app: pulsa Compartir, luego "Añadir a pantalla de inicio", y ábrela desde su icono.':'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari.';return false}
@@ -4077,9 +4079,27 @@ async function avBoot(){
  avHecho();
  try{const s=await(await avReg()).pushManager.getSubscription();if(!s||s.endpoint!==AV.e||AV.z!==avZ()||Date.now()-(AV.t||0)>5*864e5)await avOn(AV.h)}catch(e){}
 }
+const avHoras=()=>Array.from({length:24},(_,h)=>`<option value="${h}"${h===AV.h?' selected':''}>${avHora(h)}</option>`).join('');
+/* Al acabar la primera lección o el primer reto se pregunta si quiere el recordatorio, solo donde se puede activar (en iPhone, con la app instalada).
+   Con la respuesta ya no se vuelve a preguntar: queda en Ajustes */
+let AQ=null; // pregunta contestada en esta pantalla: {w: activando, msg: qué ha pasado}
+const avPreg=()=>{try{return !AV.on&&avPuede()&&Notification.permission!=='denied'&&localStorage.getItem('og-avp')!=='1'}catch(e){return false}};
+function avCard(){
+ if(AQ&&AQ.msg)return `<p role="status">${AQ.msg}</p>`;
+ if(!AQ&&!avPreg())return '';const b=AQ?' disabled':'';
+ return `<h3>¿Te avisamos para practicar?</h3><p>Un aviso al día, solo si aún no has practicado. Puedes quitarlo cuando quieras en Ajustes.</p><label>Hora del aviso <select${b}>${avHoras()}</select></label><div class="row"><button class="pri" data-av="si"${b}>${AQ?'Activando...':'Sí, avísame'}</button><button data-av="no"${b}>No, gracias</button></div>`;
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-av]');if(!b||AQ)return;const pinta=()=>document.querySelectorAll('.avq').forEach(x=>x.innerHTML=avCard());
+ const hecho=()=>{try{localStorage.setItem('og-avp','1')}catch(x){}};
+ if(b.dataset.av==='no'){hecho();pinta();return}
+ AV.h=+b.closest('.avq').querySelector('select').value;const q=AQ={w:1};pinta();
+ const ok=await avOn(AV.h);if(ok||Notification.permission==='denied')hecho(); // si falló la conexión, se volverá a preguntar
+ q.msg=ok?'Te avisaremos a las '+avHora(AV.h)+'. Puedes cambiarlo en Ajustes.':avMsg;avMsg='';if(AQ===q)pinta();
+});
 function avPinta(){
  $('#c-av').setAttribute('aria-checked',!!AV.on);$('#c-avh').hidden=!AV.on;$('#c-avn').textContent=avMsg;
- $('#c-avt').innerHTML=Array.from({length:24},(_,h)=>`<option value="${h}"${h===AV.h?' selected':''}>${avHora(h)}</option>`).join('');
+ $('#c-avt').innerHTML=avHoras();
 }
 $('#c-av').onclick=async e=>{
  e.stopPropagation();if(avBusy)return;avBusy=true;const b=$('#c-av');b.setAttribute('aria-busy','true');
@@ -4166,7 +4186,7 @@ async function despierta(){
  wlP=true;try{const x=await navigator.wakeLock.request('screen');wl=x;x.addEventListener('release',()=>{if(wl===x)wl=null})}catch(e){/* sin permiso o con ahorro de batería: se reintenta */}wlP=false;
 }
 addEventListener('click',()=>{usoT=performance.now();despierta()});setInterval(despierta,1000);
-addEventListener('hashchange',()=>{stopAll();clearHl();clearTimeout(armT);clearTimeout(nextT);route()}); // al cambiar de pantalla se calla lo que sonaba y no queda ningún ejercicio en marcha
+addEventListener('hashchange',()=>{stopAll();clearHl();clearTimeout(armT);clearTimeout(nextT);AQ=null;route()}); // al cambiar de pantalla se calla lo que sonaba y no queda ningún ejercicio en marcha
 lprogReady=true;
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{setTopH();renderLes()},150)});
 STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
