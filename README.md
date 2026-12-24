@@ -16,7 +16,14 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
 ### Reto del día
-- Uno al día, el mismo para todos (sale de la fecha, sin servidor), con cuatro intentos. Lunes, miércoles y viernes, cuatro acordes; martes y sábado, una melodía de cinco notas; jueves, adivinar una canción por sus primeras notas; domingo, el difícil: cinco acordes.
+- Uno al día, el mismo para todos (sale de la fecha, sin servidor), con cuatro intentos y dificultad que sube de lunes a domingo:
+  - Lunes (fácil): la cuerda desafinada o cuatro acordes, por semanas.
+  - Martes (medio): una melodía de cinco notas.
+  - Miércoles (medio): la nota cambiada, una canción conocida con una nota que no es la suya.
+  - Jueves (fácil): adivinar una canción por sus primeras notas.
+  - Viernes (difícil): la canción disfrazada (al revés, con el ánimo cambiado, solo el ritmo o en el espejo).
+  - Sábado (difícil): un acorde con siete caras o una melodía con las siete notas de la escala, por semanas.
+  - Domingo (muy difícil): cinco acordes o seis notas, por semanas.
 - Solo se dice qué está en su sitio, para que haga falta escuchar. Con cada fallo se abre una ayuda: nota a nota, solo el bajo, más lento, comparar con la casa o más notas de la canción.
 - Al acabar: racha, calendario, estadísticas y «Retar a un amigo», que comparte los cuadros de colores y la dirección `reto/`. Esa página tiene imagen propia en 6 idiomas (se genera con `node herramientas/reto.mjs`) y lleva a la app. En Inicio, en Practicar y en https://acordora.com/#reto.
 
@@ -176,5 +183,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Comprobar que el recordatorio llega en un iPhone con la app instalada y en un Android
 - [x] Reto del día mejorado (24 dic): cuatro intentos y solo se dice qué está en su sitio, para que no se pueda ganar sin escuchar; una ayuda de oído con cada fallo; un reto distinto según el día (acordes, melodía, adivinar la canción y uno difícil el domingo); racha, calendario y estadísticas
 - [x] Página propia para compartir el reto (`reto/`, con imagen y texto en los 6 idiomas; se genera con `node herramientas/reto.mjs`)
+- [x] Cinco retos nuevos (la cuerda desafinada, la nota cambiada, la canción disfrazada, un acorde con siete caras y seis notas) y dificultad a la vista, desde el 28 dic
 - [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
 - [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás

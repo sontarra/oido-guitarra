@@ -748,6 +748,9 @@ html.trw body{opacity:0}
 .rtp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.rtp.p5{grid-template-columns:repeat(5,minmax(0,1fr))}.rtp.p7{grid-template-columns:repeat(4,minmax(0,1fr))}.rtp.ca{margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #v-reto .rtp button{min-height:58px;padding:0 4px;font-size:clamp(17px,5vw,20px);font-weight:700;background:var(--ocard,var(--card));color:var(--bink)}
 #v-reto .rtp.ca button{min-height:48px;padding:6px 12px;font-size:15px;font-weight:600;line-height:1.25;text-align:left}#v-reto .rtp button[aria-pressed=true]{outline:3px solid var(--hl);outline-offset:-1px}
+.rtp.dz,.rtp.cu{margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.rtp.cu{grid-template-columns:repeat(2,minmax(0,1fr))}.rtp.fa{margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+#v-reto .rtp.dz button{min-height:48px;padding:6px 12px;font-size:15px;font-weight:600;line-height:1.25;text-align:left}#v-reto .rtp.cu button,#v-reto .rtp.fa button{min-height:48px}#v-reto .rtp.cu button small{display:inline;font-size:15px}.rtf em small{font-size:14px;font-weight:600}
+.rtp button.sue{outline:3px solid var(--hl);outline-offset:2px}#rt-d em{font-style:normal;font-weight:700}#rt-d .rtv{display:inline-block;margin:2px 0;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--bpanel);color:var(--bink);vertical-align:2px}
 #v-reto .rtp button small{display:block;font-size:12px;font-weight:600;color:var(--bink2)}
 #rt-e:empty{display:none}.rts{margin:22px 0 0;padding:14px 16px;border-radius:var(--rad,18px);background:var(--ocard,var(--bpanel));color:var(--bink)}.rts summary{font-size:18px;font-weight:700;cursor:pointer}.rts p{margin:16px 0 6px;font-size:15px;color:var(--bink2)}
 .rtn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}.rtn b{display:block;font-size:24px;line-height:1.2}.rtn small{font-size:13px;color:var(--bink2)}
@@ -3971,7 +3974,8 @@ $('#grl').addEventListener('click',async e=>{
 
 /* ---------- Notación y navegación ---------- */
 /* ---------- Reto del día: uno distinto según el día de la semana, el mismo para todos ----------
-   Sale de la fecha, sin servidor. No cambiar RTK, RTSONG, las reglas de RTQ ni el cálculo de rtDe: cambiaría el reto de hoy a mitad del día y ya no sería igual para todos.
+   Sale de la fecha, sin servidor. No cambiar RTK, RTSONG, las reglas de RTQ ni el cálculo de rtDe: cambiaría el reto de hoy a mitad del día, ya no sería igual para todos y no coincidiría con los vídeos hechos.
+   Desde el 28 dic 2026 (reto 5) hay retos nuevos (rtNew) y la dificultad sube de lunes a domingo.
    Solo se dice qué está en su sitio. Si además se dijera qué va en otro sitio, se podría ganar por eliminación, sin escuchar. */
 const RTMAX=4,RTK=[0,7,2,9,4]; // tonalidades cómodas en guitarra: Do, Sol, Re, La y Mi
 const RTD=['di','ac','me','ac','ca','ac','me']; // de domingo a sábado: ac = cuatro acordes, me = melodía, ca = canción, di = cinco acordes
@@ -3992,15 +3996,48 @@ const RTQ=[
  rtTodas(RTP7,5,s=>rtMe(s)&&(s.includes(5)||s.includes(11)))      // sábado: siete notas posibles
 ];
 const rtN=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,24))/864e5)+1};
-const rtDia=n=>new Date(Date.UTC(2026,11,23+n)).getUTCDay(),rtTipo=n=>RTD[rtDia(n)];
-function rtDe(n){
- const mod=(a,b)=>((a%b)+b)%b,wd=rtDia(n),L=RTQ[wd],w=Math.floor((n+2)/7),t=RTD[wd];
- return{n,t,k:RTK[mod(n*3,5)],seq:L[t==='ca'?mod(w,L.length):mod(w*97+17,L.length)],pool:t==='ca'?RTSONG:t==='me'?(wd===6?RTP7:RTP5):RT6};
+const rtDia=n=>new Date(Date.UTC(2026,11,23+n)).getUTCDay(),rtMod=(a,b)=>((a%b)+b)%b,rtSem=n=>Math.floor((n+2)/7);
+/* tipos: ac cuatro acordes, di cinco acordes, me cinco notas, mx seis notas, ca canción, dz canción disfrazada, fa nota cambiada, cu cuerda desafinada, co acordes con la misma tónica.
+   Lunes, sábado y domingo se alternan dos, por semanas */
+const RTINI=5,RTDN=[['di','mx'],['ac','cu'],['me','me'],['fa','fa'],['ca','ca'],['dz','dz'],['me','co']];
+const rtTipo=n=>n<RTINI?RTD[rtDia(n)]:RTDN[rtDia(n)][rtMod(rtSem(n),2)];
+const RTCO=['maj','min','7','maj7','m7','sus4','dim'],RTSEIS=[0,1,2,3,4,5,6];
+let rtMX=null;const rtSeis=()=>rtMX||(rtMX=rtTodas(RTP7,6,s=>rtMe(s)&&(s.includes(5)||s.includes(11))&&new Set(s).size>3));
+/* disfraces: rev al revés, tri de alegre a triste (o al contrario), rit solo el ritmo, esp en el espejo (lo que subía, baja). Cada uno con canciones que aún se pueden reconocer */
+const RTDZ=['rev','tri','rit','esp'],RTDZS={
+ rev:['estrellita','jingle','himno','martinillo','cumple','auld','santos','clementine'],
+ tri:['jingle','estrellita','himno','amazing','martinillo','clementine','greensleeves','brahms'],
+ rit:['cucaracha','cumple','jingle','drunken','clementine','santos','greensleeves','tannenbaum'],
+ esp:['estrellita','himno','martinillo','cumple','jingle','auclair','auld','augustin']};
+const RTESC=[0,2,4,5,7,9,11];
+const rtTon=S=>kc(S.t||S.bars[0][0]); // tónica y modo de la canción
+const rtMayor=S=>{const k=rtTon(S);return k.q==='min'?(k.r+3)%12:k.r}; // su escala mayor
+/* nota cambiada: dónde se puede cambiar y a qué nota de la escala, para que no cante demasiado */
+function rtCambios(S){const N=S.mel.slice(0,16),o=[],R=rtMayor(S);
+ for(let i=3;i<N.length-1;i++){const g=RTESC.indexOf(rtMod(N[i].m-R,12));if(g<0||N[i].d<.75)continue;
+  for(const u of[1,-1]){const m=N[i].m+(u>0?rtMod(RTESC[(g+1)%7]-RTESC[g],12):-rtMod(RTESC[g]-RTESC[(g+6)%7],12));if(m!==N[i-1].m||N[i-1].m!==N[i+1].m)o.push([i,m])}}
+ return o}
+const rtFaS=w=>RTSONG[rtMod(w*11+1,20)],rtCaS=w=>RTSONG[rtMod(w,20)]; // canciones del miércoles y del jueves
+function rtNew(t,w){
+ if(t==='cu'){const i=Math.floor(w/2);return{seq:[rtMod(i*5+7,12)],pool:Array.from({length:12},(_,j)=>j)}}
+ if(t==='fa'){const id=rtFaS(w),S=sgPrep(SGI[id]),C=rtCambios(S),[i,m]=C[rtMod(w*13+5,C.length)];return{seq:[i],pool:S.mel.slice(0,16).map((_,j)=>j),x:id,m}}
+ if(t==='dz'){const x=RTDZ[rtMod(w-1,4)],ya=[rtFaS(w),rtCaS(w),rtFaS(w+1),rtCaS(w+1)],L=RTDZS[x].filter(id=>!ya.includes(id));return{seq:[L[rtMod(Math.floor((w-1)/4)*3+1,L.length)]],pool:RTSONG,x}}
+ if(t==='co'){const L=rtTodas(RTSEIS,3,s=>new Set(s).size===3&&s.some(d=>d>2));return{seq:L[rtMod(w*97+17,L.length)],pool:RTSEIS}}
+ const L=rtSeis();return{seq:L[rtMod(w*97+17,L.length)],pool:RTP7};
 }
-const RTTX={ac:['Cuatro acordes','Suenan cuatro acordes'],me:['Una melodía','Suenan cinco notas'],ca:['Adivina la canción',''],di:['Cinco acordes, el reto difícil','Suenan cinco acordes']};
-const RTMAN={ac:'Mañana, cuatro acordes.',me:'Mañana, una melodía.',ca:'Mañana, adivina la canción.',di:'Mañana, el reto difícil: cinco acordes.'};
+function rtDe(n){
+ const wd=rtDia(n),L=RTQ[wd],w=rtSem(n),t=rtTipo(n),k=RTK[rtMod(n*3,5)];
+ const r='cu fa dz co mx'.includes(t)?rtNew(t,w):{seq:L[t==='ca'?rtMod(w,L.length):rtMod(w*97+17,L.length)],pool:t==='ca'?RTSONG:t==='me'?(wd===6?RTP7:RTP5):RT6};
+ return{n,t,k,...r,f:t==='mx'?'me':t==='di'?'ac':t,u:r.seq.length===1}; // f: familia, u: se elige una sola respuesta
+}
+const RTTX={ac:['Cuatro acordes','Suenan cuatro acordes'],me:['Una melodía','Suenan cinco notas'],ca:['Adivina la canción',''],di:['Cinco acordes, el reto difícil','Suenan cinco acordes'],mx:['Seis notas, el reto más difícil','Suenan seis notas'],cu:['La cuerda desafinada',''],fa:['La nota cambiada',''],dz:['La canción disfrazada',''],co:['Un acorde, siete caras','']};
+const RTMAN={ac:'Mañana, cuatro acordes.',me:'Mañana, una melodía.',ca:'Mañana, adivina la canción.',di:'Mañana, el reto difícil: cinco acordes.',mx:'Mañana, el más difícil: seis notas.',cu:'Mañana, la cuerda desafinada.',fa:'Mañana, la nota cambiada.',dz:'Mañana, la canción disfrazada.',co:'Mañana, un acorde con siete caras.'};
+const RTDZT={rev:'Una canción famosa, pero tocada al revés: de la última nota a la primera.',tri:'Una canción famosa con el ánimo cambiado: si era alegre, ahora es triste, y al contrario.',rit:'Una canción famosa sin su melodía: solo queda el ritmo.',esp:'Una canción famosa en el espejo: donde la melodía subía, ahora baja.'};
+const RTNIV=['Fácil','Medio','Difícil','Muy difícil'],rtNiv=n=>{const t=rtTipo(n),d=rtDia(n);return RTNIV[{ca:0,cu:0,fa:1,dz:2,co:2,di:3,mx:3}[t]??(t==='ac'?{1:0,3:1,5:2}:{2:1,6:2})[d]]};
 /* ayudas para oír mejor: se abre una con cada fallo */
-const RTAY={ac:[['arp','Nota a nota'],['bajo','Solo el bajo'],['casa','Comparar con la casa']],me:[['len','Más lento'],['esc','Las notas en orden'],['casa','Comparar con la casa']],ca:[]};RTAY.di=RTAY.ac;
+const RTAY={ac:[['arp','Nota a nota'],['bajo','Solo el bajo'],['casa','Comparar con la casa']],me:[['len','Más lento'],['esc','Las notas en orden'],['casa','Comparar con la casa']],ca:[],
+ cu:[['len','Más lento'],['casa','Comparar con la afinada'],['par','De dos en dos']],fa:[['len','Más lento'],['ori','La canción sin cambios'],['mit','Solo la mitad con el cambio']],
+ dz:[['len','Más lento'],['mas','Un trozo más largo'],['ini','Cuatro notas sin disfraz']],co:[['arp','Nota a nota'],['esc','Los siete en orden'],['casa','Comparar con el mayor']]};RTAY.di=RTAY.ac;RTAY.mx=RTAY.me;
 let RTR={};try{RTR=JSON.parse(localStorage.getItem('og-reto')||'{}')||{}}catch(e){} // intentos de cada día (6 = sin acertar)
 let RT=null,rtT=[]; // reto en pantalla: {...rtDe, a: intentos, c: intento a medias}
 const tt=s=>trT(s)||s;
@@ -4017,31 +4054,38 @@ function rtOpen(){
 const rtFin=()=>!!RTR[RT.n]||RT.a.length>=RTMAX||RT.a.some(a=>a.every((d,i)=>d===RT.seq[i]));
 const rtPlayI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const rtBase=()=>52+(RT.k+8)%12; // tónica de las melodías, entre Mi (4ª cuerda) y Do (2ª cuerda)
-const rtNom=d=>RT.t==='ca'?SGI[d].n:RT.t==='me'?sp(RT.k,false,d,[0,2,4,5,7,9,11].indexOf(d)+1):dname(RT.k,d);
+const rtNom=d=>RT.t==='ca'||RT.t==='dz'?SGI[d].n:RT.t==='cu'?`${tt(6-(d>>1)+'ª')} ${nm(OPEN[d>>1]%12)} <small>${d%2?'aguda':'grave'}</small>`:RT.t==='fa'?''+(d+1):RT.t==='co'?cn(RT.k,RTCO[d]):RT.f==='me'?sp(RT.k,false,d,[0,2,4,5,7,9,11].indexOf(d)+1):dname(RT.k,d);
 function rtRender(){
- const F=rtFin(),r=RTR[RT.n],IC={y:'✓',n:'✕'},AL={y:'en su sitio',n:'no va aquí'},ca=RT.t==='ca',L=RT.seq.length,nf=RT.a.length,K=nm(RT.k);
- $('#rt-d').innerHTML=F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]}</b><span>${ca?'Así empieza una canción. Tienes cuatro intentos, y con cada fallo oyes más notas.':RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.t==='me'?'las':'los')+' de oído.'}</span>`;
- const ay=RTAY[RT.t].slice(0,F?9:nf);
+ const F=rtFin(),r=RTR[RT.n],IC={y:'✓',n:'✕'},AL={y:'en su sitio',n:'no va aquí'},ca=RT.u,L=RT.seq.length,nf=RT.a.length,K=nm(RT.k);
+ $('#rt-d').innerHTML=F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]} <small class="rtv">${rtNiv(RT.n)}</small></b><span>${rtQue()||RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.f==='me'?'las':'los')+' de oído.'}</span>`;
+ const ay=RTAY[RT.t].slice(0,F?9:nf);if(F&&RT.t==='dz')ay.push(['ori','La canción sin disfraz']);
  $('#rt-b').innerHTML=`<button class="pri" data-rt="play">${rtPlayI}Escuchar</button>${ay.map(([k,t],i)=>`<button data-rt="ay" data-k="${k}"${!F&&RT.nu&&i===nf-1?' class="nu"':''}>${t}</button>`).join('')}`;
- $('#rt-h').textContent=F?'':ca?`Intento ${nf+1} de ${RTMAX}.`+(nf===3?' Pista: '+SGI[RT.seq[0]].o:''):nf<RTAY[RT.t].length?(nf?'Escucha tu intento y compáralo con el reto.':'Con cada fallo se abre una ayuda para oírlo mejor.'):'';
+ $('#rt-h').textContent=F?'':RT.t==='ca'?`Intento ${nf+1} de ${RTMAX}.`+(nf===3?' Pista: '+SGI[RT.seq[0]].o:''):nf<RTAY[RT.t].length?(nf?(RT.t==='fa'?'':'Escucha tu intento y compáralo con el reto.'):'Con cada fallo se abre una ayuda para oírlo mejor.'):'';
  const rows=F?(nf?RT.a:[RT.seq]):[...RT.a,RT.c,...Array(ca?0:RTMAX-nf-1).fill([])];
  $('#rt-g').innerHTML=rows.map((a,k)=>{const h=F||k<nf,m=h?rtNota(a,RT.seq):[];
-  return `<div class="rtf${ca?' ca':''}" style="--n:${L}" data-f="${k}">${RT.seq.map((_,i)=>a[i]==null?'<span></span>':`<span class="${h?m[i]:'v'}"><em>${rtNom(a[i])}</em>${h?`<i role="img" aria-label="${AL[m[i]]}">${IC[m[i]]}</i>`:''}</span>`).join('')}${a.length===L&&(!ca||h)?`<button data-rt="fila" data-k="${k}" aria-label="Escuchar este intento">${rtPlayI}</button>`:'<b></b>'}</div>`}).join('');
+  return `<div class="rtf${ca?' ca':''}" style="--n:${L}" data-f="${k}">${RT.seq.map((_,i)=>a[i]==null?'<span></span>':`<span class="${h?m[i]:'v'}"><em>${rtNom(a[i])}</em>${h?`<i role="img" aria-label="${AL[m[i]]}">${IC[m[i]]}</i>`:''}</span>`).join('')}${a.length===L&&(!ca||h)&&RT.t!=='fa'?`<button data-rt="fila" data-k="${k}" aria-label="Escuchar este intento">${rtPlayI}</button>`:'<b></b>'}</div>`}).join('');
  $('#rt-l').hidden=!nf||ca;
  const mal=new Set(ca?RT.a.flat():[]);
- const ops=`<div class="rtp ${RT.t}${RT.pool.length===5?' p5':RT.pool.length===7?' p7':''}">${RT.pool.map(d=>`<button data-rt="d" data-d="${d}"${mal.has(d)?' disabled':''}${ca?` aria-pressed="${RT.c[0]===d}"`:''}>${rtNom(d)}${d===0?'<small>casa</small>':''}</button>`).join('')}</div>`,
+ const ops=`<div class="rtp ${RT.t}${RT.pool.length===5?' p5':RT.pool.length===7&&RT.t!=='co'?' p7':''}">${RT.pool.map(d=>`<button data-rt="d" data-d="${d}"${mal.has(d)?' disabled':''}${ca?` aria-pressed="${RT.c[0]===d}"`:''}>${rtNom(d)}${d===0&&(RT.f==='ac'||RT.f==='me')?'<small>casa</small>':''}</button>`).join('')}</div>`,
   okb=`<div class="row rtok"><button class="pri" data-rt="ok"${RT.c.length<L?' disabled':''}>Comprobar</button>${ca?'':`<button data-rt="del"${RT.c.length?'':' disabled'}>Borrar</button>`}</div>`;
  $('#rt-p').innerHTML=F?'':ca?okb+ops:ops+okb; // con veinte canciones, el botón de comprobar va arriba, a la vista
  $('#rt-e').innerHTML=rtStats(F);
  if(!F){$('#rt-r').innerHTML='';return}
- const ok=rtGana(r),sol=ca?'Era '+rtNom(RT.seq[0])+'.':'Eran '+RT.seq.map(rtNom).join(' – ')+'.';
+ const ok=rtGana(r),sol=RT.t==='cu'?`Era esta: <b>${rtNom(RT.seq[0])}</b>.`:RT.t==='fa'?`Era la nota ${RT.seq[0]+1}.`:ca?'Era '+rtNom(RT.seq[0])+'.':'Eran '+RT.seq.map(rtNom).join(' – ')+'.';
  let g='';
- if(ca)g=`<p>¿Te animas a tocarla?</p><div class="row"><button data-go="#cancion/${RT.seq[0]}">Tocar esta canción</button></div>`;
- else if(RT.t==='me')g=`<p>Ahora tócala en tu guitarra:</p>${tabSVG(RT.seq.map(d=>{const m=rtBase()+d;let s=5;while(s>0&&OPEN[s]>m)s--;return[s,m-OPEN[s]]}))}`;
+ if(RT.t==='cu')g=`<p>¿Y la tuya, está afinada?</p><div class="row"><button data-go="#afinar">Afinar mi guitarra</button></div>`;
+ else if(ca)g=`<p>¿Te animas a tocarla?</p><div class="row"><button data-go="#cancion/${RT.t==='fa'?RT.x:RT.seq[0]}">Tocar esta canción</button></div>`;
+ else if(RT.t==='co')g=`<p>Ahora tócalos en tu guitarra:</p><div class="rtd">${RT.seq.map(d=>{const c=cn(RT.k,RTCO[d]);return `<div><b>${c}</b>${dia(voicing(RT.k,RTCO[d]),'Diagrama de '+c)}</div>`}).join('')}</div>`;
+ else if(RT.f==='me')g=`<p>Ahora tócala en tu guitarra:</p>${tabSVG(RT.seq.map(d=>{const m=rtBase()+d;let s=5;while(s>0&&OPEN[s]>m)s--;return[s,m-OPEN[s]]}))}`;
  else g=`<p>Ahora tócalos en tu guitarra:</p><div class="rtd">${[...new Set(RT.seq)].map(d=>`<div><b>${dname(RT.k,d)}</b>${dia(dv(RT.k,d),'Diagrama de '+dname(RT.k,d))}</div>`).join('')}</div>`;
  $('#rt-r').innerHTML=`<div class="rte"><h3>${ok?(r===1?'¡A la primera!':'¡Lo tienes!'):'Hoy no ha salido'}</h3><p>${ok?'':sol+' '}${RTMAN[rtTipo(RT.n+1)]}</p>
  <div class="row"><button class="pri" data-rt="share">Retar a un amigo</button></div><p class="hint" id="rt-s" role="status"></p><div class="avq">${avCard()}</div>${g}${PF.done?'':`<p>¿Quieres sacar cada vez más de oído?</p><div class="row"><button data-go="#inicio">Empezar a aprender gratis</button></div>`}</div>`;
 }
+const rtQue=()=>({ca:'Así empieza una canción. Tienes cuatro intentos, y con cada fallo oyes más notas.',
+ cu:'Suenan las seis cuerdas al aire, de la más gruesa a la más fina. Una está desafinada: ¿cuál, y suena aguda o grave? Tienes cuatro intentos.',
+ fa:`<em>${SGI[RT.x]?.n}</em> suena casi como siempre: una de sus notas está cambiada. ¿Cuál? Tienes cuatro intentos.`,
+ dz:RTDZT[RT.x]+' Tienes cuatro intentos.',
+ co:`Suenan tres acordes de ${nm(RT.k)}. La nota de abajo no cambia, el color sí. Tienes cuatro intentos.`})[RT.t];
 /* racha, calendario de las últimas cinco semanas y en qué intento se acierta */
 function rtStats(F){
  const V=Object.entries(RTR).map(([k,v])=>[+k,v]).filter(([k])=>k>0&&k<=rtN()).sort((a,b)=>a[0]-b[0]);if(!V.length)return '';
@@ -4053,14 +4097,25 @@ function rtStats(F){
  <div class="rtc" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<span>${f(lun+i,{weekday:'narrow'})}</span>`).join('')}</div><ol class="rtc">${Array.from({length:dias},(_,i)=>cel(lun+i)).join('')}</ol>
  <p>Intentos que necesitas para acertar</p><ol class="rtx">${D.map((x,i)=>`<li${rtGana(hr)&&Math.min(hr,4)===i+1?' class="hoy"':''}><span>${i+1}</span><i style="width:${Math.round(8+92*x/top)}%">${x}</i></li>`).join('')}</ol></details>`;
 }
-const rtPara=()=>{rtT.forEach(clearTimeout);rtT=[];document.querySelectorAll('.rtf .sue').forEach(e=>e.classList.remove('sue'))};
+const rtPara=()=>{rtT.forEach(clearTimeout);rtT=[];document.querySelectorAll('#v-reto .sue').forEach(e=>e.classList.remove('sue'))};
 /* toca el reto o un intento, y va marcando los cuadros de la fila k. m: ayuda con la que se oye */
 function rtSuena(seq,k,m){
  rtPara();ac();
+ if(RT.t==='dz'||RT.t==='fa'){rtToca(seq[0],m);return}
+ if(RT.t==='cu'){ // las seis cuerdas, una por una, y luego todas juntas
+  stopAll();const t0=ctx.currentTime+.08,g=m==='len'?1.3:.62,x=i=>OPEN[i]+(i===seq[0]>>1?(seq[0]%2?.5:-.5):0);
+  if(m==='par'){[0,1,2,3,4].forEach(i=>{note(x(i),t0+i*1.7,.7,1.6);note(x(i+1),t0+i*1.7+.04,.7,1.6)});return}
+  if(m==='casa'){OPEN.forEach((o,i)=>{note(o,t0+i*1.9,.6,.8);note(x(i),t0+i*1.9+.85,.8,.95)});return}
+  OPEN.forEach((_,i)=>note(x(i),t0+i*g,.75,g*1.6));if(!m)OPEN.forEach((_,i)=>note(x(i),t0+6*g+.4+i*.03,.6,2.2));return;
+ }
+ if(RT.t==='co'){const v=d=>voicing(RT.k,RTCO[d]);
+  if(m==='esc'){playSeq(RTSEIS.map(v),1.4);return}
+  if(m==='casa'){playSeq(seq.flatMap(d=>[v(0),v(d)]),1.2);rtLuz(k,seq.length,2.4);return}
+  const g=m==='arp'?1.9:1.5;playSeq(seq.map(v),g,m);rtLuz(k,seq.length,g);return}
  if(RT.t==='ca'){ // el principio de la canción
   stopAll();const S=sgPrep(SGI[seq[0]]),N=S.mel.slice(0,rtFin()?RTNOT[3]:RTNOT[Math.min(RT.a.length,3)]),q=60/S.bpm,t0=ctx.currentTime+.08,p0=N[0].p;
   N.forEach(e=>note(e.m,t0+(e.p-p0)*q,.75,e.d*q*1.05));
- }else if(RT.t==='me'){
+ }else if(RT.f==='me'){
   stopAll();const b=rtBase(),g=m==='len'?1.1:.58,t0=ctx.currentTime+.08;
   if(m==='esc'){RT.pool.concat(12).forEach((d,i)=>note(b+d,t0+i*.5,.7,.6));return}
   if(m==='casa'){seq.forEach((d,i)=>{note(b,t0+i*1.7,.5,.6);note(b+d,t0+i*1.7+.65,.8,.95)});rtLuz(k,seq.length,1.7);return}
@@ -4071,11 +4126,23 @@ function rtSuena(seq,k,m){
   const g=m==='arp'?1.9:1.35;playSeq(seq.map(d=>dv(RT.k,d)),g,m);rtLuz(k,seq.length,g);
  }
 }
+/* la canción cambiada o disfrazada. id: en la disfrazada, la canción que se toca (también un intento, con el mismo disfraz) */
+function rtToca(id,m){
+ stopAll();const fa=RT.t==='fa',S=sgPrep(SGI[fa?RT.x:id]),q=60/S.bpm*(m==='len'?1.7:1),t0=ctx.currentTime+.08,x=m==='ori'||m==='ini'?'':RT.x;
+ let N=S.mel.slice(0,m==='ini'?4:fa?16:m==='mas'||m==='ori'?22:14).map((e,i)=>({...e,i}));
+ if(fa){if(m!=='ori')N[RT.seq[0]].m=RT.m;if(m==='mit'){const h=N.length>>1;N=RT.seq[0]<h?N.slice(0,h):N.slice(h)}}
+ else if(x==='rev'){const f=N.at(-1).p+N.at(-1).d;N=N.map(e=>({...e,p:f-e.p-e.d})).reverse()}
+ else if(x==='rit')N.forEach(e=>{e.m=57;e.d=Math.min(e.d,.3)});
+ else if(x==='tri'){const k=rtTon(S),C=k.q==='min'?{3:4,8:9,10:11}:{4:3,9:8};N.forEach(e=>{const g=rtMod(e.m-k.r,12);if(g in C)e.m+=C[g]-g})}
+ else if(x==='esp'){const R=rtMayor(S)+2;N.forEach(e=>e.m=2*R-e.m);const o=Math.round((62-N.reduce((a,e)=>a+e.m,0)/N.length)/12)*12;N.forEach(e=>e.m+=o)}
+ const p0=N[0].p,T=e=>(e.p-p0)*q;N.forEach(e=>note(e.m,t0+T(e),.75,e.d*q*1.05));
+ if(fa){const luz=i=>document.querySelectorAll('.rtp.fa button').forEach(b=>b.classList.toggle('sue',+b.dataset.d===i));N.forEach(e=>rtT.push(setTimeout(luz,60+T(e)*1000,e.i)));rtT.push(setTimeout(luz,60+(T(N.at(-1))+N.at(-1).d*q)*1000,-1))}
+}
 function rtLuz(k,L,g){if(k==null)return;for(let i=0;i<=L;i++)rtT.push(setTimeout(()=>{document.querySelectorAll(`.rtf[data-f="${k}"]>span`).forEach((e,j)=>e.classList.toggle('sue',j===i))},60+i*g*1000))}
 const rtFila=()=>rtFin()?RT.a.length?RT.a.length-1:0:RT.a.length;
 /* el enlace lleva a reto/, una página que solo existe para que WhatsApp y las redes muestren la imagen del reto */
 const rtShare=()=>{const r=RTR[RT.n],E={y:'🟩',n:'⬛'},ok=rtGana(r),A=RT.a.map(a=>rtNota(a,RT.seq).map(x=>E[x]).join(''));
- return `Acordora · ${tt('Reto')} ${RT.n} · ${tt(RTTX[RT.t][0].split(',')[0])}\n${A.length?A.join(RT.t==='ca'?'':'\n')+' ':''}${ok?r:'X'}/${RTMAX} 🎸\n${tt(!ok?'Yo no lo he sacado. ¿Y tú?':r===1?'¿Lo sacas tú también a la primera?':'¿Lo sacas en menos intentos que yo?')}\nhttps://acordora.com/reto/${LANG==='es'||!LANGS.some(l=>l[0]===LANG)?'':LANG+'/'}`};
+ return `Acordora · ${tt('Reto')} ${RT.n} · ${tt(RTTX[RT.t][0].split(',')[0])}\n${A.length?A.join(RT.u?'':'\n')+' ':''}${ok?r:'X'}/${RTMAX} 🎸\n${tt(!ok?'Yo no lo he sacado. ¿Y tú?':r===1?'¿Lo sacas tú también a la primera?':'¿Lo sacas en menos intentos que yo?')}\nhttps://acordora.com/reto/${LANG==='es'||!LANGS.some(l=>l[0]===LANG)?'':LANG+'/'}`};
 $('#v-reto').addEventListener('click',async e=>{
  const b=e.target.closest('[data-rt]');if(!b||!RT)return;const a=b.dataset.rt;
  if(a==='play'){rtSuena(RT.seq,rtFila());return}
@@ -4085,10 +4152,11 @@ $('#v-reto').addEventListener('click',async e=>{
   if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x.name==='AbortError')return}}
   const ok=await copiaEnlace(t);$('#rt-s').textContent=ok?'Copiado. Pégalo donde quieras.':t;return}
  if(rtFin())return;
- const ca=RT.t==='ca',L=RT.seq.length;RT.nu=0;
+ const L=RT.seq.length;RT.nu=0;
  if(a==='d'){
-  if(ca)RT.c=[b.dataset.d];
-  else{const d=+b.dataset.d;rtPara();if(RT.t==='me'){ac();stopAll();note(rtBase()+d,ctx.currentTime+.03,.75,1.2)}else playSeq([dv(RT.k,d)],0);if(RT.c.length<L)RT.c.push(d)}
+  const d=/^\d+$/.test(b.dataset.d)?+b.dataset.d:b.dataset.d;
+  if(RT.u)RT.c=[d];
+  else{rtPara();if(RT.t==='co')playSeq([voicing(RT.k,RTCO[d])],0),RT.c.length<L&&RT.c.push(d);else if(RT.f==='me'){ac();stopAll();note(rtBase()+d,ctx.currentTime+.03,.75,1.2)}else playSeq([dv(RT.k,d)],0);if(RT.t!=='co'&&RT.c.length<L)RT.c.push(d)}
  }else if(a==='del')RT.c.pop();
  else if(a==='ok'&&RT.c.length===L){
   RT.a.push(RT.c);RT.c=[];RT.nu=1;const win=RT.a.at(-1).every((d,i)=>d===RT.seq[i]);
