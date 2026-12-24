@@ -15,6 +15,9 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
+### Reto del día
+- Cada día, una progresión de cuatro acordes para sacar de oído en cinco intentos, la misma para todos (sale de la fecha, sin servidor). De lunes a viernes hay cuatro acordes posibles; el fin de semana, seis. Al acabar se comparte el resultado con cuadros de colores, sin desvelar la solución, y cuenta para la racha. En Inicio, en Practicar y en https://acordora.com/#reto.
+
 ### Escalas
 - 10 escalas: pentatónica menor y mayor, blues, mayor, menor natural, menor armónica, dórica, frigia, lidia y mixolidia.
 - Cada escala en el mástil (17 trastes) en cualquier tónica, con todas sus posiciones, notas o intervalos, y sonido (escala y posición nota a nota).
@@ -47,7 +50,8 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
-- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado» y «Micrófono sin permiso». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
+- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
+- `supabase/avisos.sql` y `supabase/functions/recordatorio/`: recordatorio diario de práctica (Ajustes → Práctica). Cada 10 minutos la base de datos mira a quién le toca y la función envía el aviso; no avisa si ese día ya se ha cumplido el objetivo. Estos dos archivos no se publican al fusionar: hay que aplicarlos en Supabase. En iPhone solo funciona con la app instalada.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
 - `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
@@ -158,9 +162,12 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] App preparada para servirse desde Cloudflare (`wrangler.jsonc` y `.assetsignore`), sin perder el uso sin conexión (23 dic)
 - [x] Si no se puede enviar el código por correo, la app propone entrar con Google (23 dic)
 - [x] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
-- [x] Pasar acordora.com de GitHub Pages a Cloudflare
 - [x] 12 canciones más, todas de dominio público (24 dic): La cucaracha, Clementine, Oh, du lieber Augustin, Drunken Sailor, Au clair de la lune, Amazing Grace, Red River Valley, Auld Lang Syne, Canción de cuna de Brahms, O Tannenbaum, Adeste fideles y Korobéiniki, con acordes, melodía y modos de oído
 - [x] 14 lecciones más para principiantes (24 dic): 9 en Primeros pasos y 5 en Ritmo y cambios
 - [ ] Probar con guitarra las canciones y lecciones nuevas
 - [x] Grábate y compara, en Herramientas (24 dic)
 - [ ] Probar Grábate y compara con guitarra en iPhone y en Android: que se oiga bien y que la descarga funcione
+- [x] Pasar acordora.com de GitHub Pages a Cloudflare (23 dic)
+- [x] Reto del día: cuatro acordes de oído, los mismos para todos, con resultado para compartir (24 dic)
+- [x] Recordatorio diario de práctica con avisos en el móvil y el ordenador (24 dic)
+- [ ] Comprobar que el recordatorio llega en un iPhone con la app instalada y en un Android

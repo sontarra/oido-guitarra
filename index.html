@@ -715,6 +715,38 @@ html.trw body{opacity:0}
 <div class="wrap learn"><div class="units" id="p-lgrid"></div></div>
 </section>
 
+<section class="view" id="v-reto">
+<div class="tband"><div class="wrap">
+<h2 tabindex="-1">Reto del día</h2>
+<p id="rt-d"></p>
+<div class="row"><button class="pri" id="rt-play">Escuchar el reto</button><button id="rt-arp">Nota a nota</button></div>
+<div id="rt-g"></div>
+<p class="rtl" id="rt-l"><span><i class="y">✓</i>en su sitio</span><span><i class="m">↔</i>va en otro sitio</span><span><i class="n">✕</i>sobra</span></p>
+<div id="rt-p"></div>
+<div id="rt-r" aria-live="polite"></div>
+</div></div>
+</section>
+<style>
+#v-reto .wrap{max-width:560px}#v-reto #rt-d{margin:0 0 14px}
+#rt-g{display:grid;gap:8px;margin:20px 0 10px}
+.rtf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px;gap:8px;align-items:center}
+.rtf>span{position:relative;height:50px;border-radius:12px;display:grid;place-items:center;font-size:clamp(16px,4.9vw,19px);font-weight:700;box-sizing:border-box;border:2px dashed color-mix(in srgb,var(--bink) 28%,transparent);color:var(--bink)}
+.rtf>span.v{border-style:solid;border-color:var(--bink2)}
+.rtf>span:is(.y,.m,.n){border:0}.rtf>span.y{background:var(--ok);color:var(--onok,#fff)}.rtf>span.m{background:#e2b04a;color:#1a1405}.rtf>span.n{background:var(--bpanel);color:var(--bink2)}
+.rtf>span i{position:absolute;right:6px;top:3px;font:700 12px/1 var(--bfont)}
+.rtf>span.sue{outline:3px solid var(--hl);outline-offset:2px}
+.rtf button{width:44px;padding:0;border-radius:50%;background:none;box-shadow:none;color:var(--bink)}.rtf button svg{width:22px;height:22px;display:block;margin:auto}
+.rtl{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 18px;font-size:14px;color:var(--bink2)}.rtl i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:6px;font:700 12px/1 var(--bfont)}
+.rtl .y{background:var(--ok);color:var(--onok,#fff)}.rtl .m{background:#e2b04a;color:#1a1405}.rtl .n{background:var(--bpanel)}
+.rtp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#v-reto .rtp.fin{grid-template-columns:repeat(3,minmax(0,1fr))}#v-reto .rtp button{min-height:58px;padding:0 4px;font-size:clamp(17px,5vw,20px);font-weight:700;background:var(--ocard,var(--card));color:var(--bink)}
+#v-reto .rtp button small{display:block;font-size:12px;font-weight:600;color:var(--bink2)}
+.rte h3{margin:18px 0 4px;font-size:26px;color:var(--bink)}.rte p{margin:0 0 12px}
+.rtd{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px;margin:18px 0 4px;--sc:var(--bink);color:var(--bink);text-align:center}.rtd svg{width:100%;max-width:120px}
+#ini-hero .rth{display:flex;align-items:center;gap:14px;max-width:460px;box-sizing:border-box;margin-top:22px;padding:12px 16px;border-radius:var(--rad,18px);background:var(--ocard,var(--bpanel));color:var(--bink);text-decoration:none}
+.rth b,.rth small{display:block}.rth b{font-size:18px}.rth small{font-size:15px;color:var(--bink2);margin-top:2px}.rth .rq{flex:none;display:grid;grid-template-columns:16px 16px;gap:4px}.rth .rq i{width:16px;height:16px;border-radius:5px;background:var(--hl)}.rth .rq i:nth-child(2){opacity:.45}.rth .rq i:nth-child(3){opacity:.7}
+#c-avn{margin:0;padding:0 16px 14px 54px;font-size:14px;color:var(--mut)}#c-avn:empty{display:none}
+</style>
 <section class="view" id="v-inicio">
 <div class="band ihero"><div class="wrap iwrap"><div class="orej"><canvas id="oreja" width="660" height="968" aria-hidden="true"></canvas></div><div id="ini-hero"></div></div><p class="wrap guias"><a href="guias/">Guías de guitarra para leer</a></p></div>
 </section>
@@ -1290,6 +1322,11 @@ html[data-modo=noche] #cfg .del,html[data-modo=noche] #cfg .del>svg{color:#ff9c8
 <label class="cr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>Volumen</b><input type="range" id="c-vol" min="0" max="100"></label>
 <div class="cr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg><b>Notas</b><div class="seg" id="c-lat"><button data-v="1">Do Re Mi</button><button data-v="0">C D E</button></div></div>
 <button class="cr" id="c-left" role="switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 4 11l4 4M4 11h11a5 5 0 0 1 5 5v2"/></svg><b>Soy zurdo<small>Los diagramas se ven al revés</small></b><i class="sw"></i></button>
+</div>
+<h3>Práctica</h3><div class="cc" id="c-prac">
+<button class="cr" id="c-av" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4"/></svg><b>Recordatorio diario<small>Un aviso los días que aún no hayas practicado</small></b><i class="sw"></i></button>
+<label class="cr" id="c-avh" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><b>Hora del aviso</b><select id="c-avt"></select></label>
+<p id="c-avn" role="status"></p>
 </div>
 <h3>Mi progreso</h3><div class="cc">
 <button class="cr go" id="c-perf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><b>Cambiar mi nivel y objetivo</b></button>
@@ -2275,7 +2312,7 @@ const dago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);
 const rToday=()=>RA.d[dkey(new Date())]||0;
 function rStreak(){let n=0,k=rToday()>=RA.g?0:1;while((RA.d[dkey(dago(k))]||0)>=RA.g){n++;k++}return n}
 function rSave(){const lim=dkey(dago(90));for(const k in RA.d)if(k<lim)delete RA.d[k];try{localStorage.setItem('og-racha',JSON.stringify(RA))}catch(e){}}
-function rAdd(){const k=dkey(new Date()),was=(RA.d[k]||0)>=RA.g;RA.d[k]=(RA.d[k]||0)+1;rSave();renderRacha();return !was&&RA.d[k]>=RA.g}
+function rAdd(){const k=dkey(new Date()),was=(RA.d[k]||0)>=RA.g;RA.d[k]=(RA.d[k]||0)+1;rSave();renderRacha();avHecho();return !was&&RA.d[k]>=RA.g}
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>';
 function rachaHTML(){
  const st=rStreak(),t=rToday(),DN=[0,1,2,3,4,5,6].map(i=>{try{return new Intl.DateTimeFormat(LANG,{weekday:'narrow'}).format(new Date(2024,0,7+i))}catch(e){return 'DLMXJVS'[i]}});
@@ -2283,7 +2320,7 @@ function rachaHTML(){
  return `<div class="rf">${FLAME}<span>${st?st+(st===1?' día seguido':' días seguidos'):'Empieza tu racha hoy'}</span></div><div class="rw" aria-label="Últimos 7 días">${wk}</div><label class="rg">Hoy <b>${Math.min(t,RA.g)} de ${RA.g}</b> · objetivo <select class="rgoal" aria-label="Objetivo diario">${[1,2,3,5].map(n=>`<option value="${n}" ${n===RA.g?'selected':''}>${n} ${n===1?'lección':'lecciones'} al día</option>`).join('')}</select></label>`;
 }
 function renderRacha(){const h=rachaHTML();document.querySelectorAll('.racha').forEach(e=>e.innerHTML=h)}
-document.addEventListener('change',e=>{if(e.target.matches('select.rgoal')){RA.g=+e.target.value;rSave();renderRacha()}});
+document.addEventListener('change',e=>{if(e.target.matches('select.rgoal')){RA.g=+e.target.value;rSave();renderRacha();avHecho()}});
 let les=null,lrun=null,lprog={},lprogE={},lprogM={},lesObj=null;
 try{lprog=JSON.parse(localStorage.getItem('og-lec2')||'{}')}catch(e){}
 try{if(localStorage.getItem('og-lec2v')!=='2'){const o=lprog;lprog={};for(const k in o){const i=+k;lprog[i>=LES_NEW.at?i+LES_NEW.n:i]=o[k]}localStorage.setItem('og-lec2',JSON.stringify(lprog));localStorage.setItem('og-lec2v','2')}}catch(e){}
@@ -2880,7 +2917,7 @@ $('#tref').onclick=()=>{const s=tsel>=0?STR[tsel]:null;ac();stopAll();const t=ct
  if(s)note(s.m,t,.7);else STR.forEach((x,i)=>note(x.m,t+i*.7,.6))};
 
 /* ---------- Secciones (Acordes, con ruta #oido · Escalas · Afinador) ---------- */
-const VG={inicio:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador',grabar:'afinador'};
+const VG={inicio:'inicio',reto:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador',grabar:'afinador'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 /* ---------- Pantallas para elegir: pocas opciones en cada una ---------- */
 const dn=C=>C.list.filter((_,i)=>(C.prog[i]||0)>=1).length+' de '+C.list.length;
@@ -2888,7 +2925,7 @@ const dn=C=>C.list.filter((_,i)=>(C.prog[i]||0)>=1).length+' de '+C.list.length;
 const MENU={
  oido:()=>['Acordes',[['aprender','Aprender','Lecciones paso a paso','','libro'],['practicar','Practicar','Con guitarra o solo de oído','','guitarra'],['consultar','Consultar','Cualquier acorde, y cómo sacarlos de oído','','mastil']]],
  aprender:()=>['Aprender',[['primeros-pasos','Primeros pasos','Si empiezas desde cero',dn(CRS.p),'pua'],['lecciones','Lecciones de acordes','De los más fáciles a los más difíciles',dn(CRS.a),'mastil'],['lecciones-ritmo','Ritmo y cambios','Rasgueos y cambios de acorde a tiempo',dn(CRS.m),'metronomo']]],
- practicar:()=>['Practicar',[['tocar','Tocar','Suena un acorde y lo tocas en tu guitarra','','microfono'],['entrena','Entrena','Sin guitarra: escucha y elige','','auriculares'],...(buildRepaso()?[['leccion/x/0','Repaso de tus fallos',weakList().map(kn).join(', '),'','=↻']]:[])]],
+ practicar:()=>['Practicar',[['tocar','Tocar','Suena un acorde y lo tocas en tu guitarra','','microfono'],['entrena','Entrena','Sin guitarra: escucha y elige','','auriculares'],['reto','Reto del día','Cuatro acordes de oído, los mismos para todos','','nota'],...(buildRepaso()?[['leccion/x/0','Repaso de tus fallos',weakList().map(kn).join(', '),'','=↻']]:[])]],
  consultar:()=>['Consultar',[['acordes','Diccionario de acordes','Diagrama y sonido de cualquier acorde','','mastil'],['aprende','Cómo sacar un acorde de oído','El método y cómo suena cada tipo','','auriculares']]],
  tocar:()=>['Tocar',[['tocar/1','Entre 2','Suena uno de dos acordes','','=2'],['tocar/2','Entre 4','Suena uno de cuatro acordes','','=4'],['tocar/3','Tonalidad','Solo sabes la tonalidad','','=♯♭'],['tocar/4','Sin pistas','Cualquier acorde mayor o menor','','=?'],['tocar/0','Detector','Toca lo que quieras y la app te dice qué acorde es','','microfono']]],
  entrena:()=>['Entrena',[['entrena/mm','Mayor o menor','La base de todo','','=M m'],['entrena/tipo','Tipo de acorde','Séptimas, sus, disminuidos y más','','=sus7'],['entrena/grado','Grados','Qué lugar ocupa el acorde en la tonalidad','','=IV'],['entrena/prog','Progresiones','Cuatro acordes seguidos','','=I·V']]],
@@ -2901,7 +2938,7 @@ const MENU={
  afinador:()=>['Herramientas',[['afinar','Afinar','Estándar, Drop D, Open G y más','','clavijero'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'','metronomo'],['grabar','Grábate y compara','Escucha cómo mejoras con el tiempo','','microfono']]]
 };
 /* a dónde vuelve cada pantalla */
-const UP={aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador',grabar:'afinador'};
+const UP={reto:'inicio',aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador',grabar:'afinador'};
 /* dibujo de cada tarjeta: nombre de imagen 3D, "=texto", "~escala" (sus notas en la rueda de 12) o "@canción" (la forma de su melodía) */
 const cov=['#1c6b54','#8a3b2a','#2f5583','#7b5a1e','#6a3560','#37633a'];
 function ocArt(a){
@@ -2926,7 +2963,7 @@ function renderHubs(){
 function crumbs(v,p,menu){
  const u=UP[v],c=$('#crumb');if(!u){c.hidden=true;return}
  let to=u;if(!menu&&MENU[v])to=v==='cancion'?'cancion/'+p:v;
- const n=MENU[to]?MENU[to](p)[0]:to==='afinar'?'Afinar':MENU.cancion(p)[0];
+ const n=MENU[to]?MENU[to](p)[0]:to==='inicio'?'Inicio':to==='afinar'?'Afinar':MENU.cancion(p)[0];
  c.hidden=false;c.innerHTML=`<div class="wrap"><a class="back" href="#${to}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${n}</span></a></div>`;
 }
 
@@ -3614,7 +3651,7 @@ function renderInicio(){
  $('#v-inicio').classList.remove('preg');
  const ord=courseOrder(),main=ord.find(c=>!cdone(CRS[c]))||ord[0],C=CRS[main],i=ccur(C),L=C.list[i],met=rToday()>=RA.g,x=buildRepaso(),op=!!H.querySelector('.rdet[open]');
  H.innerHTML=`<p class="hoy">${met?'¿Una más?':'Hoy toca'}</p><h2>${L.n}</h2><p class="lsub">${CNAME[main]} · lección ${i+1}</p><div class="row"><button class="pri" data-go="#leccion/${main}/${i}">${(C.prog[i]||0)?'Repetir':'Empezar'}</button><button class="txt" data-go="#${C.page}">Ver el curso</button></div>
- ${x?'<button class="txt" data-go="#leccion/x/0">Repaso de tus fallos</button>':''}<details class="rdet"${op?' open':''}><summary>${FLAME}${rStreak()?rStreak()+(rStreak()===1?' día seguido':' días seguidos'):'Empieza tu racha hoy'}</summary><div class="racha"></div></details>${window.Cuenta&&Cuenta.offer()?'<button class="txt" data-act="cuenta">Guardar mi progreso con una cuenta (opcional)</button>':''}`;
+ <a class="rth" href="#reto"><span class="rq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Reto del día</b><small>${rtTxt()}</small></span></a>${x?'<button class="txt" data-go="#leccion/x/0">Repaso de tus fallos</button>':''}<details class="rdet"${op?' open':''}><summary>${FLAME}${rStreak()?rStreak()+(rStreak()===1?' día seguido':' días seguidos'):'Empieza tu racha hoy'}</summary><div class="racha"></div></details>${window.Cuenta&&Cuenta.offer()?'<button class="txt" data-act="cuenta">Guardar mi progreso con una cuenta (opcional)</button>':''}`;
  renderRacha();
 }
 $('#v-inicio').addEventListener('click',e=>{
@@ -3921,10 +3958,140 @@ $('#grl').addEventListener('click',async e=>{
 });
 
 /* ---------- Notación y navegación ---------- */
+/* ---------- Reto del día: cuatro acordes de oído, los mismos para todos ----------
+   Sale de la fecha, sin servidor. No cambiar RTK, RTS ni el cálculo de rtDe: cambiaría el reto de hoy a mitad del día y ya no sería igual para todos. */
+const RTMAX=5,RTK=[0,7,2,9,4]; // tonalidades cómodas en guitarra: Do, Sol, Re, La y Mi
+const rtSeqs=pool=>{const o=[],go=s=>{if(s.length===4){if(new Set(s).size>2)o.push(s);return}for(const d of pool)if(d!==s[s.length-1])go([...s,d])};go([]);return o};
+const RTS=[rtSeqs([0,3,4,5]),rtSeqs([0,1,2,3,4,5]).filter(s=>s.includes(1)||s.includes(2))];
+const rtN=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,24))/864e5)+1};
+function rtDe(n){ // entre semana, cuatro acordes posibles; sábado y domingo, seis
+ const mod=(a,b)=>((a%b)+b)%b,wd=new Date(Date.UTC(2026,11,23+n)).getUTCDay(),fin=wd===0||wd===6,L=RTS[fin?1:0];
+ return{n,k:RTK[mod(n*3,5)],seq:L[mod(n*(fin?367:41)+17,L.length)],pool:fin?[0,1,2,3,4,5]:[0,3,4,5],fin};
+}
+let RTR={};try{RTR=JSON.parse(localStorage.getItem('og-reto')||'{}')||{}}catch(e){}
+let RT=null,rtT=[]; // reto en pantalla: {...rtDe, a: intentos, c: intento a medias}
+const tt=s=>trT(s)||s;
+const rtTxt=()=>{const r=RTR[rtN()];return r?(r>RTMAX?'Hecho. Mañana hay otro.':'Acertado en '+r+' de '+RTMAX+'. Mañana hay otro.'):'Cuatro acordes de oído, los mismos para todos'};
+function rtNota(a,s){ // y = en su sitio, m = en otro, n = no está
+ const o=a.map((d,i)=>d===s[i]?'y':'n'),q=s.filter((d,i)=>a[i]!==d);
+ a.forEach((d,i)=>{if(o[i]==='y')return;const j=q.indexOf(d);if(j>=0){o[i]='m';q.splice(j,1)}});return o;
+}
+function rtOpen(){
+ const n=rtN();
+ if(!RT||RT.n!==n){RT=rtDe(n);RT.a=[];RT.c=[];
+  try{const h=JSON.parse(localStorage.getItem('og-reto-hoy')||'{}');if(h.n===n&&Array.isArray(h.a))RT.a=h.a.filter(x=>Array.isArray(x)&&x.length===4&&x.every(d=>RT.pool.includes(d))).slice(0,RTMAX)}catch(e){}}
+ rtRender();
+}
+const rtFin=()=>!!RTR[RT.n]||RT.a.length>=RTMAX||RT.a.some(a=>a.every((d,i)=>d===RT.seq[i]));
+const rtPlayI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+function rtRender(){
+ const F=rtFin(),r=RTR[RT.n],IC={y:'✓',m:'↔',n:'✕'},AL={y:'en su sitio',m:'va en otro sitio',n:'sobra'};
+ $('#rt-d').textContent=F?'Reto '+RT.n:'Suenan cuatro acordes en '+nm(RT.k)+' mayor. Tienes cinco intentos para sacarlos.';
+ const rows=F?(RT.a.length?RT.a:[RT.seq]):[...RT.a,RT.c,...Array(RTMAX-RT.a.length-1).fill([])];
+ $('#rt-g').innerHTML=rows.map((a,k)=>{const h=F||k<RT.a.length,m=h?rtNota(a,RT.seq):[];
+  return `<div class="rtf" data-f="${k}">${[0,1,2,3].map(i=>a[i]==null?'<span></span>':`<span class="${h?m[i]:'v'}">${dname(RT.k,a[i])}${h?`<i role="img" aria-label="${AL[m[i]]}">${IC[m[i]]}</i>`:''}</span>`).join('')}${a.length===4?`<button data-rt="fila" data-k="${k}" aria-label="Escuchar este intento">${rtPlayI}</button>`:'<b></b>'}</div>`}).join('');
+ $('#rt-l').hidden=!RT.a.length;
+ $('#rt-p').innerHTML=F?'':`<div class="rtp${RT.fin?' fin':''}">${RT.pool.map(d=>`<button data-rt="d" data-d="${d}">${dname(RT.k,d)}${d?'':'<small>casa</small>'}</button>`).join('')}</div><div class="row"><button class="pri" data-rt="ok"${RT.c.length<4?' disabled':''}>Comprobar</button><button data-rt="del"${RT.c.length?'':' disabled'}>Borrar</button></div>`;
+ if(!F){$('#rt-r').innerHTML='';return}
+ const T=Object.values(RTR),g=T.filter(x=>x<=RTMAX).length,ok=r<=RTMAX;
+ $('#rt-r').innerHTML=`<div class="rte"><h3>${ok?(r===1?'¡A la primera!':'¡Lo tienes!'):'Hoy no ha salido'}</h3><p>${ok?'':'Eran '+RT.seq.map(d=>dname(RT.k,d)).join(' – ')+'. '}Retos acertados: ${g} de ${T.length}. Mañana hay otro.</p>
+ <div class="row"><button class="pri" data-rt="share">Compartir resultado</button>${avPuede()&&!AV.on?'<button data-rt="av">Recuérdamelo cada día</button>':''}</div><p class="hint" id="rt-s" role="status"></p>
+ <p>Ahora tócalos en tu guitarra:</p><div class="rtd">${[...new Set(RT.seq)].map(d=>`<div><b>${dname(RT.k,d)}</b>${dia(dv(RT.k,d),'Diagrama de '+dname(RT.k,d))}</div>`).join('')}</div></div>`;
+}
+function rtSuena(seq,k,m){ // toca los acordes y va marcando los de la fila k
+ const gap=m?1.9:1.35;playSeq(seq.map(d=>dv(RT.k,d)),gap,m);rtT.forEach(clearTimeout);rtT=[];
+ document.querySelectorAll('.rtf .sue').forEach(e=>e.classList.remove('sue'));
+ if(k==null)return;
+ for(let i=0;i<=4;i++)rtT.push(setTimeout(()=>{const c=document.querySelectorAll(`.rtf[data-f="${k}"]>span`);c.forEach((e,j)=>e.classList.toggle('sue',j===i))},60+i*gap*1000));
+}
+const rtFila=()=>rtFin()?null:RT.a.length;
+$('#rt-play').onclick=()=>{if(RT)rtSuena(RT.seq,rtFila())};
+$('#rt-arp').onclick=()=>{if(RT)rtSuena(RT.seq,rtFila(),'arp')};
+const rtShare=()=>{const r=RTR[RT.n],E={y:'🟩',m:'🟨',n:'⬛'};
+ return `Acordora · ${tt('Reto')} ${RT.n} · ${r>RTMAX?'X':r}/${RTMAX} 🎸\n${RT.a.length?RT.a.map(a=>rtNota(a,RT.seq).map(x=>E[x]).join('')).join('\n')+'\n':''}https://acordora.com/?utm_source=reto#reto`};
+$('#v-reto').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rt]');if(!b||!RT)return;const a=b.dataset.rt;
+ if(a==='fila'){const k=+b.dataset.k;rtSuena(k<RT.a.length?RT.a[k]:rtFin()?RT.seq:RT.c,k);return}
+ if(a==='share'){const t=rtShare();medir('Reto compartido');
+  if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x.name==='AbortError')return}}
+  const ok=await copiaEnlace(t);$('#rt-s').textContent=ok?'Copiado. Pégalo donde quieras.':t;return}
+ if(a==='av'){b.disabled=true;const ok=await avOn(AV.h);if(ok){b.remove();$('#rt-s').textContent='Te avisaremos a las '+avHora(AV.h)+'. Puedes cambiarlo en Ajustes.'}else{b.disabled=false;$('#rt-s').textContent=avMsg}return}
+ if(rtFin())return;
+ if(a==='d'){const d=+b.dataset.d;rtT.forEach(clearTimeout);playSeq([dv(RT.k,d)],0);if(RT.c.length<4)RT.c.push(d)}
+ else if(a==='del')RT.c.pop();
+ else if(a==='ok'&&RT.c.length===4){
+  RT.a.push(RT.c);RT.c=[];const win=RT.a.at(-1).every((d,i)=>d===RT.seq[i]);
+  try{localStorage.setItem('og-reto-hoy',JSON.stringify({n:RT.n,a:RT.a}))}catch(x){}
+  if(win||RT.a.length>=RTMAX){RTR[RT.n]=win?RT.a.length:RTMAX+1;try{localStorage.setItem('og-reto',JSON.stringify(RTR))}catch(x){}
+   medir('Reto terminado');rAdd();rtRender();if(win)rtSuena(RT.seq,RT.a.length-1);$('#rt-r').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ }
+ const f=a==='d'?`[data-d="${b.dataset.d}"]`:a==='del'&&RT.c.length?'[data-rt=del]':'[data-rt=d]';rtRender();const n=document.querySelector('#rt-p '+f);if(n)n.focus({preventScroll:true});
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const v=location.hash.slice(1);if(v==='reto'&&RT&&RT.n!==rtN())rtOpen();else if(v===''||v==='inicio')renderInicio()}); // a medianoche hay reto nuevo
+
+/* ---------- Recordatorio diario ----------
+   Una web no puede programar avisos por su cuenta: los manda un servidor a la hora elegida (supabase/functions/recordatorio).
+   Allí solo van la dirección de aviso del navegador, la hora, la zona horaria y el último día practicado. En iPhone hace falta la app instalada. */
+const AVU='https://ftzufdwvmzffqiccytkz.supabase.co/functions/v1/recordatorio',AVK='BE8lBAcxOPnCoUqX-ilTjiVIwSmL5Av3VxT6xO01com_HgRupjNVb2QlH_HK61Chvtx22ZmyPOUNxFSCj3A5rPI';
+let AV={on:0,h:19},avMsg='',avBusy=false;try{Object.assign(AV,JSON.parse(localStorage.getItem('og-aviso')||'{}'))}catch(e){}
+const avSave=()=>{try{localStorage.setItem('og-aviso',JSON.stringify(AV))}catch(e){}};
+const avPuede=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const avIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'')||/mac/i.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1;
+const avHora=h=>new Intl.DateTimeFormat(LANG,{hour:'numeric',minute:'2-digit'}).format(new Date(2026,0,1,h));
+const avZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+const avHoy=()=>rToday()>=RA.g?dkey(new Date()):null;
+const avPide=async o=>{const r=await fetch(AVU,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined});if(!r.ok)throw new Error('aviso '+r.status)};
+const avReg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sin service worker')),10000))]);
+async function avOn(h){
+ avMsg='';
+ if(!avPuede()){avMsg=avIOS()?'En iPhone y iPad, primero instala la app: pulsa Compartir, luego "Añadir a pantalla de inicio", y ábrela desde su icono.':'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari.';return false}
+ try{
+  if(await Notification.requestPermission()!=='granted'){avMsg='Los avisos están bloqueados. Actívalos para Acordora en los ajustes del navegador o del móvil.';return false}
+  const g=await avReg(),s=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:AVK}),z=avZ(),d=avHoy();
+  await avPide({a:'on',e:s.endpoint,h,z,d});
+  if(!AV.on)medir('Recordatorio activado');
+  AV={on:1,h,z,e:s.endpoint,d,t:Date.now()};avSave();avTxt();return true;
+ }catch(e){avMsg='No se ha podido activar. Comprueba tu conexión e inténtalo otra vez.';return false}
+}
+async function avOff(){
+ const e=AV.e;AV={on:0,h:AV.h};avSave();avMsg='';
+ try{const s=await(await avReg()).pushManager.getSubscription();if(s)await s.unsubscribe()}catch(x){}
+ if(e)avPide({a:'off',e}).catch(()=>{}); // si no llega, el servidor lo borra al ver que la dirección ya no existe
+}
+/* el texto del aviso se queda en el dispositivo, ya traducido */
+async function avTxt(){
+ if(!AV.on||!('caches' in window))return;
+ const n=rStreak();let ult='';for(let k=0;k<2;k++)if((RA.d[dkey(dago(k))]||0)>=RA.g){ult=dkey(dago(k));break}
+ const a={ult,hecho:tt('Hoy ya has practicado. ¡Bien hecho!'),racha:n===1?tt('Ayer empezaste tu racha. Practica hoy para no perderla.'):tt('Llevas '+n+' días seguidos. Practica hoy para no perder la racha.'),nada:tt('Hoy toca practicar. Con cinco minutos basta.')};
+ try{await(await caches.open('og-aviso')).put('aviso',new Response(JSON.stringify(a),{headers:{'Content-Type':'application/json'}}))}catch(e){}
+}
+/* al cumplir el objetivo de hoy, ya no hace falta el aviso de hoy */
+function avHecho(){
+ if(!AV.on)return;avTxt();const d=avHoy();if(!d||AV.d===d||!AV.e)return;
+ avPide({a:'hecho',e:AV.e,d}).then(()=>{AV.d=d;avSave()}).catch(()=>{});
+}
+/* al abrir la app: si el navegador cambió la dirección o la zona horaria, o han pasado unos días, se vuelve a apuntar */
+async function avBoot(){
+ if(!AV.on)return;
+ if(!avPuede()||Notification.permission!=='granted'){AV={on:0,h:AV.h};avSave();return}
+ avHecho();
+ try{const s=await(await avReg()).pushManager.getSubscription();if(!s||s.endpoint!==AV.e||AV.z!==avZ()||Date.now()-(AV.t||0)>5*864e5)await avOn(AV.h)}catch(e){}
+}
+function avPinta(){
+ $('#c-av').setAttribute('aria-checked',!!AV.on);$('#c-avh').hidden=!AV.on;$('#c-avn').textContent=avMsg;
+ $('#c-avt').innerHTML=Array.from({length:24},(_,h)=>`<option value="${h}"${h===AV.h?' selected':''}>${avHora(h)}</option>`).join('');
+}
+$('#c-av').onclick=async e=>{
+ e.stopPropagation();if(avBusy)return;avBusy=true;const b=$('#c-av');b.setAttribute('aria-busy','true');
+ if(AV.on)await avOff();else await avOn(AV.h);
+ b.removeAttribute('aria-busy');avBusy=false;avPinta();
+};
+$('#c-avt').onchange=async e=>{const h=+e.target.value;if(!await avOn(h))$('#c-avt').value=AV.h;$('#c-avn').textContent=avMsg};
+
 function renderAll(){renderLib();renderLearn();renderT();renderStrs();renderLes();renderTuns();renderEq();if(location.hash.startsWith('#escala/'))renderEsc()}
 function renderCfg(){
  const pr=(id,v)=>document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v))),sw=(id,v)=>$(id).setAttribute('aria-checked',!!v);
- pr('#c-modo',cfgS.modo||'auto');pr('#c-son',cfgS.son);pr('#c-lat',lat?1:0);sw('#c-big',cfgS.big);sw('#c-left',cfgS.left);
+ avPinta();pr('#c-modo',cfgS.modo||'auto');pr('#c-son',cfgS.son);pr('#c-lat',lat?1:0);sw('#c-big',cfgS.big);sw('#c-left',cfgS.left);
  $('#c-lang').value=LANG;$('#c-vol').value=cfgS.vol;volPinta();
 }
 const volPinta=()=>$('#c-vol').style.setProperty('--v',cfgS.vol+'%');
@@ -3957,7 +4124,7 @@ $('#c-share').onclick=async()=>{
 };
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.currentTarget.querySelector('b');if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
- clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
+ clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil','og-reto','og-reto-hoy'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
 };
 let sgKey='';
 function route(){
@@ -3980,7 +4147,7 @@ function route(){
  if(v==='esc-oido'&&ok&&eq.lv!==+p)setEq(+p);
  if(v==='escala'){if(bt&&bt.id!==p)btStop(true),$('#btnow').hidden=true;if(esc.id!==p){esc.id=p;esc.pos=0}renderEsc()}else{btStop();clearHl()}
  if(v==='cancion'&&ok){if(sgKey!==p+p2||!SG){sgKey=p+p2;sgOpen(p,p2)}}else{sgKey='';sgStop();if(sgCur)mmStop()}
- if(lprogReady){if(['lecciones','lecciones-escalas','lecciones-ritmo','primeros-pasos','sacar-de-oido'].includes(v))renderLes();renderHubs();if(v==='inicio')renderInicio()}
+ if(lprogReady){if(['lecciones','lecciones-escalas','lecciones-ritmo','primeros-pasos','sacar-de-oido'].includes(v))renderLes();renderHubs();if(v==='inicio')renderInicio();if(v==='reto')rtOpen()}
  renderMet();setTopH();imGo();
  if(v!=='tocar'&&v!=='leccion'&&mstate!=='off')mstate='idle';
  if(v==='tocar'&&menu&&mstate!=='off')mstate='idle';
@@ -4006,14 +4173,14 @@ STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
 /* Para la cuenta opcional (cuenta.js): volver a leer el progreso guardado y repintar */
 window.OG={reload(){
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
- st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');
+ st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');RTR=rd('og-reto');
  lprog=rd('og-lec2');lprogE=rd('og-lecE');lprogM=rd('og-lecM');lprogO=rd('og-lecO');lprogP=rd('og-lecP');
  const v=(location.hash||'#inicio').slice(1).split('/')[0];
  renderLes();renderStats();renderHubs();renderRacha();
- if(PF.done&&OB&&!OB.re){OB=null;route()}else if(PF.done||v!=='inicio')renderInicio(); // con progreso recuperado, la bienvenida sobra
+ if(PF.done&&OB&&!OB.re){OB=null;route()}else if(PF.done||v!=='inicio')renderInicio();if(v==='reto')rtOpen();avHecho(); // con progreso recuperado, la bienvenida sobra
 }};
 const boot=()=>{applyCfg();renderLv();renderAll();renderModes();idle();setTopH();route()};
-if(LANG==='es'){LA.splice(0,12,...LAN.es);boot()}else{document.documentElement.classList.add('trw');LA.splice(0,12,...(LAN[LANG]||LAN.es));NO.splice(0,12,...(NOL[LANG]||NO0));boot();setLang(LANG).finally(()=>{renderAll();route();document.documentElement.classList.remove('trw')});setTimeout(()=>document.documentElement.classList.remove('trw'),2500)}
+if(LANG==='es'){LA.splice(0,12,...LAN.es);boot();avBoot()}else{document.documentElement.classList.add('trw');LA.splice(0,12,...(LAN[LANG]||LAN.es));NO.splice(0,12,...(NOL[LANG]||NO0));boot();setLang(LANG).finally(()=>{renderAll();route();avBoot();document.documentElement.classList.remove('trw')});setTimeout(()=>document.documentElement.classList.remove('trw'),2500)}
 }
 </script>
 </body>
