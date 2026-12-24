@@ -1,5 +1,5 @@
 /* Acordora: cuenta opcional para guardar el progreso.
-   Sin cuenta no se conecta a ningún sitio y la app funciona igual: el progreso vive en el
+   Sin cuenta la app funciona igual: el progreso vive en el
    dispositivo (localStorage) y la cuenta solo guarda una copia que se combina entre dispositivos.
    La cuenta solo aparece en la app si está activada alguna forma de entrar: google o correo.
    La key es la pública de Supabase (publishable): puede verse, porque los permisos los pone la

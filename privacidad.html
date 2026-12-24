@@ -26,7 +26,7 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 <p class="muted">Última actualización: diciembre de 2026</p>
 
 <h2>Resumen</h2>
-<p>Acordora funciona en tu propio dispositivo. No tienes que crear ninguna cuenta. La app no envía nunca a ningún servidor ni tu voz ni el sonido de tu guitarra. Si no creas una cuenta, tampoco envía tu progreso. Solo si activas el recordatorio diario guardamos lo necesario para avisarte. Contamos las visitas sin cookies y sin saber quién eres.</p>
+<p>Acordora funciona en tu propio dispositivo. No tienes que crear ninguna cuenta. La app no envía nunca a ningún servidor ni tu voz ni el sonido de tu guitarra. Si no creas una cuenta, tampoco envía tu progreso, salvo el resultado de cada reto del día, que sumamos al de todos sin saber de quién es. Solo si activas el recordatorio diario guardamos lo necesario para avisarte. Contamos las visitas sin cookies y sin saber quién eres.</p>
 
 <h2>Micrófono</h2>
 <p>La app usa el micrófono solo cuando tú lo activas, para tocar en las lecciones, los ejercicios y las canciones, y para afinar. El sonido se analiza en el momento, dentro del navegador, para saber qué acorde o qué nota estás tocando. No se graba, no se guarda y no se envía a ningún sitio.</p>
@@ -51,6 +51,10 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 <p>Para poder avisarte con la app cerrada, guardamos la dirección de aviso que nos da tu navegador, la hora que eliges, tu zona horaria, el último día en que practicaste (para no avisarte ese día), el último día en que te avisamos y la última vez que abriste la app. No lo unimos a tu nombre, tu correo ni tu cuenta. El texto del aviso se prepara en tu dispositivo.</p>
 <p>Lo usamos solo para enviarte el aviso, porque tú lo pides al activarlo. Se guarda en Supabase, en la Unión Europea, y el aviso te llega a través del servicio de tu navegador o de tu móvil (Google, Apple, Mozilla o Microsoft). Puedes desactivarlo cuando quieras en Ajustes → "Recordatorio diario" y se borra. Si pasas 60 días sin abrir la app, también se borra.</p>
 
+<h2>Tu puesto en los retos del día</h2>
+<p>Para decirte cómo has quedado cada semana, al acabar el reto del día la app envía en qué intento lo acertaste y los puntos que llevabas esa semana. Con eso sumamos uno al número de personas que llevan esos puntos y al de quienes lo acertaron en ese intento. Solo guardamos esas sumas: ni tu nombre, ni un identificador, ni tu dirección IP, así que no podemos saber qué resultado es tuyo.</p>
+<p>Las sumas se guardan en Supabase, en la Unión Europea. Como cualquier servidor, Supabase recibe tu dirección IP al conectarte y puede quedar un tiempo en sus registros técnicos de seguridad. Lo hacemos por nuestro interés legítimo en que los retos se puedan comparar. Si no quieres participar, usa el botón "No contar mis visitas", más abajo: tampoco enviaremos tus resultados.</p>
+
 <h2 id="visitas">Cómo contamos las visitas</h2>
 <p>Para saber si la app gusta y qué mejorar, usamos Umami, un contador de visitas sin cookies ni publicidad. Nos dice:</p>
 <ul>
@@ -60,14 +64,14 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 </ul>
 <p>No enviamos a Umami tu nombre, tu correo ni tu progreso, y no unimos estos datos con tu cuenta. Umami usa tu dirección IP un momento para calcular la zona y no contar dos veces la misma visita, pero no la guarda en las estadísticas. Puede quedar en sus registros técnicos de seguridad.</p>
 <p>Lo hacemos por nuestro interés legítimo en mejorar la app. Umami Software, Inc., una empresa de Estados Unidos, trata los datos por encargo nuestro, con las cláusulas de protección de datos aprobadas por la Unión Europea. Las estadísticas se guardan en Europa durante 6 meses.</p>
-<p>Si no quieres que contemos tus visitas en este navegador, puedes desactivarlo aquí:</p>
+<p>Si no quieres que contemos tus visitas ni tus resultados en los retos en este navegador, puedes desactivarlo aquí:</p>
 <p><button class="nocontar" type="button">No contar mis visitas</button> <span class="muted nocontar-r" role="status"></span></p>
 
 <h2>Funcionamiento sin conexión</h2>
 <p>Para que la app funcione sin internet, el navegador guarda una copia de sus archivos (la página, las tipografías y los iconos). Esa copia no contiene datos personales.</p>
 
 <h2>Servicios de terceros</h2>
-<p>La app no usa publicidad. Usa Umami para <a href="#visitas">contar las visitas</a>. Si creas una cuenta, usa también Supabase para guardar tu progreso, y Google o Resend según entres con Google o con tu correo. Si activas el recordatorio diario, usa Supabase y el servicio de avisos de tu navegador. Las tipografías están alojadas en la propia web. Los sonidos de guitarra y bajo son grabaciones del banco de sonidos FluidR3 GM, de Frank Wen, que se usan con licencia Creative Commons Reconocimiento 3.0 (CC BY 3.0) y también están alojadas en la propia web. Si esto cambia, lo indicaremos aquí antes de que entre en funcionamiento.</p>
+<p>La app no usa publicidad. Usa Umami para <a href="#visitas">contar las visitas</a> y Supabase para sumar los resultados de los retos. Si creas una cuenta, usa también Supabase para guardar tu progreso, y Google o Resend según entres con Google o con tu correo. Si activas el recordatorio diario, usa Supabase y el servicio de avisos de tu navegador. Las tipografías están alojadas en la propia web. Los sonidos de guitarra y bajo son grabaciones del banco de sonidos FluidR3 GM, de Frank Wen, que se usan con licencia Creative Commons Reconocimiento 3.0 (CC BY 3.0) y también están alojadas en la propia web. Si esto cambia, lo indicaremos aquí antes de que entre en funcionamiento.</p>
 
 <h2 id="contacto">Contacto</h2>
 <p>Responsable de los datos: Antón Cerdeira Vázquez.<br>Contacto: <a href="mailto:acordora.app@gmail.com">acordora.app@gmail.com</a></p>
@@ -78,7 +82,7 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 <p class="muted">Last updated: December 2026. This is a translation of the Spanish version.</p>
 
 <h2>Summary</h2>
-<p>Acordora runs on your own device. You don't have to create an account. The app never sends your voice or the sound of your guitar to any server. If you don't create an account, it doesn't send your progress either. Only if you turn on the daily reminder do we store what we need to notify you. We count visits without cookies and without knowing who you are.</p>
+<p>Acordora runs on your own device. You don't have to create an account. The app never sends your voice or the sound of your guitar to any server. If you don't create an account, it doesn't send your progress either, except the result of each daily challenge, which we add to everyone's without knowing whose it is. Only if you turn on the daily reminder do we store what we need to notify you. We count visits without cookies and without knowing who you are.</p>
 
 <h2>Microphone</h2>
 <p>The app only uses the microphone when you turn it on, to play along in lessons, exercises and songs, and to tune. The sound is analysed on the spot, inside the browser, to work out which chord or note you are playing. It is not recorded, stored or sent anywhere.</p>
@@ -103,6 +107,10 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 <p>To be able to notify you while the app is closed, we store the notification address your browser gives us, the time you choose, your time zone, the last day you practised (so we don't notify you that day), the last day we notified you and the last time you opened the app. We don't link it to your name, your email or your account. The text of the notification is prepared on your device.</p>
 <p>We only use it to send you the reminder, because you ask for it when you turn it on. It is stored with Supabase, in the European Union, and the notification reaches you through your browser's or phone's service (Google, Apple, Mozilla or Microsoft). You can turn it off at any time in Settings → "Daily reminder", and it is deleted. It is also deleted if you go 60 days without opening the app.</p>
 
+<h2>Your place in the daily challenges</h2>
+<p>To tell you how you did each week, when you finish the daily challenge the app sends which try you got it on and the points you already had that week. With that we add one to the number of people who have those points and to the number who got it on that try. We only store those totals, not your name, an identifier or your IP address, so we can't tell which result is yours.</p>
+<p>The totals are stored with Supabase, in the European Union. Like any server, Supabase receives your IP address when you connect, and it may remain for a time in its technical security logs. We do this because of our legitimate interest in letting people compare their challenges. If you don't want to take part, use the "Don't count my visits" button below: we won't send your results either.</p>
+
 <h2>How we count visits</h2>
 <p>To know whether people like the app and what to improve, we use Umami, a visit counter with no cookies or advertising. It tells us:</p>
 <ul>
@@ -112,14 +120,14 @@ header .lk,header .lk:hover{padding:0;background:none;color:inherit;text-decorat
 </ul>
 <p>We don't send Umami your name, your email or your progress, and we don't link this data to your account. Umami uses your IP address briefly to work out the region and to avoid counting the same visit twice, but doesn't keep it in the statistics. It may remain in its technical security logs.</p>
 <p>We do this because of our legitimate interest in improving the app. Umami Software, Inc., a company in the United States, processes the data on our behalf, under the data protection clauses approved by the European Union. The statistics are kept in Europe for 6 months.</p>
-<p>If you don't want us to count your visits in this browser, you can turn it off here:</p>
+<p>If you don't want us to count your visits or your challenge results in this browser, you can turn it off here:</p>
 <p><button class="nocontar" type="button">Don't count my visits</button> <span class="muted nocontar-r" role="status"></span></p>
 
 <h2>Working offline</h2>
 <p>So that the app works without internet, the browser keeps a copy of its files (the page, the fonts and the icons). That copy contains no personal data.</p>
 
 <h2>Third-party services</h2>
-<p>The app has no advertising. It uses Umami to count visits. If you create an account, it also uses Supabase to store your progress, and Google or Resend depending on whether you sign in with Google or with your email. If you turn on the daily reminder, it uses Supabase and your browser's notification service. The fonts are hosted on this website. The guitar and bass sounds are recordings from the FluidR3 GM sound bank, by Frank Wen, used under the Creative Commons Attribution 3.0 licence (CC BY 3.0) and also hosted on this website. If this changes, we will say so here before it takes effect.</p>
+<p>The app has no advertising. It uses Umami to count visits and Supabase to add up challenge results. If you create an account, it also uses Supabase to store your progress, and Google or Resend depending on whether you sign in with Google or with your email. If you turn on the daily reminder, it uses Supabase and your browser's notification service. The fonts are hosted on this website. The guitar and bass sounds are recordings from the FluidR3 GM sound bank, by Frank Wen, used under the Creative Commons Attribution 3.0 licence (CC BY 3.0) and also hosted on this website. If this changes, we will say so here before it takes effect.</p>
 
 <h2>Contact</h2>
 <p>Data controller: Antón Cerdeira Vázquez.<br>Contact: <a href="mailto:acordora.app@gmail.com">acordora.app@gmail.com</a></p>

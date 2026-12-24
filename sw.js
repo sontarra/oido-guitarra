@@ -1,7 +1,7 @@
 /* Acordora: funciona sin conexión.
    La página se pide primero a internet (para recibir siempre la última versión)
    y, si no hay conexión, se usa la copia guardada. */
-const CACHE='og-v27';
+const CACHE='og-v28';
 const FILES=['./','index.html','cuenta.js','medir.js','privacidad.html','fonts.css','manifest.webmanifest','icons/auricorda-192.png','icons/auricorda-512.png','icons/auricorda-favicon.svg','icons/oreja.webp','icons/clavijero-s.webp','icons/metronomo-s.webp','icons/mastil-s.webp','icons/escalera-s.webp','icons/disco-s.webp','icons/guitarra-s.webp','icons/auriculares-s.webp','icons/libro-s.webp','icons/microfono-s.webp','icons/nota-s.webp','icons/pua-s.webp','icons/frente.webp','fonts/plus-jakarta-sans-latin.woff2'];
 /* Cloudflare redirige «privacidad.html» a «privacidad» e «index.html» a «/». El navegador no acepta abrir una copia que venga de una redirección, así que se guarda limpia */
 const limpia=async r=>r.redirected?new Response(await r.blob(),{status:r.status,headers:r.headers}):r;
@@ -19,7 +19,7 @@ const fecha=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n)
 self.addEventListener('push',e=>{e.waitUntil((async()=>{
  let a=null;try{const r=await(await caches.open('og-aviso')).match('aviso');if(r)a=await r.json()}catch(x){}
  const es=(self.navigator.language||'es').startsWith('es');
- const body=!a?(es?'Hoy toca practicar. Con cinco minutos basta.':'Time to practise. Five minutes is enough.'):a.ult===fecha(0)?a.hecho:a.ult===fecha(1)?a.racha:a.nada;
+ const body=!a?(es?'Hoy toca practicar. Con cinco minutos basta.':'Time to practise. Five minutes is enough.'):a.ult===fecha(0)?a.hecho:a.dia===fecha(0)?a.sem:a.ult===fecha(1)?a.racha:a.nada;
  await self.registration.showNotification('Acordora',{body,icon:'icons/auricorda-192.png',badge:'icons/auricorda-monochrome-512.png',tag:'practica'});
 })())});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
