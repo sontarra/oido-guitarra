@@ -31,6 +31,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
+- **Grábate y compara**: grabas lo que tocas (una canción, práctica libre o lo que escribas) y comparas dos grabaciones de fechas distintas, al mismo volumen. Hasta 5 minutos cada una. Se guardan solo en el dispositivo (IndexedDB `acordora`), no en la cuenta, y se pueden descargar.
 
 - **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar, compartir, enviar una opinión y privacidad).
 
@@ -155,5 +156,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar el micrófono dentro de TikTok y en Android
 - [x] App preparada para servirse desde Cloudflare (`wrangler.jsonc` y `.assetsignore`), sin perder el uso sin conexión (23 dic)
 - [x] Si no se puede enviar el código por correo, la app propone entrar con Google (23 dic)
-- [ ] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
-- [ ] Pasar acordora.com de GitHub Pages a Cloudflare
+- [x] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
+- [x] Pasar acordora.com de GitHub Pages a Cloudflare
+- [x] Grábate y compara, en Herramientas (24 dic)
+- [ ] Probar Grábate y compara con guitarra en iPhone y en Android: que se oiga bien y que la descarga funcione

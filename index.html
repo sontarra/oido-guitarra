@@ -579,6 +579,51 @@ html.trw body{opacity:0}
 <li>Para escalas: empieza con una nota por pulso, luego dos (corcheas) y luego cuatro (semicorcheas).</li>
 </ul></details></div>
 </section>
+<style>
+/* ---------- Grábate y compara ---------- */
+.grab{max-width:680px;margin:0 auto}
+.grab h2{font-size:clamp(28px,6vw,40px);color:var(--bink);margin:2px 0 8px}
+.grab label{display:block;font-weight:600;color:var(--bink2);margin:18px 0 6px}
+.grab :is(#grsel,#grtxt),.grc select{font:inherit;font-weight:700;width:100%;min-height:48px;border-radius:12px;padding:0 12px;background:var(--bpanel);color:var(--bink);border:1px solid color-mix(in srgb,var(--bink) 25%,transparent)}
+.grab select option,.grab optgroup,.grc select option{color:#111;background:#fff}
+#grtxt{margin-top:8px}
+.grm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+#grgo{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px}
+#grgo i{width:14px;height:14px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
+#grgo.on i{border-radius:3px}
+#grt{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;color:var(--bink)}
+.grlv{flex:1 1 100%;height:6px;border-radius:3px;background:var(--bpanel);overflow:hidden}.grlv i{display:block;height:100%;width:0;background:var(--acc)}
+#grmsg p{margin:12px 0 0;background:var(--bpanel);border-radius:10px;padding:12px;color:var(--bink)}#grmsg button{margin-top:8px}
+#grl{max-width:712px;padding-bottom:40px}
+#grl h3{font-size:22px;margin:0 0 12px;overflow-wrap:anywhere}#grl h4{margin:26px 0 4px;font-size:16px}
+.grcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.grcs{grid-template-columns:minmax(0,1fr)}}
+.grc{background:var(--card);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.grc label{display:block;font-weight:700}.grc label span{display:block;margin-bottom:6px}
+.grc select{background:var(--bg);color:var(--ink);min-height:44px}
+.grpl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.grw{position:relative;flex:1;height:44px;color:var(--mut)}
+.grw svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;opacity:.45}
+.grw svg+svg{opacity:1;color:var(--acc);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.grw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.grw:focus-within{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.grs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 0}.grs span{color:var(--mut)}
+#grl .ib{width:44px;padding:0;flex:none;display:grid;place-items:center;background:none;box-shadow:none;color:var(--mut)}#grl .ib svg{width:20px;height:20px}
+#grl .ib.sure{width:auto;padding:0 8px;color:var(--bad);font-weight:700;font-size:14px}
+#grl .rows>li{gap:10px;padding:10px 0}#grl .rows+.hint{margin-top:16px}
+</style>
+<section class="view" id="v-grabar">
+<div class="band"><div class="wrap"><div class="grab">
+<h2>Grábate y compara</h2>
+<p class="lsub">Toca lo mismo hoy y dentro de unas semanas, y escucha cuánto has mejorado.</p>
+<label for="grsel">¿Qué vas a tocar?</label>
+<select id="grsel"></select>
+<input id="grtxt" maxlength="60" autocomplete="off" placeholder="Escribe un nombre" aria-label="Escribe un nombre" hidden>
+<div class="grm"><button id="grgo" class="pri"><i aria-hidden="true"></i><span>Grabar</span></button><span id="grt" role="timer" hidden>0:00</span><button id="grno" class="txt" hidden>Descartar</button><div class="grlv" hidden><i></i></div></div>
+<div id="grmsg" role="status"></div>
+</div></div></div>
+<div class="wrap body" id="grl"></div>
+</section>
 <div id="mpill" hidden><span id="mpt"></span><button id="mpstop">Parar</button></div>
 
 
@@ -1303,7 +1348,7 @@ function trT(t,strict){
  const ps=t.split(/(\s+·\s+|(?<=[.!?)])\s+)/);
  return trSeq(ps,/((?<=[:;])\s+)/,strict);
 }
-const trSkip=n=>{for(let e=n.parentNode;e&&e!==document.body;e=e.parentNode){const tg=e.nodeName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='CODE')return true;if(tg==='svg'&&!(e.classList.contains('gsvg')))return true}return false};
+const trSkip=n=>{for(let e=n.parentNode;e&&e!==document.body;e=e.parentNode){const tg=e.nodeName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='CODE'||e.translate===false)return true;if(tg==='svg'&&!(e.classList.contains('gsvg')))return true}return false};
 function trNode(n){
  if(n.nodeType===3){const raw=n.nodeValue,t=raw.trim();if(!t||!/[A-Za-zÀ-ÿ¿¡]/.test(t)||trSkip(n))return;const v=trT(t);if(v!=null&&v!==t)n.nodeValue=raw.replace(t,v);return}
  if(n.nodeType!==1)return;
@@ -2794,7 +2839,7 @@ $('#tref').onclick=()=>{const s=tsel>=0?STR[tsel]:null;ac();stopAll();const t=ct
  if(s)note(s.m,t,.7);else STR.forEach((x,i)=>note(x.m,t+i*.7,.6))};
 
 /* ---------- Secciones (Acordes, con ruta #oido · Escalas · Afinador) ---------- */
-const VG={inicio:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador'};
+const VG={inicio:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador',grabar:'afinador'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 /* ---------- Pantallas para elegir: pocas opciones en cada una ---------- */
 const dn=C=>C.list.filter((_,i)=>(C.prog[i]||0)>=1).length+' de '+C.list.length;
@@ -2812,10 +2857,10 @@ const MENU={
  canciones:()=>['Canciones',[['toca-canciones','Tocar una canción','Con base, con el micro o de oído','','disco'],['sacar-de-oido','Aprender a sacarlas de oído','Un curso corto con ejemplos que suenan',dn(CRS.o),'auriculares']]],
  'toca-canciones':()=>['Elige una canción',[['Para empezar: uno o dos acordes',0],['Con tres acordes',1],['Un paso más',2]].flatMap(([t,l])=>[t,...SONGS.filter(s=>s.lv===l).map(s=>{sgPrep(s);return['cancion/'+s.id,s.n,s.keys.map(kn).join(' · '),sgP[s.id]!=null?starTxt(sgP[s.id]):'','@'+s.id]})])],
  cancion:id=>{const S=sgPrep(SGI[id]);sgTab(S);const st=P=>P[id]!=null?starTxt(P[id]):'',u='cancion/'+id+'/';return[S.n,[[u+'a','Tocar los acordes','Con la base o con el micro',st(sgP),'mastil'],...(S.tab?[[u+'m','Melodía nota a nota','En tablatura, a tu ritmo',st(melP),'nota']]:[]),[u+'s','Sacar los acordes de oído','Escucha y elige el acorde de cada compás',st(saP),'auriculares'],...(S.tab?[[u+'ms','Sacar la melodía de oído','Busca cada nota en el mástil',st(saM),'pua']]:[])]]},
- afinador:()=>['Herramientas',[['afinar','Afinar','Estándar, Drop D, Open G y más','','clavijero'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'','metronomo']]]
+ afinador:()=>['Herramientas',[['afinar','Afinar','Estándar, Drop D, Open G y más','','clavijero'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'','metronomo'],['grabar','Grábate y compara','Escucha cómo mejoras con el tiempo','','microfono']]]
 };
 /* a dónde vuelve cada pantalla */
-const UP={aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador'};
+const UP={aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador',grabar:'afinador'};
 /* dibujo de cada tarjeta: nombre de imagen 3D, "=texto", "~escala" (sus notas en la rueda de 12) o "@canción" (la forma de su melodía) */
 const cov=['#1c6b54','#8a3b2a','#2f5583','#7b5a1e','#6a3560','#37633a'];
 function ocArt(a){
@@ -3658,6 +3703,157 @@ $('#mmeter').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#mtap').onclick=()=>{const n=performance.now();met.taps=met.taps.filter(x=>n-x<2500);met.taps.push(n);
  if(met.taps.length>=2){const d=met.taps.slice(-5),iv=(d[d.length-1]-d[0])/(d.length-1);mSet(60000/iv)}};
 
+/* ---------- Grábate y compara ----------
+   Las grabaciones se quedan en este dispositivo (IndexedDB «acordora»): no van a la cuenta ni a ningún servidor.
+   «tomas» guarda los datos de cada una y «audio» su sonido, para no cargar todo el sonido al pintar la lista.
+   Lo que se toca (p) es '@libre', '@' + id de una canción de la app, o el nombre que escribe la persona. */
+const GB={rec:null,play:null,list:[],p:null,a:0,b:0,pos:{},buf:new Map(),perd:null},GRMAX=300; // segundos por grabación
+let grDBp=null;
+const grDB=()=>grDBp||(grDBp=new Promise((ok,no)=>{
+ const q=indexedDB.open('acordora',1);
+ q.onupgradeneeded=()=>{q.result.createObjectStore('tomas',{keyPath:'id'});q.result.createObjectStore('audio')};
+ q.onsuccess=()=>{const d=q.result;d.onclose=()=>{grDBp=null};d.onversionchange=()=>{d.close();grDBp=null};ok(d)};q.onerror=()=>no(q.error);
+}).catch(e=>{grDBp=null;throw e}));
+async function grTx(m,f){
+ let d=await grDB(),t;try{t=d.transaction(['tomas','audio'],m)}catch(e){grDBp=null;d=await grDB();t=d.transaction(['tomas','audio'],m)} // iPhone puede cerrar la base de datos por su cuenta
+ return new Promise((ok,no)=>{const q=f(t.objectStore('tomas'),t.objectStore('audio'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
+}
+const hx=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const grN=p=>{const n=p==='@libre'?'Práctica libre':p[0]==='@'&&SGI[p.slice(1)]?SGI[p.slice(1)].n:null;return n?trT(n)||n:p};
+const grMin=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const grDe=p=>GB.list.filter(t=>t.p===p); // de la más antigua a la más nueva
+function grFecha(t){
+ const o={day:'numeric',month:'short',year:'numeric'},d=new Date(t.id),k=d.toDateString();
+ if(grDe(t.p).some(x=>x!==t&&new Date(x.id).toDateString()===k))Object.assign(o,{hour:'numeric',minute:'2-digit'});
+ return d.toLocaleString(LANG,o);
+}
+const grDi=h=>{$('#grmsg').innerHTML=h?`<p>${h}</p>`:''};
+
+/* Grabar */
+const grTipo=()=>(navigator.vendor||'').startsWith('Apple')?['audio/mp4']:['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4']; // en iPhone y Mac, un formato que abran otras apps
+async function grGo(){
+ if(GB.rec){grFin();return}
+ grPara();stopAll();grDi('');
+ if(!window.MediaRecorder){grDi('Este navegador no puede grabar. Actualízalo o prueba con otro.');return}
+ let p=$('#grsel').value;if(p==='+'){p=$('#grtxt').value.trim().replace(/^@+/,'');if(!p){grDi('Escribe un nombre');$('#grtxt').focus();return}}
+ const ya=!!mic,ok=await pideMic();
+ if(!ok){if(ok===false)$('#grmsg').innerHTML=micHelp();return}
+ if(GB.rec)return;
+ const R={p,ya,ch:[],t:performance.now(),lv:0};
+ try{
+  const f=grTipo().find(x=>MediaRecorder.isTypeSupported(x));R.r=new MediaRecorder(mic,{...(f?{mimeType:f}:{}),audioBitsPerSecond:128000});
+  R.r.ondataavailable=e=>{if(e.data.size)R.ch.push(e.data)};R.r.onstop=()=>grGuarda(R);R.r.start();
+ }catch(e){grSuelta(R);grDi('Este navegador no puede grabar. Actualízalo o prueba con otro.');return}
+ GB.rec=R;R.iv=setInterval(()=>{
+  const s=(performance.now()-R.t)/1000;$('#grt').textContent=grMin(Math.floor(s));if(s>=GRMAX){grFin();return}
+  let q=0;for(const x of td)q+=x*x;R.lv=Math.max(Math.sqrt(q/td.length),R.lv*.8);$('.grlv i').style.width=Math.min(100,Math.sqrt(R.lv)*220)+'%';
+ },100);
+ grBotones();despierta();
+}
+const grSuelta=R=>{if(!R.ya&&mic){mic.getTracks().forEach(t=>t.stop());micOff()}}; // si el micrófono se abrió solo para grabar, se cierra
+function grFin(no){const R=GB.rec;if(!R)return;R.no=no;R.s=(performance.now()-R.t)/1000;if(R.r.state!=='inactive')R.r.stop()}
+function grBotones(){
+ const on=!!GB.rec;$('#grgo').classList.toggle('on',on);$('#grgo span').textContent=on?'Parar y guardar':'Grabar';
+ for(const q of['#grt','#grno','.grlv'])$(q).hidden=!on;$('#grt').textContent='0:00';$('#grsel').disabled=$('#grtxt').disabled=on;
+}
+async function grGuarda(R){ // también llega aquí si el sistema corta el micrófono: se guarda lo grabado
+ clearInterval(R.iv);const s=R.s||(performance.now()-R.t)/1000;GB.rec=null;grBotones();grSuelta(R);if(R.no)return;
+ const tp=R.r.mimeType||(R.ch[0]||{}).type||'audio/webm',b=await new Blob(R.ch).arrayBuffer();
+ if(s<1||!b.byteLength){grDi('Ha sido muy corta y no se ha guardado.');return}
+ const T={id:Date.now(),p:R.p,d:s,tp};
+ try{const w=grMide(await grDec(b));Object.assign(T,w)}catch(e){/* sin medidas se guarda igual */}
+ try{await grTx('readwrite',(t,a)=>{t.put(T);a.put(b,T.id)})}
+ catch(e){GB.perd={T,b};$('#grmsg').innerHTML='<p>No se ha podido guardar en este dispositivo. Puede que no quede espacio. Descárgala para no perderla.</p><button data-gperd>Descargar</button>';return}
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // pide al navegador que no la borre si falta espacio
+ GB.p=T.p;GB.a=GB.b=0;grDi(T.bajo?'Guardada, pero casi no se oye. Acerca el dispositivo a la guitarra.':'Guardada.');await grLee();
+}
+/* decodeAudioData se queda con los datos que recibe: se le da una copia */
+const grDec=b=>{ac();return new Promise((ok,no)=>{const q=ctx.decodeAudioData(b.slice(0),ok,no);if(q&&q.catch)q.catch(no)})};
+/* Dónde empieza a sonar, cuánto subir el volumen (para comparar dos grabaciones al mismo nivel) y la forma de onda */
+function grMide(B){
+ const x=B.getChannelData(0),n=Math.max(1,Math.floor(B.sampleRate*.05)),v=[];
+ for(let i=0;i+n<=x.length;i+=n){let q=0;for(let j=i;j<i+n;j++)q+=x[j]*x[j];v.push(Math.sqrt(q/n))}
+ const o=[...v].sort((a,b)=>a-b),ref=o[Math.floor(o.length*.9)]||0,k=v.findIndex(y=>y>ref*.25),s0=Math.max(0,k*.05-.25),d=B.duration-s0;
+ const N=60,i0=Math.floor(s0/.05),w=Array.from({length:N},(_,i)=>{const a=i0+Math.floor(i*(v.length-i0)/N),b=Math.max(a+1,i0+Math.floor((i+1)*(v.length-i0)/N));return Math.max(0,...v.slice(a,b))}),mx=Math.max(...w)||1;
+ return{s0,d,g:Math.max(.3,Math.min(25,.12/(ref||1))),w:w.map(y=>Math.round(y/mx*100)),bajo:ref<.0008};
+}
+
+/* Escuchar */
+async function grToca(id,luego){
+ grPara();stopAll();ac();const P=GB.play={id,luego},T=GB.list.find(t=>t.id===id);grPinta();
+ let B=GB.buf.get(id);
+ try{
+  if(!B){B=await grDec(await grTx('readonly',(t,a)=>a.get(id)));GB.buf.set(id,B);if(GB.buf.size>2)GB.buf.delete(GB.buf.keys().next().value)} // solo las dos últimas en memoria
+  if(ctx.state!=='running')await ctx.resume();
+ }catch(e){if(GB.play===P){GB.play=null;grPinta();grDi('No se puede reproducir esta grabación.')}return}
+ if(GB.play!==P)return;
+ const g=ctx.createGain(),s0=T.s0||0,at=Math.min(GB.pos[id]||0,Math.max(0,T.d-.1));g.gain.value=(T.g||1)*cfgS.vol/70;
+ P.s=ctx.createBufferSource();P.s.buffer=B;P.s.connect(g).connect(outL);P.t=ctx.currentTime-at;P.s.start(0,s0+at);
+ P.s.onended=()=>{if(GB.play!==P)return;GB.play=null;GB.pos[id]=0;grPinta();if(luego)grToca(luego)};
+ const f=()=>{if(GB.play!==P)return;GB.pos[id]=Math.min(T.d,ctx.currentTime-P.t);grPinta();P.raf=requestAnimationFrame(f)};f();
+}
+function grPara(){const P=GB.play;if(!P)return;GB.play=null;cancelAnimationFrame(P.raf);if(P.s)try{P.s.stop()}catch(e){}grPinta()}
+const GRI={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+ baja:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',
+ borra:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>'};
+function grPinta(){
+ document.querySelectorAll('#grl [data-gp]').forEach(b=>{const on=!!GB.play&&GB.play.id===+b.dataset.gp;if(b.on===on)return;b.on=on;b.innerHTML=on?GRI.stop:GRI.play;b.setAttribute('aria-label',on?'Parar':'Escuchar')});
+ document.querySelectorAll('#grl .grw').forEach(w=>{const i=w.lastChild,v=(GB.pos[i.dataset.gs]||0)/i.max*100;w.style.setProperty('--p',v+'%');if(document.activeElement!==i||GB.play)i.value=GB.pos[i.dataset.gs]||0});
+}
+function grOnda(t){
+ const w=t.w||Array(60).fill(30),s=`<svg viewBox="0 0 ${w.length*4} 100" preserveAspectRatio="none" aria-hidden="true">${w.map((v,i)=>{const h=Math.max(4,v*.96);return `<rect x="${i*4+.6}" y="${50-h/2}" width="2.8" height="${h}"/>`}).join('')}</svg>`;
+ return `<div class="grpl"><button class="playb" data-gp="${t.id}"></button><div class="grw">${s+s}<input type="range" min="0" max="${t.d.toFixed(2)}" step="0.1" value="0" data-gs="${t.id}" aria-label="Posición"></div></div>`;
+}
+
+/* Pantalla */
+async function grLee(){
+ try{GB.list=(await grTx('readonly',t=>t.getAll())).sort((x,y)=>x.id-y.id)}catch(e){GB.list=[];grDi('Este navegador no deja guardar grabaciones. En modo privado no funcionan.')}
+ if(location.hash.startsWith('#grabar'))grVe();
+}
+function grAbre(){grBotones();grLee()}
+function grSal(){grPara();GB.buf.clear();if(GB.rec)grFin()} // al salir de la pantalla se guarda lo grabado
+function grVe(){
+ const hechas=[...new Set([...GB.list].reverse().map(t=>t.p))];if(GB.p==null)GB.p=hechas[0]||'@libre';
+ const op=p=>`<option value="${hx(p)}" translate="no"${p===GB.p?' selected':''}>${hx(grN(p))}${hechas.includes(p)?' ('+grDe(p).length+')':''}</option>`,gt=(t,h)=>h?`<optgroup label="${trT(t)||t}">${h}</optgroup>`:'';
+ $('#grsel').innerHTML=(hechas.includes('@libre')?'':op('@libre'))+gt('Ya grabado',hechas.map(op).join(''))+gt('Canciones de la app',SONGS.map(s=>'@'+s.id).filter(p=>!hechas.includes(p)).map(op).join(''))+`<option value="+"${GB.p==='+'?' selected':''}>Otra cosa…</option>`;
+ $('#grtxt').hidden=GB.p!=='+';
+ const L=grDe(GB.p),el=$('#grl');if(!L.length){el.innerHTML=GB.list.length?'':grNota();return}
+ if(!L.some(t=>t.id===GB.a))GB.a=L[0].id;if(!L.some(t=>t.id===GB.b))GB.b=L.at(-1).id;
+ let h=`<h3 translate="no">${hx(grN(GB.p))}</h3>`;
+ if(L.length>1){
+  const A=L.find(t=>t.id===GB.a),B=L.find(t=>t.id===GB.b),dd=x=>Math.round(new Date(x.id).setHours(12,0,0,0)/864e5),n=Math.abs(dd(B)-dd(A));
+  h+=`<div class="grcs">${[['a','Antes',A],['b','Ahora',B]].map(([k,n,t])=>`<div class="grc"><label><span>${n}</span><select data-gc="${k}">${L.map(x=>`<option value="${x.id}" translate="no"${x===t?' selected':''}>${grFecha(x)}</option>`).join('')}</select></label>${grOnda(t)}</div>`).join('')}</div>
+  <div class="grs"><button class="pri" data-gab>Escuchar una tras otra</button>${n?`<span>${n===1?'1 día entre las dos':n+' días entre las dos'}</span>`:''}</div><h4>Todas las grabaciones</h4>`;
+ }
+ h+=`<ul class="rows">${[...L].reverse().map(t=>`<li><button class="playb" data-gp="${t.id}"></button><div class="rt"><b translate="no">${grFecha(t)}</b><small translate="no">${grMin(t.d)}</small></div><button class="ib" data-gd="${t.id}" aria-label="Descargar" title="Descargar">${GRI.baja}</button><button class="ib" data-gx="${t.id}" aria-label="Borrar" title="Borrar">${GRI.borra}</button></li>`).join('')}</ul>`;
+ if(L.length===1)h+='<p class="hint">Vuelve a grabarlo dentro de unas semanas y aquí podrás comparar.</p>';
+ el.innerHTML=h+grNota();grPinta();
+}
+/* Safari borra lo guardado por una web tras siete días de uso sin abrirla, salvo si está instalada */
+const grNota=()=>'<p class="hint">Las grabaciones se guardan solo en este dispositivo. Descarga las que no quieras perder.</p>'+((navigator.vendor||'').startsWith('Apple')&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches?'<p class="hint">El navegador puede borrarlas si pasas una semana sin abrir Acordora. Para evitarlo, instala la app y graba desde ella.</p>':'');
+async function grBaja(T,b){
+ const d=new Date(T.id),z=x=>String(x).padStart(2,'0'),n=(grN(T.p).replace(/[\\/:*?"<>|.¿¡]+/g,'').trim()||'Acordora')+` ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}.${z(d.getMinutes())}`,tp=T.tp.split(';')[0],f=new File([b],n+(/mp4/.test(tp)?'.m4a':/ogg/.test(tp)?'.ogg':'.webm'),{type:tp});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}
+$('#grgo').onclick=grGo;
+$('#grno').onclick=()=>grFin(true);
+$('#grsel').onchange=e=>{grPara();grDi('');GB.p=e.target.value;GB.a=GB.b=0;grVe();if(GB.p==='+')$('#grtxt').focus()};
+$('#grtxt').onkeydown=e=>{if(e.key==='Enter'&&!GB.rec)grGo()};
+$('#grmsg').addEventListener('click',e=>{if(e.target.closest('[data-gperd]')&&GB.perd)grBaja(GB.perd.T,GB.perd.b)});
+$('#grl').addEventListener('change',e=>{const k=e.target.dataset.gc;if(!k)return;grPara();GB[k]=+e.target.value;grVe()});
+$('#grl').addEventListener('input',e=>{const id=+e.target.dataset.gs;if(!id)return;GB.pos[id]=+e.target.value;if(GB.play&&GB.play.id===id)grToca(id,GB.play.luego);else grPinta()});
+$('#grl').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||GB.rec)return;const d=b.dataset;
+ if(d.gp){const id=+d.gp;if(GB.play&&GB.play.id===id)grPara();else{if(GB.pos[id]>=(GB.list.find(t=>t.id===id).d-.2))GB.pos[id]=0;grToca(id)}}
+ else if('gab' in d){GB.pos[GB.a]=GB.pos[GB.b]=0;grToca(GB.a,GB.b!==GB.a?GB.b:0)}
+ else if(d.gd){const T=GB.list.find(t=>t.id===+d.gd);try{grBaja(T,await grTx('readonly',(t,a)=>a.get(T.id)))}catch(x){grDi('No se puede reproducir esta grabación.')}}
+ else if(d.gx){
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='¿Borrar?';b.setAttribute('aria-label','¿Borrar?');setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=GRI.borra;b.setAttribute('aria-label','Borrar')}},4000);return}
+  const id=+d.gx;grPara();GB.buf.delete(id);try{await grTx('readwrite',(t,a)=>{t.delete(id);a.delete(id)})}catch(x){}grDi('');grLee();
+ }
+});
+
 /* ---------- Notación y navegación ---------- */
 function renderAll(){renderLib();renderLearn();renderT();renderStrs();renderLes();renderTuns();renderEq();if(location.hash.startsWith('#escala/'))renderEsc()}
 function renderCfg(){
@@ -3722,13 +3918,14 @@ function route(){
  renderMet();setTopH();imGo();
  if(v!=='tocar'&&v!=='leccion'&&mstate!=='off')mstate='idle';
  if(v==='tocar'&&menu&&mstate!=='off')mstate='idle';
+ if(v==='grabar')grAbre();else grSal();
  if(v==='afinar'){if(mic)$('#tunego').hidden=true;tuneStart()}else tuneStop();
 }
 const setTopH=()=>{const s=document.documentElement.style;s.setProperty('--toph',($('.top').offsetHeight||0)+'px');s.setProperty('--crh',$('#crumb').offsetHeight+'px')};
 /* Pantalla encendida mientras suena una base, una canción o el metrónomo, o mientras el micrófono escucha (hasta 5 minutos sin tocar nada).
    El sistema suelta el bloqueo al salir de la app: se vuelve a pedir al regresar. */
 let wl=null,wlP=false;
-const enUso=()=>!!(bt||SG||met.on||RY.on)||!!mic&&performance.now()-usoT<3e5&&(!!tuRaf||!!SP.raf||$('#v-tocar').classList.contains('on')||LS.c!=null&&LS.step==='c');
+const enUso=()=>!!(bt||SG||met.on||RY.on||GB.rec||GB.play)||!!mic&&performance.now()-usoT<3e5&&(!!tuRaf||!!SP.raf||$('#v-tocar').classList.contains('on')||LS.c!=null&&LS.step==='c');
 async function despierta(){
  if(!('wakeLock' in navigator)||wlP||document.hidden)return;
  if(!enUso()){if(wl){const x=wl;wl=null;x.release().catch(()=>{})}return}
