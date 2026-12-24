@@ -8,11 +8,15 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 ### Acordes
 - **Diccionario de acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
+- **Primeros pasos**: 18 lecciones en 4 unidades para empezar desde cero (la guitarra, leer y tocar, primeros acordes y primeras canciones).
 - **Lecciones de acordes**: 42 lecciones en 8 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, antes de la cejilla, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
-- **Lecciones de ritmo y cambios**: 16 lecciones en 3 unidades (rasgueo, cambios de acorde, progresiones de canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
+- **Lecciones de ritmo y cambios**: 21 lecciones en 4 unidades (rasgueo, cambios de acorde, progresiones de canciones y cambios para tus canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
 - **Repaso de fallos**: la app guarda los acordes que fallas en las lecciones y prepara una lección de repaso con ellos (aparece en Lecciones de acordes). Cada acierto en el repaso los va quitando.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
+
+### Reto del día
+- Cada día, una progresión de cuatro acordes para sacar de oído en cinco intentos, la misma para todos (sale de la fecha, sin servidor). De lunes a viernes hay cuatro acordes posibles; el fin de semana, seis. Al acabar se comparte el resultado con cuadros de colores, sin desvelar la solución, y cuenta para la racha. En Inicio, en Practicar y en https://acordora.com/#reto.
 
 ### Escalas
 - 10 escalas: pentatónica menor y mayor, blues, mayor, menor natural, menor armónica, dórica, frigia, lidia y mixolidia.
@@ -22,15 +26,16 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Adivina la escala**: ejercicio de oído en 4 niveles.
 
 ### Canciones
-- 12 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
+- 24 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
 - **Sácala de oído**: en cada canción se pueden ocultar los acordes y elegir el de cada compás escuchando; al comprobar, marca aciertos y fallos.
-- **Melodía nota a nota**: en 9 de las 12 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
+- **Melodía nota a nota**: en 21 de las 24 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
 - **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
 ### Herramientas
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
+- **Grábate y compara**: grabas lo que tocas (una canción, práctica libre o lo que escribas) y comparas dos grabaciones de fechas distintas, al mismo volumen. Hasta 5 minutos cada una. Se guardan solo en el dispositivo (IndexedDB `acordora`), no en la cuenta, y se pueden descargar.
 
 - **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar, compartir, enviar una opinión y privacidad).
 
@@ -45,7 +50,8 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
-- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado» y «Micrófono sin permiso». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
+- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
+- `supabase/avisos.sql` y `supabase/functions/recordatorio/`: recordatorio diario de práctica (Ajustes → Práctica). Cada 10 minutos la base de datos mira a quién le toca y la función envía el aviso; no avisa si ese día ya se ha cumplido el objetivo. Estos dos archivos no se publican al fusionar: hay que aplicarlos en Supabase. En iPhone solo funciona con la app instalada.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
 - `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
@@ -155,5 +161,13 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar el micrófono dentro de TikTok y en Android
 - [x] App preparada para servirse desde Cloudflare (`wrangler.jsonc` y `.assetsignore`), sin perder el uso sin conexión (23 dic)
 - [x] Si no se puede enviar el código por correo, la app propone entrar con Google (23 dic)
-- [ ] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
-- [ ] Pasar acordora.com de GitHub Pages a Cloudflare
+- [x] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
+- [x] 12 canciones más, todas de dominio público (24 dic): La cucaracha, Clementine, Oh, du lieber Augustin, Drunken Sailor, Au clair de la lune, Amazing Grace, Red River Valley, Auld Lang Syne, Canción de cuna de Brahms, O Tannenbaum, Adeste fideles y Korobéiniki, con acordes, melodía y modos de oído
+- [x] 14 lecciones más para principiantes (24 dic): 9 en Primeros pasos y 5 en Ritmo y cambios
+- [ ] Probar con guitarra las canciones y lecciones nuevas
+- [x] Grábate y compara, en Herramientas (24 dic)
+- [ ] Probar Grábate y compara con guitarra en iPhone y en Android: que se oiga bien y que la descarga funcione
+- [x] Pasar acordora.com de GitHub Pages a Cloudflare (23 dic)
+- [x] Reto del día: cuatro acordes de oído, los mismos para todos, con resultado para compartir (24 dic)
+- [x] Recordatorio diario de práctica con avisos en el móvil y el ordenador (24 dic)
+- [ ] Comprobar que el recordatorio llega en un iPhone con la app instalada y en un Android
