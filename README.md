@@ -170,5 +170,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Pasar acordora.com de GitHub Pages a Cloudflare (23 dic)
 - [x] Reto del día: cuatro acordes de oído, los mismos para todos, con resultado para compartir (24 dic)
 - [x] Recordatorio diario de práctica con avisos en el móvil y el ordenador (24 dic)
-- [x] La primera vez que se entra, tras las preguntas, la app ofrece el recordatorio (24 dic)
+- [x] Al acabar la primera lección o el primer reto, la app ofrece el recordatorio (24 dic)
 - [ ] Comprobar que el recordatorio llega en un iPhone con la app instalada y en un Android
