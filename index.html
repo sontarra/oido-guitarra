@@ -2038,10 +2038,18 @@ const UNITS_M=[
   {n:'La de los años 50',d:'Sol, Mim, Do y Re: la de las baladas clásicas.',k:'c',prog:['7:maj','4:min','0:maj','2:maj'],pat:'bal',bpm:72},
   {n:'vi–IV–I–V en Do',d:'Lam, Fa, Do y Sol: la versión melancólica de la del pop.',k:'c',prog:['9:min','5:maj','0:maj','7:maj'],pat:'pop',bpm:72},
   {n:'Cadencia andaluza',d:'Lam, Sol, Fa y Mi: suena a flamenco.',k:'c',prog:['9:min','7:maj','5:maj','4:maj'],pat:'neg',bpm:76},
-  {n:'Blues de 12 compases',d:'La7, Re7 y Mi7 en la forma clásica del blues.',k:'c',prog:['9:7','9:7','9:7','9:7','2:7','2:7','9:7','9:7','4:7','2:7','9:7','4:7'],pat:'neg',bpm:84}]}
+  {n:'Blues de 12 compases',d:'La7, Re7 y Mi7 en la forma clásica del blues.',k:'c',prog:['9:7','9:7','9:7','9:7','2:7','2:7','9:7','9:7','4:7','2:7','9:7','4:7'],pat:'neg',bpm:84}]},
+ {n:'Cambios para tus canciones',d:'Los cambios que más salen en la sección Canciones, a ritmo tranquilo.',les:[
+  {n:'Sol y Re7',d:'Con estos dos acordes ya tocas La cucaracha y Clementine.',k:'c',prog:['7:maj','2:7'],pat:'neg',bpm:60},
+  {n:'Mi menor y Re',d:'Los dos acordes de Drunken Sailor.',k:'c',prog:['4:min','2:maj'],pat:'neg',bpm:64},
+  {n:'Do y La menor',d:'Solo se mueve un dedo: los otros dos se quedan donde están.',k:'c',prog:['0:maj','9:min'],pat:'neg',bpm:66},
+  {n:'Re y La7',d:'El cambio de la canción de cuna de Brahms.',k:'c',prog:['2:maj','9:7'],pat:'neg',bpm:64},
+  {n:'Sol, Do y Re con ritmo',d:'Los tres acordes de Amazing Grace y Auld Lang Syne, con rasgueo de balada.',k:'c',prog:['7:maj','0:maj','7:maj','2:maj'],pat:'bal',bpm:66}]}
 ];
 /* Curso de primeros pasos (desde cero) */
 const OPS=[...Array(12).keys()];
+const PMEL=[[3,0],[3,0],[3,0],[3,2],[4,0],[3,2],[3,0],[4,0],[3,2],[3,2],[3,0]]; // Au clair de la lune, primera frase
+const pasoCompases=P=>`<div class="ryprog">${P.map((k,b)=>`<span><small>${b+1}</small>${kn(k)}</span>`).join('')}</div>`;
 const UNITS_P=[
  {n:'Conoce tu guitarra',d:'Sus partes, cómo sujetarla, las cuerdas y cómo afinarla.',les:[
   {n:'Las partes de la guitarra',d:'Qué es cada cosa y para qué sirve.',k:'q',html:()=>guitarSVG()+`<ul class="plist"><li><b>Clavijas:</b> tensan o aflojan cada cuerda para afinarla.</li><li><b>Cejuela:</b> la pieza blanca donde empiezan las cuerdas; marca el traste 0.</li><li><b>Mástil y trastes:</b> pisas las cuerdas entre dos trastes para cambiar la nota.</li><li><b>Boca y caja:</b> la caja hueca hace que el sonido sea más fuerte.</li><li><b>Puente:</b> donde se sujetan las cuerdas en el cuerpo.</li></ul>`,
@@ -2077,7 +2085,40 @@ const UNITS_P=[
   {n:'Primeras notas: Si, Do, Re, Mi, Fa y Sol',d:'Las notas de las dos cuerdas más finas, subiendo y bajando.',k:'n',seq:[[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]],html:()=>`<ul class="plist"><li>En la <b>2ª cuerda</b>: al aire es Si, en el traste 1 Do y en el 3 Re.</li><li>En la <b>1ª cuerda</b>: al aire es Mi, en el traste 1 Fa y en el 3 Sol.</li><li>Un dedo por traste: el <b>índice</b> en el 1 y el <b>anular</b> en el 3.</li></ul>${tabSVG([[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]])}`}]},
  {n:'Tus primeros acordes',d:'Mi menor y La menor: los más fáciles para empezar.',les:[
   {n:'Tu primer acorde: Mi menor',d:'Solo dos dedos y suenan las seis cuerdas.',k:'ch',c:['4:min'],intro:'Pon los dedos medio y anular en el traste 2 de las cuerdas 5ª y 4ª y rasguea todas las cuerdas. Escúchalo aquí y luego tócalo: la app te escucha.'},
-  {n:'Tu primer cambio: Mi menor y La menor',d:'Mueve los dos dedos una cuerda y añade uno más.',k:'ch',c:['4:min','9:min'],o:2,intro:'Para pasar de Mi menor a La menor, mueve los dos dedos a las cuerdas 4ª y 3ª y pon el índice en el traste 1 de la 2ª. No toques la 6ª cuerda.'}]}
+  {n:'Tu primer cambio: Mi menor y La menor',d:'Mueve los dos dedos una cuerda y añade uno más.',k:'ch',c:['4:min','9:min'],o:2,intro:'Para pasar de Mi menor a La menor, mueve los dos dedos a las cuerdas 4ª y 3ª y pon el índice en el traste 1 de la 2ª. No toques la 6ª cuerda.'},
+  {n:'Mi mayor y Mi menor',d:'Un dedo de diferencia: con él suena alegre y sin él, triste.',k:'ch',c:['4:maj','4:min'],o:2,intro:'Pon Mi menor con los dedos medio y anular y añade el índice en el traste 1 de la 3ª cuerda: ya es Mi mayor. Quita y pon ese dedo unas cuantas veces antes de seguir.'},
+  {n:'La y Re',d:'Dos acordes de tres dedos que van juntos en muchas canciones.',k:'ch',c:['9:maj','2:maj'],o:2,intro:'En La, los tres dedos van en fila en el traste 2. En Re forman un triángulo en las tres cuerdas finas. Ve despacio y comprueba cuerda a cuerda que todas suenan.'},
+  {n:'Si un acorde suena mal',d:'Cuerdas apagadas o que zumban: de dónde viene y cómo se arregla.',k:'q',html:()=>`<ul class="plist"><li>Toca el acorde cuerda a cuerda, despacio, para descubrir cuál falla.</li><li>Si la cuerda suena apagada, seguramente la roza otro dedo. Arquea más los dedos y pisa con la punta.</li><li>Si zumba, acerca el dedo al traste o aprieta un poco más.</li><li>Si todo está bien pisado y aun así suena raro, mira si la guitarra está afinada.</li><li>Las yemas duelen los primeros días y luego se endurecen. Practica ratos cortos y para si te duele la muñeca.</li></ul>`,
+   qs:[{q:'Una cuerda suena apagada. ¿Qué miras primero?',o:['Si otro dedo la está rozando','Si la guitarra es buena','Si la púa es nueva'],a:0},
+    {q:'Una cuerda zumba. ¿Qué haces?',o:['Acercar el dedo al traste','Alejar el dedo del traste','Tocar más fuerte'],a:0},
+    {q:'¿Cómo descubres qué cuerda falla?',o:['Tocando el acorde cuerda a cuerda','Rasgueando más rápido','Cambiando de acorde'],a:0},
+    {q:'¿Qué es mejor para los dedos al empezar?',o:['Practicar ratos cortos muchos días','Practicar tres horas un solo día','Apretar con todas tus fuerzas'],a:0}]}]},
+ {n:'Tus primeras canciones',d:'Contar el compás, leer los acordes y tocar algo de verdad.',les:[
+  {n:'Contar el compás',d:'Todas las canciones tienen un pulso. Casi siempre se cuenta de cuatro en cuatro o de tres en tres.',k:'q',
+   demos:[['Compás de cuatro',()=>oChords(['7:maj','0:maj','7:maj'],2.2,4,true)],['Compás de tres',()=>oChords(['7:maj','0:maj','7:maj'],1.65,3,true)]],
+   html:()=>`<ul class="plist"><li>El pulso es lo que marcas con el pie. Los pulsos se agrupan en compases, y el primero de cada compás suena más fuerte.</li><li>En el compás de cuatro cuentas "1, 2, 3, 4". Es el más común.</li><li>En el compás de tres cuentas "1, 2, 3". Es el del vals y el de Cumpleaños feliz.</li><li>Marca el pulso con el pie y cuenta en voz alta mientras escuchas los dos ejemplos.</li></ul>`,
+   gen:()=>[...shuf([4,4,3,3]).map(n=>{const c=rpick([['7:maj','0:maj','7:maj'],['2:maj','7:maj','2:maj'],['4:min','9:min','4:min']]);return{q:'¿Se cuenta de cuatro en cuatro o de tres en tres?',o:['De cuatro en cuatro','De tres en tres'],a:n===4?0:1,fix:1,play:()=>oChords(c,n*.55,n,true)}}),
+    {q:'¿Qué pulso del compás suena más fuerte?',o:['El primero','El segundo','El último'],a:0}]},
+  {n:'Leer los acordes de una canción',d:'Qué significan los nombres y los cuadros que verás en Canciones.',k:'q',
+   html:()=>`<p>Este es el principio de una canción. Cada cuadro es un compás:</p>${pasoCompases(['7:maj','7:maj','0:maj','2:maj'])}<ul class="plist"><li>Tocas el acorde del cuadro hasta que se acaba el compás y pasas al siguiente.</li><li>Si dos cuadros seguidos tienen el mismo acorde, no cambias: sigues tocando.</li><li>Un nombre solo es un acorde mayor. Si lleva "menor" o una "m", es menor. El 7 es una séptima, con un punto de tensión.</li><li>Cambia en el primer pulso del compás, aunque el acorde anterior se quede corto.</li></ul>`,
+   qs:[{q:'Si cada compás tiene cuatro pulsos, ¿cuántos pulsos dura el primer acorde antes de cambiar?',h:()=>pasoCompases(['7:maj','7:maj','0:maj','2:maj']),o:['Ocho','Cuatro','Dos'],a:0},
+    {q:'¿Cuántas veces cambias de acorde aquí?',h:()=>pasoCompases(['4:min','4:min','2:maj','4:min']),o:['Dos','Tres','Una'],a:0},
+    {q:'¿Cuándo se cambia de acorde?',o:['En el primer pulso del compás nuevo','Cuando los dedos están listos','En el último pulso'],a:0},
+    {q:'¿Qué significa una "m" detrás del nombre?',o:['Que el acorde es menor','Que el acorde es mayor','Que va más rápido'],a:0}]},
+  {n:'Cambiar de acorde sin parar',d:'El truco no es tener dedos rápidos, sino preparar el cambio.',k:'q',
+   html:()=>`<ul class="plist"><li>Mira qué dedos se quedan donde están. De Do a La menor, por ejemplo, solo se mueve uno.</li><li>Levanta los dedos lo justo y muévelos todos a la vez, no de uno en uno.</li><li>Empieza el cambio en el último pulso del compás. Si ese golpe suena al aire, no pasa nada.</li><li>La mano que rasguea nunca se para, aunque el acorde no haya salido bien.</li><li>Practica dos acordes durante un minuto y cuenta los cambios limpios. Mañana intenta hacer uno más.</li></ul>`,
+   qs:[{q:'Un cambio no te sale a tiempo. ¿Qué hace la mano que rasguea?',o:['Sigue tocando','Se para hasta que el acorde esté bien','Vuelve a empezar la canción'],a:0},
+    {q:'¿Cómo mueves los dedos al cambiar?',o:['Todos a la vez, cerca de las cuerdas','De uno en uno','Levantando mucho la mano'],a:0},
+    {q:'¿Qué dedos no hay que mover?',o:['Los que pisan lo mismo en los dos acordes','El índice, nunca','Ninguno: se levantan todos siempre'],a:0},
+    {q:'Si te equivocas siempre en el mismo cambio, ¿qué haces?',o:['Practicar solo ese cambio, despacio','Tocar toda la canción más rápido','Saltártelo'],a:0}]},
+  {n:'Sol y Do, los más usados',d:'Con Sol, Do y Re se tocan cientos de canciones.',k:'ch',c:['7:maj','0:maj'],o:2,intro:'Son los que más cuestan al principio, así que ten paciencia. En Sol se estira la mano hasta la 6ª y la 1ª cuerda. En Do los dedos bajan en escalera, y la 6ª cuerda no se toca.'},
+  {n:'Tu primera canción nota a nota',d:'El principio de Au clair de la lune, con solo tres notas.',k:'n',seq:PMEL,
+   html:()=>`<ul class="plist"><li>La 3ª cuerda al aire es Sol (G), y en el traste 2 es La (A). La 2ª cuerda al aire es Si (B).</li><li>Pisa el traste 2 con el dedo medio.</li><li>Escúchala primero, tararéala y luego tócala despacio.</li></ul>${tabSVG(PMEL)}`},
+  {n:'Tu plan de diez minutos',d:'Poco tiempo, pero casi todos los días: así se avanza de verdad.',k:'q',
+   html:()=>`<ol class="plist"><li>Un minuto para afinar.</li><li>Tres minutos con un cambio de acorde que se te resista.</li><li>Cuatro minutos con una canción, al tempo que te salga bien.</li><li>Dos minutos de oído: escucha y adivina.</li></ol><p>En cada canción puedes bajar el tempo. Empieza lento y súbelo solo cuando la toques entera sin parar.</p><div class="row"><a class="lnk" href="#cancion/drunken">Tocar una canción de dos acordes</a><a class="lnk" href="#toca-canciones">Ver todas las canciones</a></div>`,
+   qs:[{q:'¿Qué te hace avanzar más?',o:['Diez minutos casi todos los días','Dos horas un domingo al mes','Leer sobre guitarra'],a:0},
+    {q:'¿Cuándo subes el tempo?',o:['Cuando la tocas entera sin parar','Desde el primer día','Cuando te aburres'],a:0},
+    {q:'¿Qué haces antes de empezar?',o:['Afinar','Tocar lo más rápido posible','Cambiar las cuerdas'],a:0}]}]}
 ];
 const LESP=[];UNITS_P.forEach((U,u)=>U.les.forEach(L=>{L.u=u;LESP.push(L)}));
 /* ---------- Curso "Sacar canciones de oído" ---------- */
@@ -2094,7 +2135,7 @@ function oChords(seq,bd,beats,clk){ // un acorde por compás: bajo + rasgueo en 
  return t+seq.length*bd;
 }
 function oPhrases(){ // trozos de dos compases de las canciones con melodía
- const out=[];SONGS.filter(s=>s.me).forEach(s=>{sgPrep(s);const T=kc(s.bars[0][0]).r,m=s.m,one=s.ch.split('|').length;
+ const out=[];SONGS.filter(s=>s.me).forEach(s=>{sgPrep(s);const T=kc(sgTon(s)).r,m=s.m,one=s.ch.split('|').length;
   for(let b=2;b<=one;b++){const ev=s.mel.filter(e=>e.p>=(b-2)*m&&e.p<b*m);if(ev.length<3)continue;out.push({s,b0:b-2,b1:b,ev,home:ev[ev.length-1].m%12===T})}});
  return out;
 }
@@ -2643,7 +2684,7 @@ function stepAm(L){
  const chs=L.k==='r'?[L.ch]:[...new Set(L.prog)];
  const intro=L.k==='r'?`${PAT[L.pat].d} Cuenta en voz alta "1 y 2 y 3 y 4 y": las flechas hacia abajo caen en los números y las de arriba en las "y". La mano se mueve siempre abajo y arriba, como un péndulo; en los huecos pasa sin tocar las cuerdas.`:`Un acorde por compás, con el rasgueo "${PAT[L.pat].n.toLowerCase()}". El truco: en el último pulso de cada compás empieza a llevar los dedos al siguiente acorde, aunque ese golpe suene un poco al aire.`;
  return `<div class="wrap lbody"><p class="eyebrow2">Paso 1 · Aprende</p><h2>${L.n}</h2><p class="lead">${L.d} ${intro}</p>
- ${L.k==='r'?patHTML(L.pat):`<div class="ryprog">${L.prog.map((k,b)=>`<span><small>${b+1}</small>${kn(k)}</span>`).join('')}</div>`}
+ ${L.k==='r'?patHTML(L.pat):pasoCompases(L.prog)}
  <p class="hint">Tempo: ${L.bpm} pulsos por minuto.</p>
  <div class="lchs">${chs.map(k=>{const c=kc(k);return `<div class="lch"><div class="ld">${dia(voicing(c.r,c.q),'Diagrama de '+cn(c.r,c.q))}</div><div class="lct"><b>${cn(c.r,c.q)}</b><small>${scr(c.r,c.q)} ${QI[c.q].n.toLowerCase()}</small><p>${ctip(c.r,c.q)}</p><button data-act="pc" data-r="${c.r}" data-q="${c.q}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Escuchar</button></div></div>`}).join('')}</div>
  <div class="row"><button data-act="rydemo">Escuchar cómo suena, con metrónomo</button></div>
@@ -3108,7 +3149,7 @@ $('#bttempo').oninput=e=>{if(!bt)return;bt.bpm=+e.target.value;$('#btbpm').textC
 
 /* ---------- Canciones: tradicionales y de dominio público, con base y melodía ---------- */
 // ch: acordes por compás separados por "|"; dentro de un compás, cada acorde dura lo mismo ("G C D D" = 1+1+2 pulsos)
-// me: melodía "nota:pulsos" (sin ":" = 1 pulso, r = silencio); up = pulsos de anacrusa antes del compás 1; x = veces que se repite
+// me: melodía "nota:pulsos" (sin ":" = 1 pulso, r = silencio); up = pulsos de anacrusa antes del compás 1; x = veces que se repite; t = tónica, solo si la canción no empieza en ella
 const SONGS=[
  {id:'martinillo',lv:0,n:'Martinillo',o:'Canción infantil francesa del siglo XVIII',bpm:104,m:4,g:'folk',x:2,ch:'G|G|G|G|G|G|G|G',
   me:'G4 A4 B4 G4|G4 A4 B4 G4|B4 C5 D5:2|B4 C5 D5:2|D5:.5 E5:.5 D5:.5 C5:.5 B4 G4|D5:.5 E5:.5 D5:.5 C5:.5 B4 G4|G4 D4 G4:2|G4 D4 G4:2'},
@@ -3116,6 +3157,14 @@ const SONGS=[
   me:'E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|E5:1.5 D5:.5 D5:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2|D5 D5 E5 C5|D5 E5:.5 F5:.5 E5 C5|D5 E5:.5 F5:.5 E5 D5|C5 D5 G4:2|E5 E5 F5 G5|G5 F5 E5 D5|C5 C5 D5 E5|D5:1.5 C5:.5 C5:2'},
  {id:'estrellita',lv:0,n:'Estrellita, ¿dónde estás?',o:'Melodía francesa del siglo XVIII',bpm:100,m:4,g:'folk',ch:'G|C G|C G|D G|G C|G D|G C|G D|G|C G|C G|D G',
   me:'G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2|D5 D5 C5 C5|B4 B4 A4:2|D5 D5 C5 C5|B4 B4 A4:2|G4 G4 D5 D5|E5 E5 D5:2|C5 C5 B4 B4|A4 A4 G4:2'},
+ {id:'cucaracha',lv:0,n:'La cucaracha',o:'Canción popular mexicana',bpm:116,m:4,g:'dos',up:1.5,ch:'G|G|G|D7|D7|D7|D7|G|G|G|G|D7|D7|D7|D7|G',
+  me:'D4:.5 D4:.5 D4:.5|G4:1.5 B4 D4:.5 D4:.5 D4:.5|G4:1.5 B4:2.5|r:.5 G4 G4:.5 F#4:.5 F#4:.5 E4:.5 E4:.5|D4:2.5 D4:.5 D4:.5 D4:.5|F#4:1.5 A4 D4:.5 D4:.5 D4:.5|F#4:1.5 A4:2.5|r:.5 D5 E5:.5 D5:.5 C5:.5 B4:.5 A4:.5|B4:1.5 G4:2.5|r:.5 D4 D4:.5 G4:.5 G4:.5 B4:.5 B4:.5|D5:1.5 B4:2.5|r:.5 D5 E5:.5 D5:.5 C5:.5 B4:.5 D5:.5|C5:1.5 A4:2.5|r:.5 D4 D4:.5 F#4:.5 F#4:.5 A4:.5 A4:.5|C5:1.5 A4:2.5|r:.5 D5 E5:.5 D5:.5 C5:.5 B4:.5 A4:.5|B4:1.5 G4:2.5'},
+ {id:'clementine',lv:0,n:'Oh My Darling, Clementine',o:'Canción popular estadounidense (1884)',bpm:112,m:3,g:'vals',up:1,x:2,ch:'G|G|G|D7|D7|G|D7|G',
+  me:'G4:.75 G4:.25|G4 D4 B4:.75 B4:.25|B4 G4 G4:.75 B4:.25|D5:1.5 D5:.5 C5:.75 B4:.25|A4:2 A4:.75 B4:.25|C5 C5 B4:.75 A4:.25|B4 G4 G4:.75 B4:.25|A4:1.5 D4:.5 F#4:.75 A4:.25|G4:2'},
+ {id:'augustin',lv:0,n:'Oh, du lieber Augustin',o:'Canción popular de Viena',bpm:138,m:3,g:'vals',ch:'G|G|D|G|G|G|D|G|D|G|D|G|G|G|D|G',
+  me:'D5:1.5 E5:.5 D5:.5 C5:.5|B4 G4 G4|A4 D4 D4|B4 G4 G4|D5:1.5 E5:.5 D5:.5 C5:.5|B4 G4 G4|A4 D4 D4|G4:3|A4 D4 D4|B4 G4 G4|A4 D4 D4|B4 G4 G4|D5:1.5 E5:.5 D5:.5 C5:.5|B4 G4 G4|A4 D4 D4|G4:3'},
+ {id:'drunken',lv:0,n:'Drunken Sailor',o:'Canción marinera tradicional',bpm:138,m:4,g:'dos',x:2,ch:'Em|Em|D|D|Em|Em|D|Em',
+  me:'B4 B4:.5 B4:.5 B4 B4:.5 B4:.5|B4 E4 G4 B4|A4 A4:.5 A4:.5 A4 A4:.5 A4:.5|A4 D4 F#4 A4|B4 B4:.5 B4:.5 B4 B4:.5 B4:.5|B4 C#5 D5 E5|D5 B4 A4 F#4|E4:2 E4:2'},
  {id:'cumple',lv:1,n:'Cumpleaños feliz',o:'Melodía de 1893, hoy de dominio público',bpm:104,m:3,g:'vals',up:1,ch:'G|D|D|G|G|C|G G D|G',
   me:'D4:.75 D4:.25|E4 D4 G4|F#4:2 D4:.75 D4:.25|E4 D4 A4|G4:2 D4:.75 D4:.25|D5 B4 G4|F#4 E4 C5:.75 C5:.25|B4 G4 A4|G4:3'},
  {id:'jingle',lv:1,n:'Jingle Bells',o:'James Lord Pierpont (1857)',bpm:116,m:4,g:'dos',ch:'G|G|G|G|C|G|A7|D|G|G|G|G|C|G|D|G',
@@ -3124,14 +3173,31 @@ const SONGS=[
   me:'G4 B4 C5|D5:4|r G4 B4 C5|D5:4|r G4 B4 C5|D5:2 B4:2|G4:2 B4:2|A4:4|r B4 B4 A4|G4:3 G4|B4:2 D5:2|D5 C5:3|r:2 B4 C5|D5:2 B4:2|G4:2 A4:2|G4:4'},
  {id:'nochepaz',lv:1,n:'Noche de paz',o:'Franz Gruber (1818)',bpm:132,m:3,g:'vala',ch:'G|G|G|G|D|D|G|G|C|C|G|G|C|C|G|G|D|D|G|G|G|D|G|G',
   me:'D4:1.5 E4:.5 D4|B3:3|D4:1.5 E4:.5 D4|B3:3|A4:2 A4|F#4:3|G4:2 G4|D4:3|E4:2 E4|G4:1.5 F#4:.5 E4|D4:1.5 E4:.5 D4|B3:3|E4:2 E4|G4:1.5 F#4:.5 E4|D4:1.5 E4:.5 D4|B3:3|A4:2 A4|C5:1.5 A4:.5 F#4|G4:3|B4:3|G4 D4 B3|D4:1.5 C4:.5 A3|G3:3|r:3'},
+ {id:'auclair',lv:1,n:'Au clair de la lune',o:'Canción popular francesa del siglo XVIII',bpm:104,m:4,g:'folk',ch:'G|G D|G D|G|G|G D|G D|G|D|C|D|D|G|G D|G D|G',
+  me:'G4 G4 G4 A4|B4:2 A4:2|G4 B4 A4 A4|G4:4|G4 G4 G4 A4|B4:2 A4:2|G4 B4 A4 A4|G4:4|A4 A4 A4 A4|E4:2 E4:2|A4 G4 F#4 E4|D4:4|G4 G4 G4 A4|B4:2 A4:2|G4 B4 A4 A4|G4:4'},
+ {id:'amazing',lv:1,n:'Amazing Grace',o:'Melodía «New Britain», Estados Unidos (1829)',bpm:92,m:3,g:'vala',up:1,ch:'G|G|C|G|G|G|D|D|G|G|C|G|G|G G D|G|G',
+  me:'D4|G4:2 B4:.5 G4:.5|B4:2 A4|G4:2 E4|D4:2 D4|G4:2 B4:.5 G4:.5|B4:2 A4|D5:3|r:2 B4|D5:1.5 B4:.5 D5:.5 B4:.5|G4:2 D4|E4:1.5 G4:.5 G4:.5 E4:.5|D4:2 D4|G4:2 B4:.5 G4:.5|B4:2 A4|G4:3|r:3'},
+ {id:'redriver',lv:1,n:'Red River Valley',o:'Canción popular de Norteamérica (siglo XIX)',bpm:116,m:4,g:'folk',up:2,ch:'G|D7|G|G|G|G|D7|D7|G|G|C|C|D7|D7|G|G',
+  me:'D4 G4|B4:2 B4 B4|B4:2 A4 B4|A4 G4:3|r:2 D4 G4|B4:2 G4 B4|D5:2 C5 B4|A4:4|r:2 D5 C5|B4:2 B4 A4|G4:2 A4 B4|D5 C5:3|r:2 E4 E4|D4:2 F#4 G4|A4:2 B4 A4|G4:4|r:4'},
+ {id:'auld',lv:1,n:'Auld Lang Syne',o:'Melodía tradicional escocesa',bpm:100,m:4,g:'folk',up:1,ch:'G|D|G|C|G|D|C D|G|G|D|G|C|G|D|C D|G',
+  me:'D4|G4:1.5 F#4:.5 G4 B4|A4:1.5 G4:.5 A4 B4|G4:1.5 G4:.5 B4 D5|E5:3 E5|D5:1.5 B4:.5 B4 G4|A4:1.5 G4:.5 A4 B4|G4:1.5 E4:.5 E4 D4|G4:3 E5|D5:1.5 B4:.5 B4 G4|A4:1.5 G4:.5 A4 E5|D5:1.5 B4:.5 B4 D5|E5:3 E5|D5:1.5 B4:.5 B4 G4|A4:1.5 G4:.5 A4 B4:.5 A4:.5|G4:1.5 E4:.5 E4 D4|G4:3'},
+ {id:'brahms',lv:1,n:'Canción de cuna de Brahms',o:'Johannes Brahms (1868)',bpm:88,m:3,g:'vala',up:1,ch:'D|D|D|D|A7|A7|A7|D|G|D|A7|D|G|D|A7|D',
+  me:'F#4:.5 F#4:.5|A4:1.5 F#4:.5 F#4|A4:2 F#4:.5 A4:.5|D5 C#5:1.5 B4:.5|B4 A4 E4:.5 F#4:.5|G4 E4 E4:.5 F#4:.5|G4:2 E4:.5 G4:.5|C#5:.5 B4:.5 A4 C#5|D5:2 D4:.5 D4:.5|D5:2 B4:.5 G4:.5|A4:2 F#4:.5 D4:.5|G4 A4 B4|A4:2 D4:.5 D4:.5|D5:2 B4:.5 G4:.5|A4:2 F#4:.5 D4:.5|G4:.5 A4:.25 G4:.25 F#4 E4|D4:2'},
+ {id:'tannenbaum',lv:1,n:'O Tannenbaum',o:'Canción popular alemana',bpm:104,m:3,g:'vals',up:1,ch:'G|G|D|G|G|C|D|G|G|G|D|G',
+  me:'D4|G4:.75 G4:.25 G4 A4|B4:.75 B4:.25 B4:1.5 B4:.5|A4:.5 B4:.5 C5 F#4|A4 G4 r:.5 D5:.5|D5:.5 B4:.5 E5:1.5 D5:.5|D5:.75 C5:.25 C5:1.5 C5:.5|C5:.5 A4:.5 D5:1.5 C5:.5|C5:.75 B4:.25 B4 D4|G4:.75 G4:.25 G4 A4|B4:.75 B4:.25 B4:1.5 B4:.5|A4:.5 B4:.5 C5 F#4|A4 G4'},
  {id:'blues',lv:1,n:'Blues en La',o:'La forma tradicional de 12 compases',bpm:92,m:4,g:'shuffle',x:2,ch:'A7|A7|A7|A7|D7|D7|A7|A7|E7|D7|A7|E7'},
  {id:'greensleeves',lv:2,n:'Greensleeves',o:'Canción inglesa del siglo XVI',bpm:138,m:3,g:'vala',up:1,ch:'Em|G|D|D|Em|B7|B7|B7|Em|G|D|D|Em|B7|Em|Em',
   me:'E4|G4:2 A4|B4:1.5 C5:.5 B4|A4:2 F#4|D4:1.5 E4:.5 F#4|G4:2 E4|E4:1.5 D#4:.5 E4|F#4:2 D#4|B3:2 E4|G4:2 A4|B4:1.5 C5:.5 B4|A4:2 F#4|D4:1.5 E4:.5 F#4|G4:1.5 F#4:.5 E4|D#4:1.5 C#4:.5 D#4|E4:3|r:3'},
  {id:'solnaciente',lv:2,n:'La casa del sol naciente',o:'Canción popular estadounidense',bpm:112,m:3,g:'vala',x:2,ch:'Em|G|A|C|Em|G|B7|B7|Em|G|A|C|Em|B7|Em|Em'},
  {id:'bamba',lv:2,n:'La bamba',o:'Son jarocho tradicional de Veracruz (México)',bpm:112,m:4,g:'latin',x:2,ch:'G C D D|G C D D|G C D D|G C D D|G C D D|G C D D|G C D D|G C D D'},
+ {id:'adeste',lv:2,n:'Adeste fideles',o:'John Francis Wade (hacia 1743)',bpm:104,m:4,g:'folk',up:1,ch:'G|D|G|G D|Em|D|D A7|D|G|C G|D|D|G|G|G|G|C G|D|G D|G',
+  me:'G4|G4:2 D4 G4|A4:2 D4:2|B4 A4 B4 C5|B4:2 A4 G4|G4:2 F#4 E4|F#4 G4 A4 B4|F#4:2 E4:1.5 D4:.5|D4:3 r|D5:2 C5 B4|C5:2 B4:2|A4 B4 G4 A4|F#4:1.5 E4:.5 D4 G4|G4 F#4 G4 A4|G4:2 D4 B4|B4 A4 B4 C5|B4:2 A4 B4|C5 B4 A4 G4|F#4:2 G4 C5|B4:2 A4:1.5 G4:.5|G4:3'},
+ {id:'korobeiniki',lv:2,n:'Korobéiniki',o:'Canción popular rusa del siglo XIX',bpm:120,m:4,g:'dos',t:'4:min',ch:'B7|Em|B7|Em|Am|Em|B7|Em|Am|Em|B7|Em',
+  me:'B3:1.5 D#4:.5 F#4 D#4:.5 B3:.5|E4:1.5 F#4:.5 G4 F#4:.5 E4:.5|F#4:1.5 G4:.5 A4 B4:.5 A4:.5|G4 E4 E4:2|A4:1.5 C5:.5 E5 D5:.5 C5:.5|B4:1.5 G4:.5 B4 A4:.5 G4:.5|F#4:1.5 G4:.5 A4 B4:.5 A4:.5|G4 E4 E4:2|A4:1.5 C5:.5 E5 D5:.5 C5:.5|B4:1.5 G4:.5 B4 A4:.5 G4:.5|F#4:1.5 G4:.5 A4 B4:.5 A4:.5|G4 E4 E4:2'},
  {id:'canon',lv:2,n:'Canon de Pachelbel',o:'Johann Pachelbel (hacia 1700)',bpm:72,m:4,g:'ballad',x:3,ch:'G D|Em Bm|C G|C D',
   me:'B4:2 A4:2|G4:2 F#4:2|E4:2 D4:2|E4:2 F#4:2'}
 ];
+const sgTon=S=>S.t||sgPrep(S).bars[0][0]; // la tónica: el primer acorde, salvo que la canción diga otra (t)
 const SGI=Object.fromEntries(SONGS.map(s=>[s.id,s]));
 const SGR={ // ritmos propios de las canciones (los demás se toman de las bases de las escalas)
  folk:{k:[0,8],s:[4,12],h:E8,hv:.08,b:[[0,0,6],[8,7,6]],g:[[0,'d',4,.5],[4,'d',2,.4],[6,'u',2,.34],[8,'d',4,.46],[12,'d',2,.4],[14,'u',2,.34]]},
@@ -3326,7 +3392,7 @@ const saSave=()=>{try{localStorage.setItem('og-sacar',JSON.stringify(saP))}catch
 const sgOne=S=>S.ch.split('|').length;
 const saFam=q=>q==='min'||q==='m7'?'m':'M',saSame=(a,b)=>{const x=kc(a),y=kc(b);return x.r===y.r&&saFam(x.q)===saFam(y.q)};
 function saPal(S){ // los acordes de la canción y algunos más de la misma tonalidad, ordenados desde la tónica
- const T=kc(S.bars[0][0]),mn=T.q==='min',ext=(mn?[[0,'min'],[5,'min'],[7,'7'],[8,'maj'],[10,'maj'],[3,'maj']]:[[0,'maj'],[5,'maj'],[7,'maj'],[9,'min'],[2,'min']]).map(([d,q])=>(T.r+d)%12+':'+q);
+ const T=kc(sgTon(S)),mn=T.q==='min',ext=(mn?[[0,'min'],[5,'min'],[7,'7'],[8,'maj'],[10,'maj'],[3,'maj']]:[[0,'maj'],[5,'maj'],[7,'maj'],[9,'min'],[2,'min']]).map(([d,q])=>(T.r+d)%12+':'+q);
  const out=[...S.keys];ext.forEach(k=>{if(out.length<6&&!out.some(x=>saSame(x,k)))out.push(k)});
  return out.sort((a,b)=>((kc(a).r-T.r+12)%12)-((kc(b).r-T.r+12)%12));
 }

@@ -8,8 +8,9 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 ### Acordes
 - **Diccionario de acordes**: 17 tipos de acorde en las 12 tónicas, con diagrama y sonido.
 - **Aprende**: método para sacar acordes y comparaciones de oído.
+- **Primeros pasos**: 18 lecciones en 4 unidades para empezar desde cero (la guitarra, leer y tocar, primeros acordes y primeras canciones).
 - **Lecciones de acordes**: 42 lecciones en 8 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, antes de la cejilla, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
-- **Lecciones de ritmo y cambios**: 16 lecciones en 3 unidades (rasgueo, cambios de acorde, progresiones de canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
+- **Lecciones de ritmo y cambios**: 21 lecciones en 4 unidades (rasgueo, cambios de acorde, progresiones de canciones y cambios para tus canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
 - **Repaso de fallos**: la app guarda los acordes que fallas en las lecciones y prepara una lección de repaso con ellos (aparece en Lecciones de acordes). Cada acierto en el repaso los va quitando.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
@@ -22,9 +23,9 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Adivina la escala**: ejercicio de oído en 4 niveles.
 
 ### Canciones
-- 12 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
+- 24 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
 - **Sácala de oído**: en cada canción se pueden ocultar los acordes y elegir el de cada compás escuchando; al comprobar, marca aciertos y fallos.
-- **Melodía nota a nota**: en 9 de las 12 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
+- **Melodía nota a nota**: en 21 de las 24 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
 - **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
 ### Herramientas
@@ -155,5 +156,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Probar el micrófono dentro de TikTok y en Android
 - [x] App preparada para servirse desde Cloudflare (`wrangler.jsonc` y `.assetsignore`), sin perder el uso sin conexión (23 dic)
 - [x] Si no se puede enviar el código por correo, la app propone entrar con Google (23 dic)
-- [ ] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
-- [ ] Pasar acordora.com de GitHub Pages a Cloudflare
+- [x] Subir a 100 por hora el límite de correos en Supabase (Authentication > Rate Limits)
+- [x] Pasar acordora.com de GitHub Pages a Cloudflare
+- [x] 12 canciones más, todas de dominio público (24 dic): La cucaracha, Clementine, Oh, du lieber Augustin, Drunken Sailor, Au clair de la lune, Amazing Grace, Red River Valley, Auld Lang Syne, Canción de cuna de Brahms, O Tannenbaum, Adeste fideles y Korobéiniki, con acordes, melodía y modos de oído
+- [x] 14 lecciones más para principiantes (24 dic): 9 en Primeros pasos y 5 en Ritmo y cambios
+- [ ] Probar con guitarra las canciones y lecciones nuevas

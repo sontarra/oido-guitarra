@@ -45,7 +45,7 @@ const GUIAS=[
  desc:'Método paso a paso para sacar canciones de oído con la guitarra: encontrar la tónica, saber si es mayor o menor y probar los acordes que encajan. Con ejemplos que suenan.',
  h1:'Cómo sacar los acordes de una canción de oído',
  lead:'No hace falta tener un oído especial. La mayoría de canciones usan pocos acordes, y casi siempre son de la misma familia. Si encuentras el primero, el resto se reduce a probar cinco o seis.',
- cta:['Practícalo con canciones de verdad','En Acordora hay 12 canciones tradicionales con los acordes ocultos: escuchas, eliges el de cada compás y la app te dice cuáles has acertado. También hay un curso corto que empieza desde cero.','sacar-de-oido','Empezar el curso gratis'],
+ cta:['Practícalo con canciones de verdad','En Acordora hay 24 canciones tradicionales con los acordes ocultos: escuchas, eliges el de cada compás y la app te dice cuáles has acertado. También hay un curso corto que empieza desde cero.','sacar-de-oido','Empezar el curso gratis'],
  otras:['acordes-mayores-y-menores','acordes-para-principiantes','detector-de-acordes'],
  b:`<h2>1. Afina antes de empezar</h2>
 <p>Si tu guitarra está un poco desafinada, ningún acorde encajará del todo y pensarás que el fallo es tuyo. ${g('afinador-de-guitarra','Afínala')} primero. Si con la guitarra bien afinada nada encaja, puede que la grabación esté medio tono más abajo: es habitual en el rock.</p>
