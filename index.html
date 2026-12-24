@@ -1038,6 +1038,7 @@ html[data-style] #v-inicio.preg .band{align-items:flex-start;padding:clamp(28px,
 #v-inicio.preg .iwrap{max-width:720px}
 html[data-sub=ob] nav{display:none}html[data-sub=ob] #cfgb{margin-left:auto}
 @media(max-width:640px){html[data-sub=ob] body{padding-bottom:0}html[data-sub=ob] #v-inicio .band{min-height:calc(100dvh - var(--toph,56px))}}
+#ini-hero .obh{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-weight:600}.obh select{min-height:48px;padding:0 12px;border:0;border-radius:12px;background:var(--ocard,var(--bpanel));color:var(--bink);font:600 17px var(--bfont)}
 #ini-hero .obn{margin:0 0 6px;color:var(--bink2);font-size:16px}
 .preg #ini-hero h2{font-size:clamp(34px,8.5vw,58px);margin-bottom:clamp(14px,4vh,32px)}
 .obo button{display:block;width:100%;text-align:left;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--bink) 16%,transparent);color:var(--hl);font-family:var(--hfont);font-weight:var(--hw,700);font-size:clamp(23px,5.8vw,32px);line-height:1.2;padding:18px 0;min-height:68px;height:auto;transition:padding .2s}
@@ -3640,13 +3641,21 @@ const hola=v=>{try{if(v)localStorage.setItem('og-hola','1');return localStorage.
 function obStart(){OB={k:PF.lv!=null||hola()?0:-1,v:{lv:PF.lv,obj:PF.obj,g:PF.lv!=null?RA.g:null},re:!!PF.done};renderInicio()}
 function renderOB(){
  const H=$('#ini-hero');document.documentElement.dataset.sub='ob';$('#v-inicio').classList.toggle('preg',OB.k>=0);
+ if(OB.av){renderObAv(H);return}
  if(OB.k<0){H.innerHTML=`<h2 tabindex="-1">Bienvenido</h2><p class="lsub">Aprende guitarra y entrena tu oído, a tu ritmo.</p><div class="row"><button class="pri" data-act="hola">Empezar</button></div>`;return}
  const[k,t,os]=OBQ[OB.k];
  H.innerHTML=`<p class="obn">${OB.k+1} de ${OBQ.length}</p><h2 tabindex="-1">${t}</h2><div class="obo">${os.map(([v,l,im])=>`<button data-ob="${k}" data-v="${v}" aria-pressed="${OB.v[k]===v}">${l}${im?`<canvas data-im="${im}" aria-hidden="true"></canvas>`:''}</button>`).join('')}</div>${OB.k||OB.re?`<button class="txt" data-act="obback">${OB.k?'Atrás':'Cancelar'}</button>`:''}`;imGo();
 }
+/* La primera vez se pregunta si quiere el recordatorio, solo donde se puede activar (en iPhone, con la app instalada). Después queda en Ajustes */
+const avPreg=()=>{try{return !AV.on&&avPuede()&&Notification.permission!=='denied'&&localStorage.getItem('og-avp')!=='1'}catch(e){return false}};
+function renderObAv(H){
+ const m=OB.msg,b=OB.w?' disabled':'';
+ H.innerHTML=`<h2 tabindex="-1">¿Te avisamos para practicar?</h2><p class="lsub">Un aviso al día, solo si aún no has practicado. Puedes quitarlo cuando quieras en Ajustes.</p>${m?`<p role="alert">${m}</p><div class="row"><button class="pri" data-act="avno">Continuar</button></div>`:`<label class="obh">Hora del aviso <select id="ob-h"${b}>${avHoras()}</select></label><div class="row"><button class="pri" data-act="avsi"${b}>${OB.w?'Activando...':'Sí, avísame'}</button><button data-act="avno"${b}>No, gracias</button></div>`}`;
+}
 function renderInicio(){
  const H=$('#ini-hero');
  if(!PF.done&&!OB){obStart();return}
+ if(!OB&&avPreg())OB={k:0,av:1};
  if(OB){renderOB();return}
  $('#v-inicio').classList.remove('preg');
  const ord=courseOrder(),main=ord.find(c=>!cdone(CRS[c]))||ord[0],C=CRS[main],i=ccur(C),L=C.list[i],met=rToday()>=RA.g,x=buildRepaso(),op=!!H.querySelector('.rdet[open]');
@@ -3660,6 +3669,11 @@ $('#v-inicio').addEventListener('click',e=>{
  if(a==='cuenta'){Cuenta.open();return}
  if(a==='hola'){hola(1);OB.k=0;renderOB();foc();return}
  if(a==='obback'){if(OB.k)OB.k--;else OB=null;if(OB)renderOB();else route();foc();return}
+ if(a==='avsi'||a==='avno'){
+  if(OB.w)return;const o=OB,fin=()=>{try{localStorage.setItem('og-avp','1')}catch(x){}if(OB===o){OB=null;route();foc()}};
+  if(a==='avno'){fin();return}
+  AV.h=+$('#ob-h').value;o.w=1;renderOB();
+  avOn(AV.h).then(ok=>{o.w=0;if(ok){fin();return}o.msg=avMsg;avMsg='';if(OB===o)renderOB()});return}
  if(!b.dataset.ob||OB.w)return;
  const k=b.dataset.ob;OB.v[k]=k==='obj'?b.dataset.v:+b.dataset.v;OB.w=1;
  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -4041,7 +4055,7 @@ const avHora=h=>new Intl.DateTimeFormat(LANG,{hour:'numeric',minute:'2-digit'}).
 const avZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 const avHoy=()=>rToday()>=RA.g?dkey(new Date()):null;
 const avPide=async o=>{const r=await fetch(AVU,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined});if(!r.ok)throw new Error('aviso '+r.status)};
-const avReg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sin service worker')),10000))]);
+const avReg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(new Error('sin service worker')),30000))]);
 async function avOn(h){
  avMsg='';
  if(!avPuede()){avMsg=avIOS()?'En iPhone y iPad, primero instala la app: pulsa Compartir, luego "Añadir a pantalla de inicio", y ábrela desde su icono.':'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari.';return false}
@@ -4077,9 +4091,10 @@ async function avBoot(){
  avHecho();
  try{const s=await(await avReg()).pushManager.getSubscription();if(!s||s.endpoint!==AV.e||AV.z!==avZ()||Date.now()-(AV.t||0)>5*864e5)await avOn(AV.h)}catch(e){}
 }
+const avHoras=()=>Array.from({length:24},(_,h)=>`<option value="${h}"${h===AV.h?' selected':''}>${avHora(h)}</option>`).join('');
 function avPinta(){
  $('#c-av').setAttribute('aria-checked',!!AV.on);$('#c-avh').hidden=!AV.on;$('#c-avn').textContent=avMsg;
- $('#c-avt').innerHTML=Array.from({length:24},(_,h)=>`<option value="${h}"${h===AV.h?' selected':''}>${avHora(h)}</option>`).join('');
+ $('#c-avt').innerHTML=avHoras();
 }
 $('#c-av').onclick=async e=>{
  e.stopPropagation();if(avBusy)return;avBusy=true;const b=$('#c-av');b.setAttribute('aria-busy','true');
