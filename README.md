@@ -25,6 +25,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
   - Sábado (difícil): un acorde con siete caras o una melodía con las siete notas de la escala, por semanas.
   - Domingo (muy difícil): cinco acordes o seis notas, por semanas.
 - Solo se dice qué está en su sitio, para que haga falta escuchar. Con cada fallo se abre una ayuda: nota a nota, solo el bajo, más lento, comparar con la casa o más notas de la canción.
+- Archivo: los últimos 30 retos se pueden jugar en «Retos anteriores» o con `#reto/14`. Los intentos se guardan en el dispositivo y el resultado también en la cuenta (`og-retoA`), aparte de los del día, porque no cuentan para la racha. El enlace compartido lleva a ese reto: `reto/#14`.
 - Al acabar: racha, calendario, estadísticas y «Retar a un amigo», que comparte los cuadros de colores y la dirección `reto/`. Esa página tiene imagen propia en 6 idiomas (se genera con `node herramientas/reto.mjs`) y lleva a la app. En Inicio, en Practicar y en https://acordora.com/#reto.
 
 ### Escalas
@@ -184,5 +185,6 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Reto del día mejorado (24 dic): cuatro intentos y solo se dice qué está en su sitio, para que no se pueda ganar sin escuchar; una ayuda de oído con cada fallo; un reto distinto según el día (acordes, melodía, adivinar la canción y uno difícil el domingo); racha, calendario y estadísticas
 - [x] Página propia para compartir el reto (`reto/`, con imagen y texto en los 6 idiomas; se genera con `node herramientas/reto.mjs`)
 - [x] Cinco retos nuevos (la cuerda desafinada, la nota cambiada, la canción disfrazada, un acorde con siete caras y seis notas) y dificultad a la vista, desde el 28 dic
+- [x] Archivo de los últimos 30 retos, con el progreso guardado (24 dic)
 - [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
 - [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás
