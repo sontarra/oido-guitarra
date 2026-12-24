@@ -25,6 +25,8 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
   - Sábado (difícil): un acorde con siete caras o una melodía con las siete notas de la escala, por semanas.
   - Domingo (muy difícil): cinco acordes o seis notas, por semanas.
 - Solo se dice qué está en su sitio, para que haga falta escuchar. Con cada fallo se abre una ayuda: nota a nota, solo el bajo, más lento, comparar con la casa o más notas de la canción.
+- Archivo: los últimos 30 retos se pueden jugar en «Retos anteriores» o con `#reto/14`. Los intentos se guardan en el dispositivo y el resultado también en la cuenta (`og-retoA`), aparte de los del día, porque no cuentan para la racha. El enlace compartido lleva a ese reto: `reto/#14`.
+- Resumen de la semana (`#semana`, `#semana/3`): puntos (a la primera, 10, 15, 20 o 25 según la dificultad; cada fallo quita una quinta parte), puesto entre todos, mejor reto, comparación con la semana anterior, lo que viene e imagen para compartir. Aparece en Inicio desde el lunes, y al acabar cada reto se ve cómo va la semana. El puesto sale de sumas anónimas (`supabase/retos.sql`) y solo se enseña a partir de 20 jugadores (`SMMIN`). Sin conexión, el resultado se guarda y se envía después (`og-reto-cola`). Solo se conecta en acordora.com.
 - Al acabar: racha, calendario, estadísticas y «Retar a un amigo», que comparte los cuadros de colores y la dirección `reto/`. Esa página tiene imagen propia en 6 idiomas (se genera con `node herramientas/reto.mjs`) y lleva a la app. En Inicio, en Practicar y en https://acordora.com/#reto.
 
 ### Escalas
@@ -59,8 +61,9 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
-- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
+- `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido», «Resumen compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
 - `supabase/avisos.sql` y `supabase/functions/recordatorio/`: recordatorio diario de práctica (Ajustes → Práctica). Cada 10 minutos la base de datos mira a quién le toca y la función envía el aviso; no avisa si ese día ya se ha cumplido el objetivo. Estos dos archivos no se publican al fusionar: hay que aplicarlos en Supabase. En iPhone solo funciona con la app instalada.
+- `supabase/retos.sql`: sumas anónimas de los resultados de los retos. No se publica al fusionar: hay que aplicarlo en Supabase. Mientras no esté, la app funciona igual y no enseña el puesto.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
 - `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
@@ -184,5 +187,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Reto del día mejorado (24 dic): cuatro intentos y solo se dice qué está en su sitio, para que no se pueda ganar sin escuchar; una ayuda de oído con cada fallo; un reto distinto según el día (acordes, melodía, adivinar la canción y uno difícil el domingo); racha, calendario y estadísticas
 - [x] Página propia para compartir el reto (`reto/`, con imagen y texto en los 6 idiomas; se genera con `node herramientas/reto.mjs`)
 - [x] Cinco retos nuevos (la cuerda desafinada, la nota cambiada, la canción disfrazada, un acorde con siete caras y seis notas) y dificultad a la vista, desde el 28 dic
+- [x] Archivo de los últimos 30 retos, con el progreso guardado (24 dic)
+- [x] Resumen de la semana con el puesto entre todos los jugadores (24 dic)
 - [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
 - [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás

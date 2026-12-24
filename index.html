@@ -731,7 +731,19 @@ html.trw body{opacity:0}
 <div id="rt-e"></div>
 </div></div>
 </section>
+<section class="view" id="v-semana">
+<div class="tband"><div class="wrap">
+<h2 tabindex="-1">Tu semana</h2>
+<div id="sm"></div>
+</div></div>
+</section>
 <style>
+#v-semana .wrap{max-width:560px}#sm>p{margin:0 0 12px;color:var(--bink2)}#sm .smf{margin-bottom:16px}
+.smh{padding:20px 18px;border-radius:var(--rad,18px);background:var(--ocard,var(--bpanel));color:var(--bink)}.smh>b{display:block;font-size:clamp(52px,17vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800}.smh p{margin:6px 0 0;font-size:17px}.smh p+p{font-size:15px;color:var(--bink2)}
+.smb{display:block;position:relative;height:12px;margin:18px 0 4px;border-radius:99px;background:color-mix(in srgb,var(--bink) 16%,transparent)}.smb i{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ocard,var(--card))}
+.smd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 0;padding:0;list-style:none;text-align:center}.smd small{display:block;font-size:13px;color:var(--bink2);margin-bottom:4px}.smd b{display:grid;place-items:center;height:44px;border-radius:12px;background:var(--bpanel);color:var(--bink2);font-size:18px;box-sizing:border-box}.smd .y b{background:var(--ok);color:var(--onok,#fff)}.smd .n b{background:none;border:2px solid color-mix(in srgb,var(--bink) 28%,transparent);color:var(--bink)}.smd .z b{background:none;border:2px dashed color-mix(in srgb,var(--bink) 28%,transparent)}
+#sm h3{margin:24px 0 6px;font-size:20px;color:var(--bink)}.sml{margin:0;padding:0;list-style:none}.sml li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bink) 14%,transparent);color:var(--bink)}.sml li:first-child{border:0}.sml b,.sml small{display:block}.sml small{font-size:14px;color:var(--bink2)}
+#sm .row{margin-top:20px}#sm .row+.hint{margin-top:16px}#sm .hint a,#rt-sm a{color:inherit;display:inline-block;padding:4px 0}#rt-sm:empty{display:none}#rt-sm b{display:block;font-size:20px;color:var(--bink)}
 #v-reto .wrap{max-width:560px}#v-reto #rt-d{margin:0 0 14px}#rt-d b{display:block;font-size:20px;color:var(--bink);margin-bottom:2px}
 #rt-b{align-items:center}#rt-b button{display:inline-flex;align-items:center;gap:6px}#rt-b svg{width:20px;height:20px;margin-left:-4px}#rt-b .nu{outline:3px solid var(--hl);outline-offset:2px}#rt-h{margin:10px 0 0;color:var(--bink2)}#rt-h:empty{display:none}@media(max-width:360px){#rt-g .rtf>span{font-size:14px}#rt-g .rtf{gap:6px}}
 #rt-g{display:grid;gap:8px;margin:12px 0 10px}
@@ -756,8 +768,11 @@ html.trw body{opacity:0}
 .rtn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}.rtn b{display:block;font-size:24px;line-height:1.2}.rtn small{font-size:13px;color:var(--bink2)}
 .rtc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;text-align:center;font-size:14px}.rtc>span{font-size:13px;color:var(--bink2);padding-bottom:2px}.rtc li{height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bpanel);color:var(--bink2);box-sizing:border-box}.rtc li.y{background:var(--ok);color:var(--onok,#fff);font-weight:700}.rtc li.n{text-decoration:line-through;border:2px solid color-mix(in srgb,var(--bink) 28%,transparent)}.rtc li.z{background:none;opacity:.45}.rtc li.hoy{outline:3px solid var(--hl);outline-offset:1px}
 .rtx{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.rtx li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:center}.rtx i{font-style:normal;font-weight:700;box-sizing:border-box;min-width:26px;padding:2px 9px;border-radius:8px;text-align:right;background:var(--bpanel);color:var(--bink)}.rtx .hoy i{background:var(--ok);color:var(--onok,#fff)}
+.rtc li a{display:grid;place-items:center;width:100%;height:100%;color:inherit;text-decoration:inherit}.rtc li.tar{opacity:.65}.rta ol{margin:10px 0 0;padding:0;list-style:none}.rta li+li{border-top:1px solid color-mix(in srgb,var(--bink) 14%,transparent)}
+.rta a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;color:var(--bink);text-decoration:none}.rta b,.rta small{display:block}.rta b{font-size:16px;line-height:1.3}.rta small{font-size:14px;color:var(--bink2)}.rta em{flex:none;font-style:normal;font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--bpanel);color:var(--bink)}.rta em.y{background:var(--ok);color:var(--onok,#fff)}.rta a[aria-current] b{text-decoration:underline;text-underline-offset:3px}#rt-e>.row{margin-top:22px}#rt-d span{display:block}
 .rte h3{margin:18px 0 4px;font-size:26px;color:var(--bink)}.rte p{margin:0 0 12px}
 .rtd{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px;margin:18px 0 4px;--sc:var(--bink);color:var(--bink);text-align:center}.rtd svg{width:100%;max-width:120px}
+#ini-hero .rth+.rth{margin-top:10px}
 #ini-hero .rth{display:flex;align-items:center;gap:14px;max-width:460px;box-sizing:border-box;margin-top:22px;padding:12px 16px;border-radius:var(--rad,18px);background:var(--ocard,var(--bpanel));color:var(--bink);text-decoration:none}
 .rth b,.rth small{display:block}.rth b{font-size:18px}.rth small{font-size:15px;color:var(--bink2);margin-top:2px}.rth .rq{flex:none;display:grid;grid-template-columns:16px 16px;gap:4px}.rth .rq i{width:16px;height:16px;border-radius:5px;background:var(--hl)}.rth .rq i:nth-child(2){opacity:.45}.rth .rq i:nth-child(3){opacity:.7}
 #c-avn{margin:0;padding:0 16px 14px 54px;font-size:14px;color:var(--mut)}#c-avn:empty{display:none}
@@ -2932,7 +2947,7 @@ $('#tref').onclick=()=>{const s=tsel>=0?STR[tsel]:null;ac();stopAll();const t=ct
  if(s)note(s.m,t,.7);else STR.forEach((x,i)=>note(x.m,t+i*.7,.6))};
 
 /* ---------- Secciones (Acordes, con ruta #oido · Escalas · Afinador) ---------- */
-const VG={inicio:'inicio',reto:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador',grabar:'afinador'};
+const VG={inicio:'inicio',semana:'inicio',reto:'inicio',aprender:'oido',practicar:'oido',consultar:'oido',improvisar:'escalas','toca-canciones':'canciones','primeros-pasos':'oido',leccion:'leccion','lecciones-escalas':'escalas','lecciones-ritmo':'oido',canciones:'canciones',cancion:'canciones','sacar-de-oido':'canciones',oido:'oido',lecciones:'oido',tocar:'oido',entrena:'oido',acordes:'oido',aprende:'oido',escalas:'escalas',escala:'escalas','esc-oido':'escalas',afinador:'afinador',afinar:'afinador',afinaciones:'afinador',metronomo:'afinador',grabar:'afinador'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 /* ---------- Pantallas para elegir: pocas opciones en cada una ---------- */
 const dn=C=>C.list.filter((_,i)=>(C.prog[i]||0)>=1).length+' de '+C.list.length;
@@ -2953,7 +2968,7 @@ const MENU={
  afinador:()=>['Herramientas',[['afinar','Afinar','Estándar, Drop D, Open G y más','','clavijero'],['metronomo','Metrónomo','Para practicar a tempo',met.on?met.bpm+' bpm':'','metronomo'],['grabar','Grábate y compara','Escucha cómo mejoras con el tiempo','','microfono']]]
 };
 /* a dónde vuelve cada pantalla */
-const UP={reto:'inicio',aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador',grabar:'afinador'};
+const UP={reto:'inicio',semana:'reto',aprender:'oido',practicar:'oido',consultar:'oido','primeros-pasos':'aprender',lecciones:'aprender','lecciones-ritmo':'aprender',tocar:'practicar',entrena:'practicar',acordes:'consultar',aprende:'consultar','lecciones-escalas':'escalas',improvisar:'escalas','esc-oido':'escalas',escala:'improvisar','toca-canciones':'canciones','sacar-de-oido':'canciones',cancion:'toca-canciones',afinar:'afinador',afinaciones:'afinar',metronomo:'afinador',grabar:'afinador'};
 /* dibujo de cada tarjeta: nombre de imagen 3D, "=texto", "~escala" (sus notas en la rueda de 12) o "@canción" (la forma de su melodía) */
 const cov=['#1c6b54','#8a3b2a','#2f5583','#7b5a1e','#6a3560','#37633a'];
 function ocArt(a){
@@ -2978,7 +2993,7 @@ function renderHubs(){
 function crumbs(v,p,menu){
  const u=UP[v],c=$('#crumb');if(!u){c.hidden=true;return}
  let to=u;if(!menu&&MENU[v])to=v==='cancion'?'cancion/'+p:v;
- const n=MENU[to]?MENU[to](p)[0]:to==='inicio'?'Inicio':to==='afinar'?'Afinar':MENU.cancion(p)[0];
+ const n=MENU[to]?MENU[to](p)[0]:to==='inicio'?'Inicio':to==='reto'?'Reto del día':to==='afinar'?'Afinar':MENU.cancion(p)[0];
  c.hidden=false;c.innerHTML=`<div class="wrap"><a class="back" href="#${to}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${n}</span></a></div>`;
 }
 
@@ -3666,7 +3681,7 @@ function renderInicio(){
  $('#v-inicio').classList.remove('preg');
  const ord=courseOrder(),main=ord.find(c=>!cdone(CRS[c]))||ord[0],C=CRS[main],i=ccur(C),L=C.list[i],met=rToday()>=RA.g,x=buildRepaso(),op=!!H.querySelector('.rdet[open]');
  H.innerHTML=`<p class="hoy">${met?'¿Una más?':'Hoy toca'}</p><h2>${L.n}</h2><p class="lsub">${CNAME[main]} · lección ${i+1}</p><div class="row"><button class="pri" data-go="#leccion/${main}/${i}">${(C.prog[i]||0)?'Repetir':'Empezar'}</button><button class="txt" data-go="#${C.page}">Ver el curso</button></div>
- <a class="rth" href="#reto"><span class="rq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Reto del día</b><small>${rtTxt()}</small></span></a>${x?'<button class="txt" data-go="#leccion/x/0">Repaso de tus fallos</button>':''}<details class="rdet"${op?' open':''}><summary>${FLAME}${rStreak()?rStreak()+(rStreak()===1?' día seguido':' días seguidos'):'Empieza tu racha hoy'}</summary><div class="racha"></div></details>${window.Cuenta&&Cuenta.offer()?'<button class="txt" data-act="cuenta">Guardar mi progreso con una cuenta (opcional)</button>':''}`;
+ ${smCard()}<a class="rth" href="#reto"><span class="rq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Reto del día</b><small>${rtTxt()}</small></span></a>${x?'<button class="txt" data-go="#leccion/x/0">Repaso de tus fallos</button>':''}<details class="rdet"${op?' open':''}><summary>${FLAME}${rStreak()?rStreak()+(rStreak()===1?' día seguido':' días seguidos'):'Empieza tu racha hoy'}</summary><div class="racha"></div></details>${window.Cuenta&&Cuenta.offer()?'<button class="txt" data-act="cuenta">Guardar mi progreso con una cuenta (opcional)</button>':''}`;
  renderRacha();
 }
 $('#v-inicio').addEventListener('click',e=>{
@@ -4039,6 +4054,9 @@ const RTAY={ac:[['arp','Nota a nota'],['bajo','Solo el bajo'],['casa','Comparar 
  cu:[['len','Más lento'],['casa','Comparar con la afinada'],['par','De dos en dos']],fa:[['len','Más lento'],['ori','La canción sin cambios'],['mit','Solo la mitad con el cambio']],
  dz:[['len','Más lento'],['mas','Un trozo más largo'],['ini','Cuatro notas sin disfraz']],co:[['arp','Nota a nota'],['esc','Los siete en orden'],['casa','Comparar con el mayor']]};RTAY.di=RTAY.ac;RTAY.mx=RTAY.me;
 let RTR={};try{RTR=JSON.parse(localStorage.getItem('og-reto')||'{}')||{}}catch(e){} // intentos de cada día (6 = sin acertar)
+/* archivo: los últimos 30 retos se pueden jugar después. Su resultado va aparte (RTA), porque no cuenta para la racha */
+const RTARC=30;let RTA={},RTI={};try{RTA=JSON.parse(localStorage.getItem('og-retoA')||'{}')||{};RTI=JSON.parse(localStorage.getItem('og-reto-int')||'{}')||{}}catch(e){} // RTI: los intentos de cada reto, para verlos o seguir
+const rtRes=n=>RTR[n]||RTA[n],rtDesde=()=>Math.max(1,rtN()-RTARC);
 let RT=null,rtT=[]; // reto en pantalla: {...rtDe, a: intentos, c: intento a medias}
 const tt=s=>trT(s)||s;
 const rtGana=r=>r>0&&r<6;
@@ -4046,18 +4064,20 @@ const rtRacha=()=>{const n=rtN();let k=RTR[n]?n:n-1,s=0;while(RTR[k]){s++;k--}re
 const rtTxt=()=>{const n=rtN(),r=RTR[n],s=rtRacha();return(r?(rtGana(r)?'Acertado. ':'Hecho. ')+RTMAN[rtTipo(n+1)]:'Hoy: '+RTTX[rtTipo(n)][0].toLowerCase()+'.')+(s>1?' '+s+' retos seguidos.':'')};
 const rtNota=(a,s)=>a.map((d,i)=>d===s[i]?'y':'n');
 function rtOpen(){
- const n=rtN();
+ const h=location.hash.match(/^#reto\/(\d+)$/),x=h&&+h[1],n=x&&x>=rtDesde()&&x<rtN()?x:rtN();if(h&&n!==x)history.replaceState(null,'','#reto');
  if(!RT||RT.n!==n){RT=rtDe(n);RT.a=[];RT.c=[];RT.nu=0;
-  try{const h=JSON.parse(localStorage.getItem('og-reto-hoy')||'{}');if(h.n===n&&Array.isArray(h.a))RT.a=h.a.filter(x=>Array.isArray(x)&&x.length===RT.seq.length&&x.every(d=>RT.pool.includes(d))).slice(0,RTMAX)}catch(e){}}
+  let a=RTI[n];try{const h=JSON.parse(localStorage.getItem('og-reto-hoy')||'{}');if(!a&&h.n===n)a=h.a}catch(e){} // og-reto-hoy: versiones anteriores
+  if(Array.isArray(a))RT.a=a.filter(x=>Array.isArray(x)&&x.length===RT.seq.length&&x.every(d=>RT.pool.includes(d))).slice(0,RTMAX)}
  rtRender();
 }
-const rtFin=()=>!!RTR[RT.n]||RT.a.length>=RTMAX||RT.a.some(a=>a.every((d,i)=>d===RT.seq[i]));
+const rtFin=()=>!!rtRes(RT.n)||RT.a.length>=RTMAX||RT.a.some(a=>a.every((d,i)=>d===RT.seq[i]));
 const rtPlayI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const rtBase=()=>52+(RT.k+8)%12; // tónica de las melodías, entre Mi (4ª cuerda) y Do (2ª cuerda)
 const rtNom=d=>RT.t==='ca'||RT.t==='dz'?SGI[d].n:RT.t==='cu'?`${tt(6-(d>>1)+'ª')} ${nm(OPEN[d>>1]%12)} <small>${d%2?'aguda':'grave'}</small>`:RT.t==='fa'?''+(d+1):RT.t==='co'?cn(RT.k,RTCO[d]):RT.f==='me'?sp(RT.k,false,d,[0,2,4,5,7,9,11].indexOf(d)+1):dname(RT.k,d);
 function rtRender(){
- const F=rtFin(),r=RTR[RT.n],IC={y:'✓',n:'✕'},AL={y:'en su sitio',n:'no va aquí'},ca=RT.u,L=RT.seq.length,nf=RT.a.length,K=nm(RT.k);
- $('#rt-d').innerHTML=F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]} <small class="rtv">${rtNiv(RT.n)}</small></b><span>${rtQue()||RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.f==='me'?'las':'los')+' de oído.'}</span>`;
+ const F=rtFin(),r=rtRes(RT.n),pas=RT.n<rtN(),IC={y:'✓',n:'✕'},AL={y:'en su sitio',n:'no va aquí'},ca=RT.u,L=RT.seq.length,nf=RT.a.length,K=nm(RT.k);
+ $('#v-reto h2').textContent=pas?'Reto anterior':'Reto del día';
+ $('#rt-d').innerHTML=(pas?`<span>${rtFecha(RT.n)}</span>`:'')+(F?`<span>Reto ${RT.n}</span>`:`<b>${RTTX[RT.t][0]} <small class="rtv">${rtNiv(RT.n)}${pas?'':` · ${smMax(RT.n)} puntos`}</small></b><span>${rtQue()||RTTX[RT.t][1]+' en '+K+' mayor. Tienes cuatro intentos para sacar'+(RT.f==='me'?'las':'los')+' de oído.'}</span>`);
  const ay=RTAY[RT.t].slice(0,F?9:nf);if(F&&RT.t==='dz')ay.push(['ori','La canción sin disfraz']);
  $('#rt-b').innerHTML=`<button class="pri" data-rt="play">${rtPlayI}Escuchar</button>${ay.map(([k,t],i)=>`<button data-rt="ay" data-k="${k}"${!F&&RT.nu&&i===nf-1?' class="nu"':''}>${t}</button>`).join('')}`;
  $('#rt-h').textContent=F?'':RT.t==='ca'?`Intento ${nf+1} de ${RTMAX}.`+(nf===3?' Pista: '+SGI[RT.seq[0]].o:''):nf<RTAY[RT.t].length?(nf?(RT.t==='fa'?'':'Escucha tu intento y compáralo con el reto.'):'Con cada fallo se abre una ayuda para oírlo mejor.'):'';
@@ -4069,7 +4089,7 @@ function rtRender(){
  const ops=`<div class="rtp ${RT.t}${RT.pool.length===5?' p5':RT.pool.length===7&&RT.t!=='co'?' p7':''}">${RT.pool.map(d=>`<button data-rt="d" data-d="${d}"${mal.has(d)?' disabled':''}${ca?` aria-pressed="${RT.c[0]===d}"`:''}>${rtNom(d)}${d===0&&(RT.f==='ac'||RT.f==='me')?'<small>casa</small>':''}</button>`).join('')}</div>`,
   okb=`<div class="row rtok"><button class="pri" data-rt="ok"${RT.c.length<L?' disabled':''}>Comprobar</button>${ca?'':`<button data-rt="del"${RT.c.length?'':' disabled'}>Borrar</button>`}</div>`;
  $('#rt-p').innerHTML=F?'':ca?okb+ops:ops+okb; // con veinte canciones, el botón de comprobar va arriba, a la vista
- $('#rt-e').innerHTML=rtStats(F);
+ $('#rt-e').innerHTML=(pas?'<div class="row"><button data-go="#reto">Ir al reto de hoy</button></div>':'')+rtStats(F&&!pas)+rtArch(pas);
  if(!F){$('#rt-r').innerHTML='';return}
  const ok=rtGana(r),sol=RT.t==='cu'?`Era esta: <b>${rtNom(RT.seq[0])}</b>.`:RT.t==='fa'?`Era la nota ${RT.seq[0]+1}.`:ca?'Era '+rtNom(RT.seq[0])+'.':'Eran '+RT.seq.map(rtNom).join(' – ')+'.';
  let g='';
@@ -4078,25 +4098,135 @@ function rtRender(){
  else if(RT.t==='co')g=`<p>Ahora tócalos en tu guitarra:</p><div class="rtd">${RT.seq.map(d=>{const c=cn(RT.k,RTCO[d]);return `<div><b>${c}</b>${dia(voicing(RT.k,RTCO[d]),'Diagrama de '+c)}</div>`}).join('')}</div>`;
  else if(RT.f==='me')g=`<p>Ahora tócala en tu guitarra:</p>${tabSVG(RT.seq.map(d=>{const m=rtBase()+d;let s=5;while(s>0&&OPEN[s]>m)s--;return[s,m-OPEN[s]]}))}`;
  else g=`<p>Ahora tócalos en tu guitarra:</p><div class="rtd">${[...new Set(RT.seq)].map(d=>`<div><b>${dname(RT.k,d)}</b>${dia(dv(RT.k,d),'Diagrama de '+dname(RT.k,d))}</div>`).join('')}</div>`;
- $('#rt-r').innerHTML=`<div class="rte"><h3>${ok?(r===1?'¡A la primera!':'¡Lo tienes!'):'Hoy no ha salido'}</h3><p>${ok?'':sol+' '}${RTMAN[rtTipo(RT.n+1)]}</p>
- <div class="row"><button class="pri" data-rt="share">Retar a un amigo</button></div><p class="hint" id="rt-s" role="status"></p><div class="avq">${avCard()}</div>${g}${PF.done?'':`<p>¿Quieres sacar cada vez más de oído?</p><div class="row"><button data-go="#inicio">Empezar a aprender gratis</button></div>`}</div>`;
+ $('#rt-r').innerHTML=`<div class="rte"><h3>${ok?(r===1?'¡A la primera!':'¡Lo tienes!'):'Hoy no ha salido'}</h3><p>${ok?'':sol+' '}${pas?'':RTMAN[rtTipo(RT.n+1)]}</p>${pas?'':'<p id="rt-sm"></p>'}
+ <div class="row"><button class="pri" data-rt="share">Retar a un amigo</button></div><p class="hint" id="rt-s" role="status"></p><div class="avq">${avCard()}</div>${g}${PF.done?'':`<p>¿Quieres sacar cada vez más de oído?</p><div class="row"><button data-go="#inicio">Empezar a aprender gratis</button></div>`}</div>`;if(!pas)smLinea();
 }
 const rtQue=()=>({ca:'Así empieza una canción. Tienes cuatro intentos, y con cada fallo oyes más notas.',
  cu:'Suenan las seis cuerdas al aire, de la más gruesa a la más fina. Una está desafinada: ¿cuál, y suena aguda o grave? Tienes cuatro intentos.',
  fa:`<em>${SGI[RT.x]?.n}</em> suena casi como siempre: una de sus notas está cambiada. ¿Cuál? Tienes cuatro intentos.`,
  dz:RTDZT[RT.x]+' Tienes cuatro intentos.',
  co:`Suenan tres acordes de ${nm(RT.k)}. La nota de abajo no cambia, el color sí. Tienes cuatro intentos.`})[RT.t];
+const rtF=(n,o)=>{try{return new Intl.DateTimeFormat(LANG,{...o,timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,23+n)))}catch(e){return ''}},rtFecha=n=>rtF(n,{weekday:'long',day:'numeric',month:'long'});
+/* retos anteriores, del más nuevo al más antiguo */
+function rtArch(ab){
+ const h=rtN(),d=rtDesde();if(h<=d)return '';
+ return `<details class="rts rta"${ab?' open':''}><summary>Retos anteriores</summary><p>Puedes jugar los de los últimos 30 días. Se guardan, pero no cuentan para la racha.</p><ol>${Array.from({length:h-d},(_,i)=>h-1-i).map(n=>{const v=rtRes(n),g=rtGana(v);
+  return `<li><a href="#reto/${n}"${n===RT.n?' aria-current="page"':''}><span><b>${RTTX[rtTipo(n)][0]}</b><small>${rtF(n,{weekday:'short',day:'numeric',month:'short'})} · ${tt(rtNiv(n))}</small></span><em class="${g?'y':v?'n':''}">${g?'✓ '+Math.min(v,RTMAX)+'/'+RTMAX:v?'✕':RTI[n]?'A medias':'Jugar'}</em></a></li>`}).join('')}</ol></details>`;
+}
 /* racha, calendario de las últimas cinco semanas y en qué intento se acierta */
 function rtStats(F){
  const V=Object.entries(RTR).map(([k,v])=>[+k,v]).filter(([k])=>k>0&&k<=rtN()).sort((a,b)=>a[0]-b[0]);if(!V.length)return '';
  let mx=0,c=0,p=-1;for(const[k]of V){c=k===p+1?c+1:1;p=k;mx=Math.max(mx,c)}
  const g=V.filter(([,v])=>rtGana(v)),D=[1,2,3,4].map(i=>g.filter(([,v])=>i===4?v>=4:v===i).length),top=Math.max(1,...D),hoy=rtN(),hr=RTR[hoy];
- const lun=Math.max(-2,hoy-(rtDia(hoy)+6)%7-28),dias=hoy-(rtDia(hoy)+6)%7+7-lun,f=(n,o)=>{try{return new Intl.DateTimeFormat(LANG,{...o,timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,23+n)))}catch(e){return ''}};
- const cel=n=>{const v=RTR[n],q=rtGana(v)?'y':v?'n':n<1||n>hoy?'z':'';return `<li class="${q}${n===hoy?' hoy':''}"${n<1||n>hoy?' aria-hidden="true"':` aria-label="${f(n,{day:'numeric',month:'long'})}: ${tt(rtGana(v)?'acertado':v?'sin acertar':'sin hacer')}"`}>${f(n,{day:'numeric'})}</li>`};
+ const lun=Math.max(-2,hoy-(rtDia(hoy)+6)%7-28),dias=hoy-(rtDia(hoy)+6)%7+7-lun,f=rtF;
+ const cel=n=>{const v=rtRes(n),q=(rtGana(v)?'y':v?'n':n<1||n>hoy?'z':'')+(v&&!RTR[n]?' tar':'');return `<li class="${q}${n===hoy?' hoy':''}"${n<1||n>hoy?' aria-hidden="true"':` aria-label="${f(n,{day:'numeric',month:'long'})}: ${tt(rtGana(v)?'acertado':v?'sin acertar':'sin hacer')}"`}>${n>=rtDesde()&&n<hoy?`<a href="#reto/${n}" tabindex="-1">${f(n,{day:'numeric'})}</a>`:f(n,{day:'numeric'})}</li>`};
  return `<details class="rts"${F?' open':''}><summary>Tus retos</summary><div class="rtn">${[[rtRacha(),'racha'],[mx,'mejor racha'],[V.length,'jugados'],[Math.round(100*g.length/V.length)+' %','acertados']].map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+ <div class="row"><button data-go="#semana">Resumen de la semana</button></div>
  <div class="rtc" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<span>${f(lun+i,{weekday:'narrow'})}</span>`).join('')}</div><ol class="rtc">${Array.from({length:dias},(_,i)=>cel(lun+i)).join('')}</ol>
  <p>Intentos que necesitas para acertar</p><ol class="rtx">${D.map((x,i)=>`<li${rtGana(hr)&&Math.min(hr,4)===i+1?' class="hoy"':''}><span>${i+1}</span><i style="width:${Math.round(8+92*x/top)}%">${x}</i></li>`).join('')}</ol></details>`;
 }
+/* ---------- Resumen de la semana ----------
+   Puntos: a la primera, 10, 15, 20 o 25 según la dificultad (rtNiv). Cada fallo quita una quinta parte y, sin acertar, queda la última por jugar.
+   Solo cuentan los retos hechos en su día. Si cambia la dificultad de un día, hay que cambiarla también en reto_sumar (supabase/retos.sql).
+   Para saber el puesto se suman los resultados de todos sin nombre ni identificador (supabase/retos.sql): solo hay cuántas personas llevan cada total.
+   Con «No contar mis visitas» (privacidad.html) tampoco se envía esto. */
+const SMURL='https://ftzufdwvmzffqiccytkz.supabase.co/rest/v1/rpc/',SMK='sb_publishable_HDRZ5vwahQI58uxcMXbedQ_D9OZXJjS',SMMIN=20; // con menos gente el puesto no dice nada
+const smOn=()=>location.hostname==='acordora.com'&&!(window.Medir&&Medir.apagado);
+const smVal=n=>[2,3,4,5][RTNIV.indexOf(rtNiv(n))],smMax=n=>n>0?smVal(n)*5:0; // lo que vale una quinta parte, y el reto entero
+const smPts=n=>{const r=RTR[n];return !r?0:smVal(n)*(r>5?1:Math.max(2,6-r))},smDias=w=>[-2,-1,0,1,2,3,4].map(i=>w*7+i),smTot=w=>smDias(w).reduce((a,n)=>a+smPts(n),0);
+let smQ=[];try{const q=JSON.parse(localStorage.getItem('og-reto-cola')||'[]');if(Array.isArray(q))smQ=q}catch(e){} // resultados de este dispositivo que faltan por sumar
+const smQs=()=>{try{localStorage.setItem('og-reto-cola',JSON.stringify(smQ))}catch(e){}};
+async function smPide(f,b){const r=await fetch(SMURL+f,{method:'POST',headers:{apikey:SMK,'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});if(!r.ok){const e=new Error('error '+r.status);e.st=r.status;throw e}return r.status===204?null:r.json()}
+function smApunta(n){if(!smOn())return;if(!smQ.includes(n))smQ.push(n);smQs();smEnvia()}
+let smB=null;
+function smEnvia(){
+ if(smB||!smQ.length||!smOn())return smB||Promise.resolve();
+ return smB=(async()=>{try{while(smQ.length){
+  const n=smQ[0],r=RTR[n],w=rtSem(n);
+  if(r&&n>=rtN()-6)try{await smPide('reto_sumar',{p_reto:n,p_res:Math.min(r,5)-(r===5),p_antes:smDias(w).reduce((a,d)=>a+(smQ.includes(d)?0:smPts(d)),0)})}catch(e){if(e.st!==400)throw e}
+  smQ=smQ.filter(x=>x!==n);smQs();delete SMD[w];
+ }}catch(e){/* sin conexión: se envía la próxima vez */}smB=null})();
+}
+addEventListener('online',()=>smEnvia());addEventListener('load',()=>smEnvia());
+const SMD={};
+async function smLee(w){if(!smOn())return null;await smEnvia();const c=SMD[w];if(c&&Date.now()-c.t<12e4)return c.d;try{const d=await smPide('reto_semana',{p_semana:w});SMD[w]={t:Date.now(),d};return d}catch(e){return null}}
+/* puesto: p, el tanto por ciento de los demás que lleva menos puntos; top, nadie lleva más; f, puntos que faltan para la mitad de arriba */
+function smPos(w,d){
+ const m=smTot(w),S=d&&d.s||[],T=S.reduce((a,x)=>a+x[1],0);if(!m||T<SMMIN)return null;
+ const baj=k=>S.reduce((a,x)=>a+(x[0]<k?x[1]:0),0),yo=S.some(x=>x[0]===m)?1:0,N=T-yo,b=baj(m);let f=0;while(m+f<115&&baj(m+f)<N/2)f++;
+ return{p:Math.floor(100*b/N),top:!S.some(x=>x[0]>m),f};
+}
+const smTit=n=>{const t=rtTipo(n),x=RTTX[t][0];return t==='co'?x:x.split(',')[0]}; // sin «el reto difícil»
+const smPct=p=>p+' %',smN=(n,a,b)=>n===1?a:b.replace('#',n),smCur=()=>rtSem(rtN());
+const smFechas=w=>{const o={day:'numeric',month:'long',timeZone:'UTC'},[a,b]=[Math.max(1,w*7-2),w*7+4].map(n=>new Date(Date.UTC(2026,11,23+n)));try{return new Intl.DateTimeFormat(LANG,o).formatRange(a,b)}catch(e){return rtF(w*7-2,o)+' – '+rtF(w*7+4,o)}};
+let SM=null; // semana en pantalla y sus sumas
+function smOpen(){
+ const x=location.hash.match(/^#semana\/(\d+)$/),c=smCur(),w=x&&+x[1]<=c?+x[1]:smTot(c)||!smTot(c-1)?c:c-1;
+ if(w===c-1)try{localStorage.setItem('og-semana',w)}catch(e){}
+ SM={w,d:SMD[w]&&SMD[w].d};smRender();smLee(w).then(d=>{if(SM&&SM.w===w&&d&&$('#v-semana').classList.contains('on')){SM.d=d;smRender()}});
+}
+function smRender(){
+ const{w,d}=SM,c=smCur(),ya=w<c,D=smDias(w),H=rtN(),t=smTot(w),P=smPos(w,d),mx=D.reduce((a,n)=>a+smMax(n),0),ant=smTot(w-1),J=D.filter(n=>RTR[n]),Fa=D.filter(n=>n>0&&n<H&&!RTR[n]),fal=Fa.length;
+ $('#v-semana h2').textContent=ya?'Tu semana':'Tu semana hasta hoy';
+ const nav=`<div class="row">${w>0&&smTot(w-1)?`<button data-go="#semana/${w-1}">Semana anterior</button>`:''}${ya?`<button data-go="#semana/${w+1}">Semana siguiente</button>`:''}</div>`;
+ let h=`<p class="smf" translate="no">${smFechas(w)}</p>`;
+ if(!t){$('#sm').innerHTML=h+`<p>${ya?'No jugaste ningún reto esa semana.':'Todavía no has jugado ningún reto esta semana.'}</p><div class="row"><button class="pri" data-go="#reto">Jugar el reto de hoy</button></div>${nav}`;return}
+ /* cabecera: el puesto si hay gente suficiente y es para presumir; si no, los puntos */
+ const alto=P&&(P.top||P.p>=50),pun=`${t} de ${mx} puntos`;
+ h+=`<div class="smh">${P&&P.top?`<b>${t}</b><p>Nadie ha sumado más puntos que tú.</p>`:alto?`<b>${smPct(P.p)}</b><p>${ya?'de los jugadores sumó menos puntos que tú.':'de los jugadores lleva menos puntos que tú.'}</p><p>${pun}</p>`:`<b>${t}</b><p>puntos de ${mx} posibles</p>`}`;
+ if(P)h+=`<span class="smb" aria-hidden="true"><i style="left:calc(11px + (100% - 22px)*${(P.top?100:P.p)/100})"></i></span>`;
+ if(P&&!alto)h+=`<p>Vas por delante del ${smPct(P.p)} de los jugadores.</p>${P.f?`<p>${ya?smN(P.f,'Te faltó 1 punto para la mitad de arriba.','Te faltaron # puntos para la mitad de arriba.'):smN(P.f,'Con 1 punto más entras en la mitad de arriba.','Con # puntos más entras en la mitad de arriba.')}</p>`:''}`;
+ if(!P&&smOn())h+=`<p>Cuando juegue más gente, aquí verás tu puesto entre todos.</p>`;
+ h+=`<ol class="smd">${D.map(n=>{const r=RTR[n],g=rtGana(r),q=g?'y':r?'n':'z';return `<li class="${q}" aria-label="${rtF(n,{weekday:'long'})}: ${g?smPts(n)+' '+tt('puntos'):tt(r?'sin acertar':'sin hacer')}"><small aria-hidden="true">${rtF(n,{weekday:'narrow'})}</small><b aria-hidden="true">${r?smPts(n):''}</b></li>`}).join('')}</ol></div>`;
+ const L=[];
+ /* el mejor: el que menos gente acertó o, si aún no se sabe, el más difícil con menos intentos */
+ const G=J.filter(n=>rtGana(RTR[n])).map(n=>{const x=d&&d.r&&d.r[n],T=x?x.reduce((a,b)=>a+b,0):0;return{n,a:T>=SMMIN?Math.max(1,Math.round(100*(T-x[4])/T)):null,k:RTNIV.indexOf(rtNiv(n))*10-RTR[n]}}).sort((a,b)=>(a.a??101)-(b.a??101)||b.k-a.k)[0];
+ if(G)L.push([`Tu mejor reto: <span>${smTit(G.n)}</span>`,G.a!=null&&G.a<70?`Solo lo acertó el ${smPct(G.a)} de los jugadores.`:['A la primera.','En dos intentos.','En tres intentos.','En cuatro intentos.'][Math.min(RTR[G.n],4)-1]]);
+ if(ya&&ant&&w>1){const x=t-ant;L.push([x>0?smN(x,'1 punto más que la semana anterior','# puntos más que la semana anterior'):x<0?smN(-x,'1 punto menos que la semana anterior','# puntos menos que la semana anterior'):'Los mismos puntos que la semana anterior','']);}
+ if(fal)L.push([smN(fal,'Te faltó 1 día','Te faltaron # días'),`Podías haber sumado hasta ${Fa.reduce((a,n)=>a+smMax(n),0)} puntos más.`]);
+ else if(J.length===7)L.push(['Semana completa','Has jugado los siete días.']);
+ const rac=rtRacha();if(rac>1)L.push([`${rac} retos seguidos`,RTR[H]?'Vuelve mañana para no perder la racha.':'Juega hoy para no perder la racha.']);
+ h+=`<h3>Lo más destacado</h3><ul class="sml">${L.map(([a,b])=>`<li><b>${a}</b>${b?`<small>${b}</small>`:''}</li>`).join('')}</ul>
+ <div class="row"><button class="pri" data-sm="share">Compartir mi semana</button>${RTR[H]?'':'<button data-go="#reto">Jugar el reto de hoy</button>'}</div><p class="hint" id="sm-s" role="status"></p>`;
+ /* lo que viene: del reto siguiente al domingo; si ya es domingo, la semana que viene */
+ const h1=RTR[H]?H+1:H,F=smDias(rtSem(h1)).filter(n=>n>=h1);
+ h+=`<h3>Lo que viene</h3><ul class="sml">${F.map(n=>`<li><b>${smTit(n)}</b><small>${rtF(n,{weekday:'long'})} · ${tt(rtNiv(n))} · ${tt(smMax(n)+' puntos')}</small></li>`).join('')}</ul>${nav}
+ <p class="hint">A la primera, un reto fácil vale 10 puntos; uno medio, 15; uno difícil, 20, y uno muy difícil, 25. Con cada fallo vale menos, y si no sale te llevas algunos por jugar. Solo cuentan los retos hechos en su día.</p>${smOn()?'<p class="hint">Para compararte sumamos tu resultado al de todos, sin tu nombre ni nada que te identifique. <a href="privacidad.html">Privacidad</a></p>':''}`;
+ $('#sm').innerHTML=h;smImg=null;smPinta(w,t,mx,P,D).then(b=>{if(SM&&SM.w===w)smImg=b},()=>{});
+}
+/* tarjeta de Inicio: el resumen de la semana pasada, hasta que se abre */
+const smCard=()=>{const w=smCur()-1,t=smTot(w);let v=null;try{v=localStorage.getItem('og-semana')}catch(e){}return !t||v!==null&&+v>=w?'':`<a class="rth" href="#semana/${w}"><span class="rq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>El resumen de tu semana</b><small>${smN(t,'1 punto. Mira cómo has quedado.','# puntos. Mira cómo has quedado.')}</small></span></a>`};
+/* al acabar el reto de hoy: cómo va la semana */
+function smLinea(){
+ const w=smCur(),t=smTot(w),pon=P=>{const e=$('#rt-sm');if(e)e.innerHTML=`<b>+${smPts(rtN())} puntos</b>${smN(t,'Llevas 1 punto esta semana.','Llevas # puntos esta semana.')}${P?P.top?' <span>Nadie lleva más que tú.</span>':P.p>=50?` <span>Vas por delante del ${smPct(P.p)} de los jugadores.</span>`:P.f?` <span>${smN(P.f,'Con 1 punto más entras en la mitad de arriba.','Con # puntos más entras en la mitad de arriba.')}</span>`:'':''} <a href="#semana/${w}">Ver mi semana</a>`};
+ if(!t)return;pon(smPos(w,SMD[w]&&SMD[w].d));smLee(w).then(d=>{if(d&&RT&&RT.n===rtN())pon(smPos(w,d))});
+}
+/* imagen para compartir (1080 x 1350) */
+let smImg=null;
+async function smPinta(w,t,mx,P,D){
+ const f="'Plus Jakarta Sans Variable',system-ui,sans-serif",o=new Image();o.src='icons/oreja.webp';await Promise.all([o.decode(),document.fonts.load('800 80px '+f),document.fonts.load('600 40px '+f)]);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),G=g.createRadialGradient(400,360,60,540,700,1000);
+ G.addColorStop(0,'#2f7f68');G.addColorStop(1,'#0d3b2f');g.fillStyle=G;g.fillRect(0,0,1080,1350);
+ const T=(s,x,y,z,col,p=800,a='left',an=900)=>{g.textAlign=a;g.fillStyle=col;do g.font=`${p} ${z}px ${f}`;while(g.measureText(s).width>an&&z--);g.fillText(s,x,y)};
+ T(tt('Mi semana de retos'),80,150,68,'#fffdf7');T(smFechas(w),80,212,36,'#f2cd84',600);
+ g.drawImage(o,0,0,660,968,650,270,382,560);
+ const alto=P&&!P.top&&P.p>=50;
+ T(alto?smPct(P.p):''+t,72,540,alto?200:260,'#f2cd84',800,'left',570);
+ const tx=alto?tt('de los jugadores sumó menos puntos que yo.'):P&&P.top?tt('Nadie ha sumado más puntos que yo.'):tt(`puntos de ${mx} posibles`);
+ let y=620,l='';g.font=`600 44px ${f}`;for(const p of tx.split(' ')){if(l&&g.measureText(l+' '+p).width>530){T(l,80,y,44,'#fffdf7',600);y+=56;l=p}else l+=(l?' ':'')+p}T(l,80,y,44,'#fffdf7',600);
+ if(alto)T(tt(`${t} de ${mx} puntos`),80,y+72,40,'#c3d3cd',600);
+ D.forEach((n,i)=>{const r=RTR[n],x=80+i*134,k=rtGana(r);T(rtF(n,{weekday:'narrow'}),x+58,930,34,'#c3d3cd',600,'center');g.beginPath();g.roundRect(x,952,116,116,26);if(k){g.fillStyle='#5fd6a0';g.fill()}else{g.strokeStyle='#ffffff66';g.lineWidth=4;g.stroke()}if(r)T(''+smPts(n),x+58,1030,58,k?'#10201a':'#fffdf7',800,'center')});
+ T(tt('¿Me ganas la semana que viene?'),80,1190,48,'#fffdf7');T('acordora.com',80,1262,42,'#f2cd84',700);
+ return new Promise((s,n)=>c.toBlob(b=>b?s(b):n(),'image/png'));
+}
+$('#v-semana').addEventListener('click',async e=>{
+ if(!e.target.closest('[data-sm=share]'))return;medir('Resumen compartido');
+ const m=$('#sm-s'),url='https://acordora.com/reto/'+(LANG==='es'||!LANGS.some(l=>l[0]===LANG)?'':LANG+'/'),t=tt('¿Me ganas la semana que viene?')+'\n'+url;
+ if(smImg){const F=new File([smImg],'acordora.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[F]}))try{await navigator.share({files:[F],text:t});return}catch(x){if(x.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(smImg);a.download='acordora.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);m.textContent='Imagen descargada.';return}
+ m.textContent=await copiaEnlace(t)?'Copiado. Pégalo donde quieras.':url;
+});
 const rtPara=()=>{rtT.forEach(clearTimeout);rtT=[];document.querySelectorAll('#v-reto .sue').forEach(e=>e.classList.remove('sue'))};
 /* toca el reto o un intento, y va marcando los cuadros de la fila k. m: ayuda con la que se oye */
 function rtSuena(seq,k,m){
@@ -4140,9 +4270,9 @@ function rtToca(id,m){
 }
 function rtLuz(k,L,g){if(k==null)return;for(let i=0;i<=L;i++)rtT.push(setTimeout(()=>{document.querySelectorAll(`.rtf[data-f="${k}"]>span`).forEach((e,j)=>e.classList.toggle('sue',j===i))},60+i*g*1000))}
 const rtFila=()=>rtFin()?RT.a.length?RT.a.length-1:0:RT.a.length;
-/* el enlace lleva a reto/, una página que solo existe para que WhatsApp y las redes muestren la imagen del reto */
-const rtShare=()=>{const r=RTR[RT.n],E={y:'🟩',n:'⬛'},ok=rtGana(r),A=RT.a.map(a=>rtNota(a,RT.seq).map(x=>E[x]).join(''));
- return `Acordora · ${tt('Reto')} ${RT.n} · ${tt(RTTX[RT.t][0].split(',')[0])}\n${A.length?A.join(RT.u?'':'\n')+' ':''}${ok?r:'X'}/${RTMAX} 🎸\n${tt(!ok?'Yo no lo he sacado. ¿Y tú?':r===1?'¿Lo sacas tú también a la primera?':'¿Lo sacas en menos intentos que yo?')}\nhttps://acordora.com/reto/${LANG==='es'||!LANGS.some(l=>l[0]===LANG)?'':LANG+'/'}`};
+/* el enlace lleva a este mismo reto a través de reto/, una página que solo existe para que WhatsApp y las redes muestren la imagen del reto */
+const rtShare=()=>{const r=rtRes(RT.n),E={y:'🟩',n:'⬛'},ok=rtGana(r),A=RT.a.map(a=>rtNota(a,RT.seq).map(x=>E[x]).join(''));
+ return `Acordora · ${tt('Reto')} ${RT.n} · ${tt(RTTX[RT.t][0].split(',')[0])}\n${A.length?A.join(RT.u?'':'\n')+' ':''}${ok?r:'X'}/${RTMAX} 🎸\n${tt(!ok?'Yo no lo he sacado. ¿Y tú?':r===1?'¿Lo sacas tú también a la primera?':'¿Lo sacas en menos intentos que yo?')}\nhttps://acordora.com/reto/${LANG==='es'||!LANGS.some(l=>l[0]===LANG)?'':LANG+'/'}#${RT.n}`};
 $('#v-reto').addEventListener('click',async e=>{
  const b=e.target.closest('[data-rt]');if(!b||!RT)return;const a=b.dataset.rt;
  if(a==='play'){rtSuena(RT.seq,rtFila());return}
@@ -4160,14 +4290,15 @@ $('#v-reto').addEventListener('click',async e=>{
  }else if(a==='del')RT.c.pop();
  else if(a==='ok'&&RT.c.length===L){
   RT.a.push(RT.c);RT.c=[];RT.nu=1;const win=RT.a.at(-1).every((d,i)=>d===RT.seq[i]);
-  try{localStorage.setItem('og-reto-hoy',JSON.stringify({n:RT.n,a:RT.a}))}catch(x){}
-  if(win||RT.a.length>=RTMAX){RTR[RT.n]=win?RT.a.length:6;try{localStorage.setItem('og-reto',JSON.stringify(RTR))}catch(x){}
+  RTI[RT.n]=RT.a;for(const i in RTI)if(+i<rtDesde())delete RTI[i];try{localStorage.setItem('og-reto-int',JSON.stringify(RTI))}catch(x){}
+  if(win||RT.a.length>=RTMAX){const tar=RT.n<rtN();(tar?RTA:RTR)[RT.n]=win?RT.a.length:6;try{localStorage.setItem(tar?'og-retoA':'og-reto',JSON.stringify(tar?RTA:RTR))}catch(x){}
+   if(!tar)smApunta(RT.n);
    medir('Reto terminado');rAdd();rtRender();if(win)rtSuena(RT.seq,RT.a.length-1);$('#rt-r').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  }
  const f=a==='d'?`[data-d="${b.dataset.d}"]`:a==='del'&&RT.c.length?'[data-rt=del]':'[data-rt=d]:not(:disabled)';rtRender();const n=document.querySelector('#rt-p '+f);if(n)n.focus({preventScroll:true});
  if(a==='ok'){const r=$('#v-reto .tband').getBoundingClientRect();if(r.top<0)$('#rt-b').scrollIntoView({block:'center',behavior:'smooth'})}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const v=location.hash.slice(1);if(v==='reto'&&RT&&RT.n!==rtN())rtOpen();else if(v===''||v==='inicio')renderInicio()}); // a medianoche hay reto nuevo
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const v=location.hash.slice(1);if(v==='reto'&&RT&&RT.n!==rtN())rtOpen();else if(v===''||v==='inicio')renderInicio();smEnvia()}); // a medianoche hay reto nuevo
 
 /* ---------- Recordatorio diario ----------
    Una web no puede programar avisos por su cuenta: los manda un servidor a la hora elegida (supabase/functions/recordatorio).
@@ -4203,6 +4334,7 @@ async function avTxt(){
  if(!AV.on||!('caches' in window))return;
  const n=rStreak();let ult='';for(let k=0;k<2;k++)if((RA.d[dkey(dago(k))]||0)>=RA.g){ult=dkey(dago(k));break}
  const a={ult,hecho:tt('Hoy ya has practicado. ¡Bien hecho!'),racha:n===1?tt('Ayer empezaste tu racha. Practica hoy para no perderla.'):tt('Llevas '+n+' días seguidos. Practica hoy para no perder la racha.'),nada:tt('Hoy toca practicar. Con cinco minutos basta.')};
+ const w=rtSem(rtN());if(smTot(w)){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7||7);a.dia=dkey(d);a.sem=tt('Ya está el resumen de tu semana de retos. Mira cómo has quedado.')} // el lunes
  try{await(await caches.open('og-aviso')).put('aviso',new Response(JSON.stringify(a),{headers:{'Content-Type':'application/json'}}))}catch(e){}
 }
 /* al cumplir el objetivo de hoy, ya no hace falta el aviso de hoy */
@@ -4282,7 +4414,7 @@ $('#c-share').onclick=async()=>{
 };
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.currentTarget.querySelector('b');if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
- clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil','og-reto','og-reto-hoy'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
+ clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil','og-reto','og-reto-hoy','og-retoA','og-reto-int','og-reto-cola','og-semana'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
 };
 let sgKey='';
 function route(){
@@ -4305,7 +4437,7 @@ function route(){
  if(v==='esc-oido'&&ok&&eq.lv!==+p)setEq(+p);
  if(v==='escala'){if(bt&&bt.id!==p)btStop(true),$('#btnow').hidden=true;if(esc.id!==p){esc.id=p;esc.pos=0}renderEsc()}else{btStop();clearHl()}
  if(v==='cancion'&&ok){if(sgKey!==p+p2||!SG){sgKey=p+p2;sgOpen(p,p2)}}else{sgKey='';sgStop();if(sgCur)mmStop()}
- if(lprogReady){if(['lecciones','lecciones-escalas','lecciones-ritmo','primeros-pasos','sacar-de-oido'].includes(v))renderLes();renderHubs();if(v==='inicio')renderInicio();if(v==='reto')rtOpen()}
+ if(lprogReady){if(['lecciones','lecciones-escalas','lecciones-ritmo','primeros-pasos','sacar-de-oido'].includes(v))renderLes();renderHubs();if(v==='inicio')renderInicio();if(v==='reto')rtOpen();if(v==='semana')smOpen()}
  renderMet();setTopH();imGo();
  if(v!=='tocar'&&v!=='leccion'&&mstate!=='off')mstate='idle';
  if(v==='tocar'&&menu&&mstate!=='off')mstate='idle';
@@ -4331,11 +4463,11 @@ STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
 /* Para la cuenta opcional (cuenta.js): volver a leer el progreso guardado y repintar */
 window.OG={reload(){
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
- st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');RTR=rd('og-reto');
+ st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');RTR=rd('og-reto');RTA=rd('og-retoA');
  lprog=rd('og-lec2');lprogE=rd('og-lecE');lprogM=rd('og-lecM');lprogO=rd('og-lecO');lprogP=rd('og-lecP');
  const v=(location.hash||'#inicio').slice(1).split('/')[0];
  renderLes();renderStats();renderHubs();renderRacha();
- if(PF.done&&OB&&!OB.re){OB=null;route()}else if(PF.done||v!=='inicio')renderInicio();if(v==='reto')rtOpen();avHecho(); // con progreso recuperado, la bienvenida sobra
+ if(PF.done&&OB&&!OB.re){OB=null;route()}else if(PF.done||v!=='inicio')renderInicio();if(v==='reto')rtOpen();if(v==='semana')smOpen();avHecho(); // con progreso recuperado, la bienvenida sobra
 }};
 const boot=()=>{applyCfg();renderLv();renderAll();renderModes();idle();setTopH();route()};
 if(LANG==='es'){LA.splice(0,12,...LAN.es);boot();avBoot()}else{document.documentElement.classList.add('trw');LA.splice(0,12,...(LAN[LANG]||LAN.es));NO.splice(0,12,...(NOL[LANG]||NO0));boot();setLang(LANG).finally(()=>{renderAll();route();avBoot();document.documentElement.classList.remove('trw')});setTimeout(()=>document.documentElement.classList.remove('trw'),2500)}

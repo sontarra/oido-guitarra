@@ -1,5 +1,5 @@
 /* Acordora: cuenta opcional para guardar el progreso.
-   Sin cuenta no se conecta a ningún sitio y la app funciona igual: el progreso vive en el
+   Sin cuenta la app funciona igual: el progreso vive en el
    dispositivo (localStorage) y la cuenta solo guarda una copia que se combina entre dispositivos.
    La cuenta solo aparece en la app si está activada alguna forma de entrar: google o correo.
    La key es la pública de Supabase (publishable): puede verse, porque los permisos los pone la
@@ -13,8 +13,8 @@ const $c=s=>document.querySelector(s);
 /* ---------- Qué se guarda y cómo se combina ---------- */
 const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM']; /* mejor resultado por lección o canción */
 const COUNT=['og-stats','og-tocar','og-fallos'];                                     /* contadores */
-const RETO='og-reto';                                                              /* reto del día: intentos de cada día (1 a 5; 6 = sin acertar) */
-const KEYS=[...STARS,...COUNT,'og-racha','og-perfil',RETO];
+const RETO=['og-reto','og-retoA'];                                                             /* reto del día: intentos de cada día (1 a 5; 6 = sin acertar), y los jugados después, desde el archivo */
+const KEYS=[...STARS,...COUNT,'og-racha','og-perfil',...RETO];
 const okK=k=>/^[\w:#-]{1,32}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k),isO=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(x,m)=>Number.isFinite(x)?Math.max(0,Math.min(m,Math.round(x))):0;
 const same=(a,b)=>canon(a)===canon(b);
 const canon=v=>JSON.stringify(v,(k,x)=>isO(x)?Object.keys(x).sort().reduce((o,i)=>(o[i]=x[i],o),{}):x);
@@ -26,7 +26,7 @@ function clean(k,v){
  if(STARS.includes(k)){for(const i in v)if(okK(i)&&Number.isFinite(v[i]))o[i]=num(v[i],3);return o}
  if(COUNT.includes(k)){for(const i in v)if(okK(i)&&isO(v[i])){o[i]={};for(const f of k==='og-fallos'?['n','e']:['ok','n','s','b'])o[i][f]=num(v[i][f],1e7)}return o}
  if(k==='og-racha'){o.g=[1,2,3,5].includes(v.g)?v.g:1;o.d={};const l=lim();if(isO(v.d))for(const i in v.d)if(/^\d{4}-\d\d-\d\d$/.test(i)&&i>=l)o.d[i]=num(v.d[i],1e4);return o}
- if(k===RETO){for(const i of Object.keys(v).filter(i=>/^\d{1,5}$/.test(i)&&v[i]>=1&&v[i]<=6).sort((a,b)=>b-a).slice(0,400))o[i]=num(v[i],6);return o}
+ if(RETO.includes(k)){for(const i of Object.keys(v).filter(i=>/^\d{1,5}$/.test(i)&&v[i]>=1&&v[i]<=6).sort((a,b)=>b-a).slice(0,400))o[i]=num(v[i],6);return o}
  if([0,1,2].includes(v.lv)&&['ac','esc','oido'].includes(v.obj)&&v.done)return{lv:v.lv,obj:v.obj,done:true};
  return{};
 }
@@ -43,7 +43,7 @@ function merge(a,b,z){
   if(STARS.includes(k)){o[k]={...x};for(const i in y)o[k][i]=Math.max(x[i]||0,y[i])}
   else if(COUNT.includes(k)){o[k]={};for(const i of new Set([...Object.keys(x),...Object.keys(y)]))o[k][i]=!x[i]?y[i]:!y[i]?x[i]:three(x[i],y[i],w&&w[i],()=>x[i].n>y[i].n?x[i]:y[i])}
   else if(k==='og-racha'){const d={...x.d};for(const i in y.d)d[i]=Math.max(x.d[i]||0,y.d[i]);o[k]={g:three(x.g,y.g,w&&w.g,()=>Object.keys(y.d).length?y.g:x.g),d}}
-  else if(k===RETO){o[k]={...x};for(const i in y)o[k][i]=Math.min(x[i]||6,y[i])}
+  else if(RETO.includes(k)){o[k]={...x};for(const i in y)o[k][i]=Math.min(x[i]||6,y[i])}
   else o[k]=!y.done?x:!x.done?y:three(x,y,w,()=>y);
  }
  return o;
