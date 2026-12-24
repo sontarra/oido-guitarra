@@ -16,7 +16,9 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
 ### Reto del día
-- Cada día, una progresión de cuatro acordes para sacar de oído en cinco intentos, la misma para todos (sale de la fecha, sin servidor). De lunes a viernes hay cuatro acordes posibles; el fin de semana, seis. Al acabar se comparte el resultado con cuadros de colores, sin desvelar la solución, y cuenta para la racha. En Inicio, en Practicar y en https://acordora.com/#reto.
+- Uno al día, el mismo para todos (sale de la fecha, sin servidor), con cuatro intentos. Lunes, miércoles y viernes, cuatro acordes; martes y sábado, una melodía de cinco notas; jueves, adivinar una canción por sus primeras notas; domingo, el difícil: cinco acordes.
+- Solo se dice qué está en su sitio, para que haga falta escuchar. Con cada fallo se abre una ayuda: nota a nota, solo el bajo, más lento, comparar con la casa o más notas de la canción.
+- Al acabar: racha, calendario, estadísticas y «Retar a un amigo», que comparte los cuadros de colores y la dirección `reto/`. Esa página tiene imagen propia en 6 idiomas (se genera con `node herramientas/reto.mjs`) y lleva a la app. En Inicio, en Practicar y en https://acordora.com/#reto.
 
 ### Escalas
 - 10 escalas: pentatónica menor y mayor, blues, mayor, menor natural, menor armónica, dórica, frigia, lidia y mixolidia.
@@ -172,3 +174,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Recordatorio diario de práctica con avisos en el móvil y el ordenador (24 dic)
 - [x] Al acabar la primera lección o el primer reto, la app ofrece el recordatorio (24 dic)
 - [ ] Comprobar que el recordatorio llega en un iPhone con la app instalada y en un Android
+- [x] Reto del día mejorado (24 dic): cuatro intentos y solo se dice qué está en su sitio, para que no se pueda ganar sin escuchar; una ayuda de oído con cada fallo; un reto distinto según el día (acordes, melodía, adivinar la canción y uno difícil el domingo); racha, calendario y estadísticas
+- [x] Página propia para compartir el reto (`reto/`, con imagen y texto en los 6 idiomas; se genera con `node herramientas/reto.mjs`)
+- [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
+- [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás
