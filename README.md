@@ -32,6 +32,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
+- **Grábate y compara**: grabas lo que tocas (una canción, práctica libre o lo que escribas) y comparas dos grabaciones de fechas distintas, al mismo volumen. Hasta 5 minutos cada una. Se guardan solo en el dispositivo (IndexedDB `acordora`), no en la cuenta, y se pueden descargar.
 
 - **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar, compartir, enviar una opinión y privacidad).
 
@@ -161,3 +162,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] 12 canciones más, todas de dominio público (24 dic): La cucaracha, Clementine, Oh, du lieber Augustin, Drunken Sailor, Au clair de la lune, Amazing Grace, Red River Valley, Auld Lang Syne, Canción de cuna de Brahms, O Tannenbaum, Adeste fideles y Korobéiniki, con acordes, melodía y modos de oído
 - [x] 14 lecciones más para principiantes (24 dic): 9 en Primeros pasos y 5 en Ritmo y cambios
 - [ ] Probar con guitarra las canciones y lecciones nuevas
+- [x] Grábate y compara, en Herramientas (24 dic)
+- [ ] Probar Grábate y compara con guitarra en iPhone y en Android: que se oiga bien y que la descarga funcione
