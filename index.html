@@ -1574,9 +1574,12 @@ function sesion(){
  if(mudo.paused){const q=mudo.play();if(q)q.catch(()=>{})}
 }
 /* Cadena de sonido: guitarra → resonancias de la caja → sala (reverberación suave) → altavoz */
+const ANDR=/Android/.test(navigator.userAgent);
 function ac(){
  if(!ctx){
-  ctx=new(window.AudioContext||window.webkitAudioContext)();
+  // Android pide el sonido en trozos de unos pocos milisegundos: si el móvil no llega a tiempo, cruje. Con 30 ms de margen no se nota
+  // el retraso, y con más (40 u 80) la lección de rasgueo empieza a fallar golpes, porque el reloj del audio avanza a saltos de ese tamaño
+  ctx=new(window.AudioContext||window.webkitAudioContext)(ANDR?{latencyHint:.03}:{});
   master=ctx.createGain();master.gain.value=.55*cfgS.vol/70;
   const pk=(f,g,q)=>{const b=ctx.createBiquadFilter();b.type='peaking';b.frequency.value=f;b.gain.value=g;b.Q.value=q;return b};
   tone={air:pk(105,5,1.4),top:pk(215,3,2),box:pk(450,-2.5,1),pres:pk(2600,2,.8),lp:ctx.createBiquadFilter()};
@@ -1590,7 +1593,7 @@ function ac(){
   // las muestras grabadas ya traen la caja: entran después de la ecualización de cuerpo
   masterS=ctx.createGain();masterS.gain.value=SMPV*cfgS.vol/70;masterS.connect(tone.pres);
   tone.lp.connect(comp);
-  const sr=ctx.sampleRate,L=Math.floor(sr*1.7),ir=ctx.createBuffer(2,L,sr);
+  const sr=ctx.sampleRate,L=Math.floor(sr*(ANDR?1.1:1.7)),ir=ctx.createBuffer(2,L,sr); // sala: en Android, más corta: el sonido cuesta casi un 20 % menos y la cola ya casi no se oye
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const t=i/sr;lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.exp(-t/.38)*(t<.012?t/.012:1)}}
   const cv=ctx.createConvolver();cv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.17;
   tone.lp.connect(cv).connect(wet).connect(comp);
@@ -1639,8 +1642,13 @@ function buf(m,v){
 }
 /* Muestras grabadas: FluidR3 GM (Frank Wen), licencia CC BY 3.0. Una cada 3 semitonos; las demás notas se afinan desde la más cercana */
 const SMPR={gs:[40,82],gn:[40,82],bs:[28,52]},SMP={gs:{},gn:{},bs:{}},SMPL={};
-function loadSmp(k){if(SMPL[k]||!ctx)return;SMPL[k]=1;const[a,b]=SMPR[k];
- for(let m=a;m<=b;m+=3)fetch('samples/'+k+'/'+m+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(x=>new Promise((ok,ko)=>ctx.decodeAudioData(x,ok,ko))).then(bf=>{SMP[k][m]=bf}).catch(()=>{})}
+const SMPOK={};
+function loadSmp(k){if(SMPL[k])return;SMPL[k]=1;const[a,b]=SMPR[k],L=[],c=ctx||new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000);
+ for(let m=a;m<=b;m+=3)L.push(fetch('samples/'+k+'/'+m+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(x=>new Promise((ok,ko)=>c.decodeAudioData(x,ok,ko))).then(bf=>{SMP[k][m]=bf}).catch(()=>{}));
+ Promise.all(L).then(()=>{SMPOK[k]=1})}
+/* Las muestras se piden al tocar la pantalla por primera vez: así el primer sonido no coincide con descargarlas y decodificarlas, que en un móvil modesto lo entrecorta */
+const smpPre=()=>{try{loadSmp(nylon()?'gn':'gs')}catch(e){}};
+addEventListener('pointerdown',smpPre,{once:true,passive:true});
 function smp(k,m){const[a,b]=SMPR[k],r=Math.max(a,Math.min(b,a+Math.round((m-a)/3)*3));return SMP[k][r]?{b:SMP[k][r],r}:null}
 function note(m,t,vel,dur){
  const S=smp(nylon()?'gn':'gs',m);if(S)return noteS(m,t,vel,dur,S);
@@ -4099,6 +4107,7 @@ const rtRacha=()=>{const n=rtN();let k=RTR[n]?n:n-1,s=0;while(RTR[k]){s++;k--}re
 const rtTxt=()=>{const n=rtN(),r=RTR[n],s=rtRacha();return(r?(rtGana(r)?'Acertado. ':'Hecho. ')+RTMAN[rtTipo(n+1)]:'Hoy: '+RTTX[rtTipo(n)][0].toLowerCase()+'.')+(s>1?' '+s+' retos seguidos.':'')};
 const rtNota=(a,s)=>a.map((d,i)=>d===s[i]?'y':'n');
 function rtOpen(){
+ smpPre();
  const h=location.hash.match(/^#reto\/(\d+)$/),x=h&&+h[1],n=x&&x>=rtDesde()&&x<rtN()?x:rtN();if(h&&n!==x)history.replaceState(null,'','#reto');
  if(!RT||RT.n!==n){RT=rtDe(n);RT.a=[];RT.c=[];RT.nu=0;
   let a=RTI[n];try{const h=JSON.parse(localStorage.getItem('og-reto-hoy')||'{}');if(!a&&h.n===n)a=h.a}catch(e){} // og-reto-hoy: versiones anteriores
@@ -4264,8 +4273,9 @@ $('#v-semana').addEventListener('click',async e=>{
 });
 const rtPara=()=>{rtT.forEach(clearTimeout);rtT=[];document.querySelectorAll('#v-reto .sue').forEach(e=>e.classList.remove('sue'))};
 /* toca el reto o un intento, y va marcando los cuadros de la fila k. m: ayuda con la que se oye */
-function rtSuena(seq,k,m){
+function rtSuena(seq,k,m,n=0){
  rtPara();ac();
+ if(n<25&&!SMPOK[nylon()?'gn':'gs']){rtT.push(setTimeout(()=>rtSuena(seq,k,m,n+1),60));return} // espera las muestras, 1,5 s como mucho
  if(RT.t==='dz'||RT.t==='fa'){rtToca(seq[0],m);return}
  if(RT.t==='cu'){ // las seis cuerdas, una por una, y luego todas juntas
   stopAll();const t0=ctx.currentTime+.08,g=m==='len'?1.3:.62,x=i=>OPEN[i]+(i===seq[0]>>1?(seq[0]%2?.5:-.5):0);
