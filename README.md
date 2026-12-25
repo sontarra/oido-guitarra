@@ -12,6 +12,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Lecciones de acordes**: 42 lecciones en 8 unidades (mayores, menores, Do y Sol, tonalidades, séptimas, antes de la cejilla, cejillas y maestría). Todas abiertas: en orden o la que quieras. Cada lección tiene su propia pantalla con 3 pasos: Aprende (diagramas, consejos y sonido), Escucha (5 preguntas de oído, sin guitarra) y Toca (10 acordes con micrófono). Al final: estrellas y lista de acordes confundidos. Si el micro no está seguro de lo que ha oído, no cuenta como fallo, y se puede saltar un ejercicio.
 - **Lecciones de ritmo y cambios**: 21 lecciones en 4 unidades (rasgueo, cambios de acorde, progresiones de canciones y cambios para tus canciones). En Toca la app escucha mientras tocas con cuenta atrás y pulsos en pantalla: mide si los golpes van a tiempo (rasgueo) y si en cada compás suena el acorde bueno (cambios).
 - **Repaso de fallos**: la app guarda los acordes que fallas en las lecciones y prepara una lección de repaso con ellos (aparece en Lecciones de acordes). Cada acierto en el repaso los va quitando.
+- **Historial de práctica**: además de los fallos, la app apunta en `og-prac` con qué se confunde cada acorde, qué cambios y compases cuestan, si se entra tarde o pronto y cuándo fue. Lo que el micro no oye no se apunta. Se guarda en el dispositivo y, con cuenta, también en ella; como mucho, los 400 datos más recientes. El formato está explicado en `index.html`, junto a `hpAdd`. Aún no se usa en ninguna pantalla.
 - **Entrena**: mayor/menor, tipo de acorde, grados y progresiones.
 - **Tocar**: ejercicios con micrófono: la app toca un acorde y tú lo tocas en tu guitarra.
 
@@ -190,4 +191,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Archivo de los últimos 30 retos, con el progreso guardado (24 dic)
 - [x] Resumen de la semana con el puesto entre todos los jugadores (24 dic)
 - [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
+- [x] Historial de práctica (`og-prac`, sin nada a la vista): acordes que cuestan de oído y con la guitarra, confusiones, cambios, ritmo y compases de canciones, para preparar clases a medida más adelante (25 dic)
 - [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás

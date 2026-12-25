@@ -2026,7 +2026,7 @@ function judge(acc,bass){
  const heard=out?rg.c:rp.c,ok=same(heard,tq.target),T=tq.target,tn=cn(T.r,T.q),hn=cn(heard.r,heard.q);
  if(!ok&&!out&&tq.pool.length>1){const rr=rank(acc,tq.pool,bass);if(rr[0].s<.5||rr[0].s-rr[1].s<.03){setStat('No estoy seguro de lo que he oído','Rasguea otra vez, despacio y dejando sonar todas las cuerdas. Esto no cuenta como fallo.');armT=setTimeout(arm,700);return}}
  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('hit',!out&&same(tq.opts[+o.dataset.i],heard)));
- if(tq.tries===0){const s=TS();s.n++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;tsave();if(les!=null){lrun.n++;if(ok)lrun.ok++;else lrun.err.push([tn,hn]);fsAdd(T,ok,!!(lesObj&&lesObj.rev))}renderLv()}
+ if(tq.tries===0){const s=TS();s.n++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;tsave();if(les!=null){lrun.n++;if(ok)lrun.ok++;else lrun.err.push([tn,hn]);fsAdd(T,ok,!!(lesObj&&lesObj.rev))}hpAcorde('m',T,ok,heard);hpSave();renderLv()}
  tq.tries++;
  if(ok){
   setStat(tq.tries>1?'¡Ahora sí! Era '+tn:'¡Bien! Era '+tn,'Siguiente ejercicio en un momento…');
@@ -2332,6 +2332,23 @@ const kn=k=>{const c=kc(k);return cn(c.r,c.q)};
 /* Estadística de fallos por acorde (para el repaso) */
 let FS={};try{FS=JSON.parse(localStorage.getItem('og-fallos')||'{}')}catch(e){}
 function fsAdd(c,ok,rev){const k=c.r+':'+c.q,s=FS[k]||(FS[k]={n:0,e:0});s.n++;if(!ok)s.e++;else if(rev)s.e=Math.max(0,s.e-1);try{localStorage.setItem('og-fallos',JSON.stringify(FS))}catch(e){}}
+/* Historial de práctica (og-prac): qué cuesta más, para preparar clases a medida más adelante. Todavía no se enseña en la app.
+   Clave → {n: veces, e: fallos, d: último día, r: últimos 8 resultados en bits (1 = fallo, detrás de un 1 de guía), t: tarde, p: pronto}
+   o-<acorde> de oído, sin guitarra · m-<acorde> tocado con el micro · xo-/xm-<era>-<se eligió u oyó> confusiones · c-<de>-<a> cambio de acorde
+   s-<canción>-<compás> · t-<canción>-<bpm> entradas de los acordes · r-<rasgueo>-<bpm> golpes. Lo que el micro no oye no se apunta. */
+let HP={};const HPMAX=400,hpLee=()=>{try{const o=JSON.parse(localStorage.getItem('og-prac')||'{}');HP=o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){HP={}}};hpLee();
+const hpDia=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},hpK=c=>c.r+':'+c.q;
+function hpAdd(k,n,e,mal,t,p){const x=HP[k]||(HP[k]={n:0,e:0,d:0,r:1});x.n+=n;x.e+=e;x.d=hpDia();x.r=x.r*2+(mal?1:0);if(x.r>511)x.r=x.r&255|256;if(t)x.t=(x.t||0)+t;if(p)x.p=(x.p||0)+p}
+function hpAcorde(v,c,ok,oido){hpAdd(v+'-'+hpK(c),1,ok?0:1,!ok);if(!ok&&oido)hpAdd('x'+v+'-'+hpK(c)+'-'+hpK(oido),1,0,false)}
+function hpSave(){const K=Object.keys(HP);if(K.length>HPMAX)K.sort((a,b)=>HP[b].d-HP[a].d||(a<b?-1:1)).slice(HPMAX).forEach(k=>delete HP[k]);try{localStorage.setItem('og-prac',JSON.stringify(HP))}catch(e){}}
+function hpCancion(){ // al parar o acabar una canción con el micro: los acordes que ya se han corregido
+ const S=SG.S,id=sgCur,T=SG.tr.filter(x=>x.fin&&x.h);if(!T.length)return;const one=sgOne(S),tp=T.map(x=>x.tp).filter(x=>x!=null);
+ T.forEach(x=>{const i=SG.tr.indexOf(x),a=SG.tr[i-1];hpAcorde('m',kc(x.k),x.ok,x.h);
+  if(a&&a.k!==x.k&&a.h)hpAdd('c-'+a.k+'-'+x.k,1,x.ok?0:1,!x.ok,x.tp===1?1:0,x.tp===-1?1:0);
+  hpAdd('s-'+id+'-'+(x.b%one+1),1,x.ok?0:1,!x.ok)});
+ if(tp.length){const t=tp.filter(x=>x===1).length,p=tp.filter(x=>x===-1).length;hpAdd('t-'+id+'-'+Math.round(SG.bpm/5)*5,tp.length,t+p,t+p>tp.length/3,t,p)}
+ hpSave();
+}
 function weakList(){return Object.entries(FS).filter(([k,s])=>s.e>=1&&QI[k.split(':')[1]]).sort((a,b)=>b[1].e-a[1].e||b[1].e/b[1].n-a[1].e/a[1].n).slice(0,5).map(x=>x[0])}
 function buildRepaso(){const w=weakList();if(w.length<2)return null;return{n:'Repaso de tus fallos',d:'Los acordes que más te cuestan: '+w.map(kn).join(', ')+'.',c:w,o:Math.min(4,w.length),u:0,rev:1}}
 const LN=10;
@@ -2655,7 +2672,7 @@ $('#v-leccion').addEventListener('click',e=>{
  else if(a==='sdemo')lesDemo(LS.step==='a'?'#lneckA':'#lneckT');
  else if(a==='ebplay')ebPlay();
  else if(a==='eba'&&(LS.c==='m'||QC(LS.c))){const q=EB.q,k=+b.dataset.k,ok=k===q.ai;b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button')[q.ai].classList.add('ok');ebAnswer(ok,q.lab[k],q.lab[q.ai])}
- else if(a==='eba'){const q=EB.q,c=q.opts[+b.dataset.k],ok=same(c,q.target);if(EB.first&&!EB.ans)fsAdd(q.target,ok,!!curL().rev);b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button').forEach(x=>{if(same(q.opts[+x.dataset.k],q.target))x.classList.add('ok')});ebAnswer(ok,cn(c.r,c.q),cn(q.target.r,q.target.q))}
+ else if(a==='eba'){const q=EB.q,c=q.opts[+b.dataset.k],ok=same(c,q.target);if(EB.first&&!EB.ans){fsAdd(q.target,ok,!!curL().rev);hpAcorde('o',q.target,ok,c);hpSave()}b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;if(!ok&&!EB.first)document.querySelectorAll('#ebopts button').forEach(x=>{if(same(q.opts[+x.dataset.k],q.target))x.classList.add('ok')});ebAnswer(ok,cn(c.r,c.q),cn(q.target.r,q.target.q))}
  else if(a==='ebnext')ebNew();
  else if(a==='smic'){pideMic().then(ok=>{if(ok===null)return;if(ok){b.hidden=true;spStart();spRender()}else $('#spmsg').innerHTML=micHelp()})}
  else if(a==='sskip'){if(SP.k<SP.seq.length){SP.k++;SP.msg='';SP.pend=null;spRender();if(SP.k>=SP.seq.length)spDone()}}
@@ -2777,18 +2794,19 @@ function ryEval(){
  const L=curL();ryStop();document.querySelectorAll('[data-act="rygo"],[data-act="rydemo"]').forEach(b=>b.disabled=false);ryBeats(-1);
  let sc=0,line='',msg='',err=[],det='';
  if(L.k==='c'){
-  let ok=0;RY.bar.forEach((B,b)=>{const x=B.r=B.r||ryBar(b),exp=kc(RY.seq[b]);if(!x.h)return;fsAdd(exp,x.ok);if(x.ok)ok++;else err.push([kn(RY.seq[b]),cn(x.h.r,x.h.q)])});
+  let ok=0;RY.bar.forEach((B,b)=>{const x=B.r=B.r||ryBar(b),exp=kc(RY.seq[b]);if(!x.h)return;fsAdd(exp,x.ok);hpAcorde('m',exp,x.ok,x.h);if(b&&RY.seq[b]!==RY.seq[b-1]&&RY.bar[b-1].r.h)hpAdd('c-'+RY.seq[b-1]+'-'+RY.seq[b],1,x.ok?0:1,!x.ok);if(x.ok)ok++;else err.push([kn(RY.seq[b]),cn(x.h.r,x.h.q)])});
   sc=ok/RY.bars;line=`${ok} de ${RY.bars} compases con el acorde bueno`;
   det=`<h3 class="grp">Compás a compás</h3><div class="ryres">${ryBars()}</div>`;
   msg=sc>=.9?'¡Cambios limpios y a tiempo!':sc>=.6?'Bien. Fíjate en los compases en rojo: ahí el cambio llegó tarde o el acorde no sonó claro.':'Ve más despacio: prepara los dedos del siguiente acorde durante el último pulso del compás.';
  }else{
   RY.S.forEach(x=>{if(x.d!=null)ryJuzga(x);else x.e='no'});const N=RY.S.length,ct=e=>RY.S.filter(x=>x.e===e).length,hits=ct('ok'),ta=ct('tarde'),pr=ct('pronto'),no=ct('no'),extra=RY.extra;
   sc=Math.max(0,(hits-.25*extra)/N);
+  if(no<N)hpAdd('r-'+L.pat+'-'+L.bpm,N,N-hits,hits<.75*N,ta,pr);
   line=`${hits} de ${N} golpes a tiempo`;
   det=`<h3 class="grp">Golpe a golpe</h3><div class="ryg">${ryGrid(L.pat)}</div>${RYLEY}${hits<N?`<p class="hint">Tarde: ${ta}. Pronto: ${pr}. Sin oír: ${no}.</p>`:''}${extra>2?`<p class="hint">Además he oído ${extra} golpes de más. Recuerda: en los huecos la mano se mueve, pero sin tocar las cuerdas.</p>`:''}`;
   msg=sc>=.9?'¡Muy buen ritmo!':sc>=.6?'Vas bien. Mantén la mano moviéndose siempre, aunque no toques.':'Prueba más despacio o escucha antes cómo suena. Si el micro no te oye bien, acércate un poco más.';
  }
- const st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0,C=CRS.m,prev=C.prog[LS.i]||0;
+ hpSave();const st=sc>=.9?3:sc>=.75?2:sc>=.6?1:0,C=CRS.m,prev=C.prog[LS.i]||0;
  if(st>prev){C.prog[LS.i]=st;csave(C)}LS.done.c=true;
  lesShowEnd(st,line,msg+(st?'':' Necesitas un 60 % para superarla.'),err,det,'En vez de %t te oí %h');
 }
@@ -3362,7 +3380,7 @@ async function sgStart(mic,range){
  SG.timer=setInterval(sgTick,25);sgTick();SG.raf=requestAnimationFrame(sgLoop);
 }
 function sgStop(){
- if(!SG)return;clearInterval(SG.timer);cancelAnimationFrame(SG.raf);
+ if(!SG)return;clearInterval(SG.timer);cancelAnimationFrame(SG.raf);if(SG.mic)hpCancion();
  SG.cells.forEach(c=>c.classList.remove('on'));SG=null;stopAll();ML.hl=-1;document.querySelectorAll('#sgtab .on').forEach(e=>e.classList.remove('on'));if(sgCur)sgIdle();
 }
 function sgTick(hz){
@@ -4414,7 +4432,7 @@ $('#c-share').onclick=async()=>{
 };
 let rsT=0;$('#c-reset').onclick=e=>{
  const b=e.currentTarget.querySelector('b');if(!rsT){b.textContent='¿Seguro? Pulsa otra vez';rsT=setTimeout(()=>{rsT=0;b.textContent='Borrar mi progreso'},4000);return}
- clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-racha','og-perfil','og-reto','og-reto-hoy','og-retoA','og-reto-int','og-reto-cola','og-semana'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
+ clearTimeout(rsT);rsT=0;['og-stats','og-tocar','og-lec','og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-fallos','og-prac','og-racha','og-perfil','og-reto','og-reto-hoy','og-retoA','og-reto-int','og-reto-cola','og-semana'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});if(window.Cuenta)Cuenta.reset();location.reload();
 };
 let sgKey='';
 function route(){
@@ -4463,7 +4481,7 @@ STR=curTun().m.map((m,i)=>({m,n:(6-i)+'ª'}));
 /* Para la cuenta opcional (cuenta.js): volver a leer el progreso guardado y repintar */
 window.OG={reload(){
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
- st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');RTR=rd('og-reto');RTA=rd('og-retoA');
+ st=rd('og-stats').st||{};tst=rd('og-tocar');FS=rd('og-fallos');hpLee();RA=Object.assign({g:1,d:{}},rd('og-racha'));PF=rd('og-perfil');sgP=rd('og-canc');saP=rd('og-sacar');melP=rd('og-cancM');saM=rd('og-sacarM');RTR=rd('og-reto');RTA=rd('og-retoA');
  lprog=rd('og-lec2');lprogE=rd('og-lecE');lprogM=rd('og-lecM');lprogO=rd('og-lecO');lprogP=rd('og-lecP');
  const v=(location.hash||'#inicio').slice(1).split('/')[0];
  renderLes();renderStats();renderHubs();renderRacha();
