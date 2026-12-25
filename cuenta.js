@@ -12,7 +12,8 @@ const $c=s=>document.querySelector(s);
 
 /* ---------- Qué se guarda y cómo se combina ---------- */
 const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM']; /* mejor resultado por lección o canción */
-const COUNT=['og-stats','og-tocar','og-fallos'];                                     /* contadores */
+const COUNT=['og-stats','og-tocar','og-fallos','og-prac'];                           /* contadores */
+const HPMAX=400;                                                                     /* og-prac (historial de práctica): como mucho, los 400 datos más recientes */
 const RETO=['og-reto','og-retoA'];                                                             /* reto del día: intentos de cada día (1 a 5; 6 = sin acertar), y los jugados después, desde el archivo */
 const KEYS=[...STARS,...COUNT,'og-racha','og-perfil',...RETO];
 const okK=k=>/^[\w:#-]{1,32}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k),isO=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(x,m)=>Number.isFinite(x)?Math.max(0,Math.min(m,Math.round(x))):0;
@@ -24,6 +25,8 @@ function lim(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-90)
 function clean(k,v){
  const o={};if(!isO(v))v={};
  if(STARS.includes(k)){for(const i in v)if(okK(i)&&Number.isFinite(v[i]))o[i]=num(v[i],3);return o}
+ if(k==='og-prac'){const K=Object.keys(v).filter(i=>okK(i)&&isO(v[i])&&v[i].n>0).sort((a,b)=>num(v[b].d,1e6)-num(v[a].d,1e6)||(a<b?-1:1)).slice(0,HPMAX);
+  for(const i of K){const x=v[i],y=o[i]={n:num(x.n,1e7),e:num(x.e,1e7),d:num(x.d,1e6),r:num(x.r,511)||1};for(const f of ['t','p'])if(num(x[f],1e7))y[f]=num(x[f],1e7)}return o}
  if(COUNT.includes(k)){for(const i in v)if(okK(i)&&isO(v[i])){o[i]={};for(const f of k==='og-fallos'?['n','e']:['ok','n','s','b'])o[i][f]=num(v[i][f],1e7)}return o}
  if(k==='og-racha'){o.g=[1,2,3,5].includes(v.g)?v.g:1;o.d={};const l=lim();if(isO(v.d))for(const i in v.d)if(/^\d{4}-\d\d-\d\d$/.test(i)&&i>=l)o.d[i]=num(v.d[i],1e4);return o}
  if(RETO.includes(k)){for(const i of Object.keys(v).filter(i=>/^\d{1,5}$/.test(i)&&v[i]>=1&&v[i]<=6).sort((a,b)=>b-a).slice(0,400))o[i]=num(v[i],6);return o}
@@ -41,7 +44,7 @@ function merge(a,b,z){
  for(const k of KEYS){
   const x=clean(k,a[k]),y=clean(k,b[k]),w=z[k]?clean(k,z[k]):undefined;
   if(STARS.includes(k)){o[k]={...x};for(const i in y)o[k][i]=Math.max(x[i]||0,y[i])}
-  else if(COUNT.includes(k)){o[k]={};for(const i of new Set([...Object.keys(x),...Object.keys(y)]))o[k][i]=!x[i]?y[i]:!y[i]?x[i]:three(x[i],y[i],w&&w[i],()=>x[i].n>y[i].n?x[i]:y[i])}
+  else if(COUNT.includes(k)){o[k]={};for(const i of new Set([...Object.keys(x),...Object.keys(y)]))o[k][i]=!x[i]?y[i]:!y[i]?x[i]:three(x[i],y[i],w&&w[i],()=>x[i].n>y[i].n?x[i]:y[i]);if(k==='og-prac')o[k]=clean(k,o[k])}
   else if(k==='og-racha'){const d={...x.d};for(const i in y.d)d[i]=Math.max(x.d[i]||0,y.d[i]);o[k]={g:three(x.g,y.g,w&&w.g,()=>Object.keys(y.d).length?y.g:x.g),d}}
   else if(RETO.includes(k)){o[k]={...x};for(const i in y)o[k][i]=Math.min(x[i]||6,y[i])}
   else o[k]=!y.done?x:!x.done?y:three(x,y,w,()=>y);
