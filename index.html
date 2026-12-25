@@ -2536,7 +2536,7 @@ function lesDemo(sel){
  const t0=ctx.currentTime+.06,d=.3;document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));
  seq.forEach(([st,f],k)=>{note(OPEN[st]+f,t0+k*d,.6,.45);setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));const g=$(sel+` .nd[data-k="${st}-${f}"]`);if(g)g.classList.add('pl');document.querySelectorAll('#sptab .tn').forEach((e,i)=>e.classList.toggle('cur',i===k))},(t0-ctx.currentTime+k*d)*1000)});
  const dur=(t0-ctx.currentTime+seq.length*d+.3)*1000;SP.mute=performance.now()+dur+600;SP.pend=null;
- setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));if(sel==='#lneckT'&&SP.seq.length&&LS.step==='c')spRender()},dur);
+ setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));if(LS.c!=null&&sel==='#lneckT'&&SP.seq.length&&LS.step==='c')spRender()},dur);
 }
 /* Paso 2: Escucha */
 const EB={n:0,ok:0,N:5,q:null,ans:false,first:true};
