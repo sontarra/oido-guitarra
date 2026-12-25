@@ -243,18 +243,22 @@ const PM={on:false,L:[],k:0,mal:0,msg:'',tm:0,H:[],ok:0,mudo:0,
   if(p.a)this.acorde();else this.nota();
  },
  sig(){this.ok=performance.now();this.k++;this.msg='';this.oye()},
- nota(){
-  const buf=new Float32Array(4096),H=this.H;let gol=0,W=null,des=0; // des: desde cuándo crece; gol: cuándo sonó el último golpe; W: el instante en que más creció el sonido tras él
+ nota(){ // al sonar un golpe se guarda cómo sonaba todo justo antes y, durante dos décimas, se mira qué nota ha aparecido y si se mantiene
+  const buf=new Float32Array(4096),H=this.H;let gol=0,on=null;
   this.tm=setInterval(()=>{
-   const now=performance.now(),p=this.paso();if(!p)return;if(now<this.mudo){H.length=0;gol=0;W=null;return}
-   const[sr,rms]=escucha(buf);
-   const E=espectro(buf);if(rms<RU.v*RU.g*1.6)for(let i=0;i<1100;i++)RU.n[i]+=.1*(E[i]/RU.g-RU.n[i]);H.push([now,E]);while(H.length>1&&H[1][0]<=now-130)H.shift();
-   if(!gol&&now-this.ok>150&&rms>.0025&&A.golpe(buf,sr,90,5000)>.32){gol=now;W=null}
-   if(H[0][0]>now-110||now-this.ok<150||rms<.0025)return;
-   const c=crece(H.at(-1)[1],H[0][1],sr),q=p.m[0],a=this.L[this.k-1],oct=!a||a.m[0]===q||(a.m[0]-q)%12,es=x=>x[0]===q||oct&&Math.abs(x[0]-q)===12||p.g==='b'&&x[0]===q+2,mio=c.R.find(es);if(c.r<.06)des=0;else if(!des&&c.r>.12)des=now;if(gol&&now-gol>60&&(!W||c.r>W.r))W=c;
-   if((gol||c.r>.5||'hps'.includes(p.g||'-'))&&des&&now-des>=70&&c.R[0][1]>3*c.R[24][1]&&mio[1]>=.9*c.R[0][1]){this.sig();return}
-   if(gol)this.oido=true;this.sordo(now);
-   if(gol&&now-gol>230){gol=0;const x=W&&W.R[0];if(x&&W.r>.3&&x[1]>3*W.R[24][1]&&W.R.find(es)[1]<.8*x[1]&&now-this.ok>330){this.mal++;this.msg='Has tocado '+A.nm(x[0]%12)+'. Mira la nota marcada.';this.dibuja()}W=null}
+   const now=performance.now(),p=this.paso();if(!p)return;if(now<this.mudo){H.length=0;gol=0;on=null;return}
+   const[sr,rms]=escucha(buf),E=espectro(buf);if(rms<RU.v*RU.g*1.6)for(let i=0;i<1100;i++)RU.n[i]+=.1*(E[i]/RU.g-RU.n[i]);
+   H.push([now,E]);while(H.length>1&&H[1][0]<=now-130)H.shift();
+   if(rms>.0025&&(!gol||now-gol>120)&&A.golpe(buf,sr,90,5000)>.32)gol=now;
+   this.sordo(now);if(H[0][0]>now-110||now-this.ok<150)return;
+   if(!on){const c=crece(E,H[0][1],sr);const g=gol&&now-gol<200;if(rms<.0025||c.r<(g?.1:.12)||!(g||c.r>.5||'hps'.includes(p.g||'-')))return;on={t:now,ref:H[0][1],n:0,k:0,pk:0,v:{}}}
+   const c=crece(E,on.ref,sr),q=p.m[0],x=c.R[0],mio=m=>(c.R.find(y=>y[0]===m)||[0,0])[1]>=(Math.abs(m-x[0])===12?.8:.9)*x[1]&&suya(c.D,m,sr,p.g==='b'?.08:.3);
+   on.pk=Math.max(on.pk,c.s);if(now-on.t<60)return;
+   on.k++;const claro=x[1]>(q<48?2:3)*c.R[24][1]&&c.r>.1&&c.s>.12*on.pk;
+   if(claro){if(mio(q)||p.g==='b'&&x[0]>q&&x[0]<=q+2&&mio(x[0]))on.n++;on.v[x[0]]=(on.v[x[0]]||0)+1}
+   if(on.n>=4&&on.n>=(p.g==='b'?.35:.5)*on.k){this.sig();return}
+   if(now-on.t>(p.g==='b'?500:240)){const[m,n]=Object.entries(on.v).sort((a,b)=>b[1]-a[1])[0]||[0,0];on=null;gol=0;H.length=0;
+    if(n>=6&&(m-q)%12){this.oido=true;this.mal++;this.msg='Has tocado '+A.nm(m%12)+'. Mira la nota marcada.';this.dibuja()}}
   },20);
  },
  sordo(now){if(!this.oido&&!this.msg&&now-this.ini>8000){this.msg='No oigo la guitarra. Acerca el móvil a las cuerdas.';this.dibuja()}},
@@ -263,12 +267,12 @@ const PM={on:false,L:[],k:0,mal:0,msg:'',tm:0,H:[],ok:0,mudo:0,
   this.tm=setInterval(()=>{
    const now=performance.now(),p=this.paso();if(!p||now<this.mudo){c.acc=null;c.ult=now+150;return}
    const[sr,rms]=escucha(buf),g=A.golpe(buf,sr,90,5000);
-   if(now>c.ult&&!c.acc&&rms>.004&&g>.35){this.oido=true;c.acc=new Array(12).fill(0);c.bv=new Array(12).fill(0);c.nb=0;c.t=now}
-   this.sordo(now);if(!c.acc||now-c.t<190)return;
-   const ch=A.croma();ch.c.forEach((v,i)=>c.acc[i]+=v);if(ch.b!=null){c.bv[ch.b]++;c.nb++}
-   const dt=now-c.t;if(dt<420)return;const r=oido(c,p);
+   if(now>c.ult&&!c.acc&&rms>.004&&g>.35){c.fr=[];c.pk=0;c.acc=new Array(12).fill(0);c.bv=new Array(12).fill(0);c.nb=0;c.t=now}
+   this.sordo(now);if(!c.acc)return;c.pk=Math.max(c.pk,rms);if(now-c.t<190)return;
+   const ch=A.croma();ch.c.forEach((v,i)=>c.acc[i]+=v);c.fr.push(ch.c);if(ch.b!=null){c.bv[ch.b]++;c.nb++}
+   const dt=now-c.t;if(dt<420)return;const r=rms>.12*c.pk?oido(c,p):{ok:false};
    if(r.ok){c.acc=null;this.sig();return}
-   if(dt>1150){c.acc=null;c.ult=now+250;if(r.h){this.mal++;this.msg='He oído '+r.h+'. Prueba otra vez.'}else this.msg='No lo he oído claro. Rasguea otra vez y deja que suene.';this.dibuja()}
+   if(dt>1150){c.acc=null;c.ult=now+250;if(r.h){this.oido=true;this.mal++;this.msg='He oído '+r.h+'. Prueba otra vez.'}else this.msg='No lo he oído claro. Rasguea otra vez y deja que suene.';this.dibuja()}
   },40);
  },
  dibuja(){
@@ -297,13 +301,20 @@ function espectro(b){for(let i=0;i<4096;i++)FR[i]=b[i]*HAN[i];FR.fill(0,4096);FI
 function crece(a,b,sr){ // cuánto ha crecido el sonido y las notas que lo explican, de mejor a peor
  const D=new Float32Array(1100);let sube=0,antes=0;for(let k=13;k<1100;k++){const n=RU.n[k]*RU.g;D[k]=Math.max(0,a[k]-1.15*Math.max(b[k-1],b[k],b[k+1]||0,1.6*n));sube+=D[k];antes+=Math.max(0,b[k]-n)}
  const R=[];for(let m=38;m<=86;m++){const f=440*2**((m-69)/12);let s=0,w=0;for(let h=1;h<=7;h++){const x=f*h*NF/sr;if(x>1096)break;const k=Math.round(x),v=Math.max(D[k-1],D[k],D[k+1]),p=1/Math.sqrt(h);s+=p*Math.sqrt(v);w+=p}R.push([m,s/Math.sqrt(w)])}
- return{r:sube/(antes+.6),R:R.sort((x,y)=>y[1]-x[1])};
+ return{r:sube/(antes+.6),s:sube,D,R:R.sort((x,y)=>y[1]-x[1])};
+}
+/* ¿Lo que ha aparecido es de verdad esa nota? Casi todo tiene que caer en sus armónicos, y no puede ser la misma nota una octava arriba o abajo */
+function suya(D,m,sr,min){
+ const f=440*2**((m-69)/12)*NF/sr,a=x=>{const k=Math.round(x*f);return k<1099?Math.max(D[k-1],D[k],D[k+1]):0};let dentro=0,todo=0;
+ for(let k=13;k<1100;k++){const h=k/f,d=Math.abs(h-Math.round(h))*f;todo+=D[k];if(h>.5&&d<=3.2)dentro+=D[k]}
+ const non=a(1)+a(3)+a(5),par=a(2)+a(4)+a(6),med=a(.5)+a(1.5)+a(2.5);
+ return dentro>min*todo&&non>.15*par&&med<.4*(non+par);
 }
 /* ¿Suena el acorde pedido? Compite con todos. Vale el mismo acorde sin las notas de adorno (Do en vez de Doadd9), y en los de quinta, cualquiera con esa tónica */
 function oido(c,p){
  const e={r:+p.a.split(':')[0],q:p.a.split(':')[1]};if(c.acc.reduce((a,b)=>a+b,0)<=1e-6)return{ok:false};
  const bm=Math.max(...c.bv),bass=c.nb&&bm>=.4*c.nb?c.bv.indexOf(bm):null,all=A.ALL7.some(x=>x.r===e.r&&x.q===e.q)?A.ALL7:A.ALL7.concat(e),r=A.rank(c.acc,all,bass);
- if(!A.esAcorde(c.acc,r[0].s))return{ok:false};
+ if(!A.esAcorde(c.acc,r[0].s,c.fr))return{ok:false};
  const men=q=>q==='min'||q==='m7',ig=x=>x.r===e.r&&(e.q==='5'||men(x.q)===men(e.q)),s=Math.max(...r.filter(x=>ig(x.c)).map(x=>x.s));
  return s>=r[0].s-.05?{ok:true}:{ok:false,h:A.cn(r[0].c.r,r[0].c.q)};
 }
