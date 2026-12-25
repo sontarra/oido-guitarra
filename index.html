@@ -855,7 +855,7 @@ button.sgb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .tnm span{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--ink);opacity:.72;white-space:nowrap}
 .tn.on,.tn.cur{background:var(--acc);color:var(--accink)}.tnm span.on,.tnm span.cur{color:var(--acc);font-weight:800;opacity:1}
 .tn.cur{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 28%,transparent)}
-.tn.ok{color:var(--ok)}.tnm span.ok{color:var(--ok);opacity:1}
+.tn.mal,.tnm span.mal{color:var(--bad);opacity:1}.tn.ok{color:var(--ok)}.tnm span.ok{color:var(--ok);opacity:1}
 .tn.hid{color:var(--mut);background:transparent;top:40px!important}
 .tn.hid.cur{background:var(--acc);color:var(--accink)}
 .sgmp{margin:16px 0 0}
@@ -2190,11 +2190,11 @@ const UNITS_P=[
     {q:'¿Qué cuerda no se toca aquí?',h:()=>dia(voicing(9,'min'),'Diagrama'),o:['La 6ª','La 1ª','La 3ª'],a:0},
     {q:'¿En qué traste están los dedos?',h:()=>dia(voicing(4,'min'),'Diagrama'),o:['En el 2','En el 1','En el 3'],a:0},
     {q:'¿Qué significa una O encima de una cuerda?',o:['Que suena al aire, sin pisar','Que no se toca','Que va con el pulgar'],a:0}]},
-  {n:'Leer tablaturas',d:'La forma más fácil de escribir melodías y riffs. Y tu primera melodía.',k:'n',seq:[[5,0],[5,0],[5,1],[5,3],[5,3],[5,1],[5,0],[4,3],[4,1],[4,1],[4,3],[5,0],[5,0],[4,3],[4,3]],html:()=>`<p>Una tablatura tiene seis líneas, una por cuerda. <b>Arriba está la 1ª</b> (la más fina) y abajo la 6ª. El número dice en qué traste pisas; el 0 es la cuerda al aire. Se lee de izquierda a derecha.</p>${tabSVG([[5,0],[5,0],[5,1],[5,3],[5,3],[5,1],[5,0],[4,3],[4,1],[4,1],[4,3],[5,0],[5,0],[4,3],[4,3]])}<p>Es el principio del <b>Himno de la alegría</b>. Usa el índice para el traste 1 y el anular para el 3.</p>`,
+  {n:'Leer tablaturas',d:'La forma más fácil de escribir melodías y riffs. Y tu primera melodía.',k:'n',tab:2,seq:[[5,0],[5,0],[5,1],[5,3],[5,3],[5,1],[5,0],[4,3],[4,1],[4,1],[4,3],[5,0],[5,0],[4,3],[4,3]],html:()=>`<p>Una tablatura tiene seis líneas, una por cuerda. <b>Arriba está la 1ª</b> (la más fina) y abajo la 6ª. El número dice en qué traste pisas; el 0 es la cuerda al aire. Se lee de izquierda a derecha.</p>${tabSVG([[5,0],[5,0],[5,1],[5,3],[5,3],[5,1],[5,0],[4,3],[4,1],[4,1],[4,3],[5,0],[5,0],[4,3],[4,3]])}<p>Es el principio del <b>Himno de la alegría</b>. Usa el índice para el traste 1 y el anular para el 3.</p>`,
    qs:[{q:'¿Qué cuerda y traste marca esta tablatura?',h:()=>tabSVG([[4,3]]),o:['2ª cuerda, traste 3','3ª cuerda, traste 2','6ª cuerda, traste 3'],a:0},
     {q:'¿Y esta?',h:()=>tabSVG([[0,5]]),o:['6ª cuerda, traste 5','1ª cuerda, traste 5','5ª cuerda, traste 6'],a:0},
     {q:'¿Qué significa un 0?',o:['La cuerda al aire','No tocar esa cuerda','Silencio'],a:0}]},
-  {n:'Primeras notas: Si, Do, Re, Mi, Fa y Sol',d:'Las notas de las dos cuerdas más finas, subiendo y bajando.',k:'n',seq:[[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]],html:()=>`<ul class="plist"><li>En la <b>2ª cuerda</b>: al aire es Si, en el traste 1 Do y en el 3 Re.</li><li>En la <b>1ª cuerda</b>: al aire es Mi, en el traste 1 Fa y en el 3 Sol.</li><li>Un dedo por traste: el <b>índice</b> en el 1 y el <b>anular</b> en el 3.</li></ul>${tabSVG([[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]])}`}]},
+  {n:'Primeras notas: Si, Do, Re, Mi, Fa y Sol',d:'Las notas de las dos cuerdas más finas, subiendo y bajando.',k:'n',tab:1,seq:[[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]],html:()=>`<ul class="plist"><li>En la <b>2ª cuerda</b>: al aire es Si, en el traste 1 Do y en el 3 Re.</li><li>En la <b>1ª cuerda</b>: al aire es Mi, en el traste 1 Fa y en el 3 Sol.</li><li>Un dedo por traste: el <b>índice</b> en el 1 y el <b>anular</b> en el 3.</li></ul>${tabSVG([[4,0],[4,1],[4,3],[5,0],[5,1],[5,3],[5,1],[5,0],[4,3],[4,1],[4,0]])}`}]},
  {n:'Tus primeros acordes',d:'Mi menor y La menor: los más fáciles para empezar.',les:[
   {n:'Tu primer acorde: Mi menor',d:'Solo dos dedos y suenan las seis cuerdas.',k:'ch',c:['4:min'],intro:'Pon los dedos medio y anular en el traste 2 de las cuerdas 5ª y 4ª y rasguea todas las cuerdas. Escúchalo aquí y luego tócalo: la app te escucha.'},
   {n:'Tu primer cambio: Mi menor y La menor',d:'Mueve los dos dedos una cuerda y añade uno más.',k:'ch',c:['4:min','9:min'],o:2,intro:'Para pasar de Mi menor a La menor, mueve los dos dedos a las cuerdas 4ª y 3ª y pon el índice en el traste 1 de la 2ª. No toques la 6ª cuerda.'},
@@ -2224,7 +2224,7 @@ const UNITS_P=[
     {q:'¿Qué dedos no hay que mover?',o:['Los que pisan lo mismo en los dos acordes','El índice, nunca','Ninguno: se levantan todos siempre'],a:0},
     {q:'Si te equivocas siempre en el mismo cambio, ¿qué haces?',o:['Practicar solo ese cambio, despacio','Tocar toda la canción más rápido','Saltártelo'],a:0}]},
   {n:'Sol y Do, los más usados',d:'Con Sol, Do y Re se tocan cientos de canciones.',k:'ch',c:['7:maj','0:maj'],o:2,intro:'Son los que más cuestan al principio, así que ten paciencia. En Sol se estira la mano hasta la 6ª y la 1ª cuerda. En Do los dedos bajan en escalera, y la 6ª cuerda no se toca.'},
-  {n:'Tu primera canción nota a nota',d:'El principio de Au clair de la lune, con solo tres notas.',k:'n',seq:PMEL,
+  {n:'Tu primera canción nota a nota',d:'El principio de Au clair de la lune, con solo tres notas.',k:'n',tab:1,seq:PMEL,
    html:()=>`<ul class="plist"><li>La 3ª cuerda al aire es Sol (G), y en el traste 2 es La (A). La 2ª cuerda al aire es Si (B).</li><li>Pisa el traste 2 con el dedo medio.</li><li>Escúchala primero, tararéala y luego tócala despacio.</li></ul>${tabSVG(PMEL)}`},
   {n:'Tu plan de diez minutos',d:'Poco tiempo, pero casi todos los días: así se avanza de verdad.',k:'q',
    html:()=>`<ol class="plist"><li>Un minuto para afinar.</li><li>Tres minutos con un cambio de acorde que se te resista.</li><li>Cuatro minutos con una canción, al tempo que te salga bien.</li><li>Dos minutos de oído: escucha y adivina.</li></ol><p>En cada canción puedes bajar el tempo. Empieza lento y súbelo solo cuando la toques entera sin parar.</p><div class="row"><a class="lnk" href="#cancion/drunken">Tocar una canción de dos acordes</a><a class="lnk" href="#toca-canciones">Ver todas las canciones</a></div>`,
@@ -2500,7 +2500,7 @@ function lnNeck(s,r,cells,tm,nr){
 function lesDemo(sel){
  const L=curL(),seq=L.imp!=null?lesCells(L):lesSeq(L);ac();stopAll();
  const t0=ctx.currentTime+.06,d=.3;document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));
- seq.forEach(([st,f],k)=>{note(OPEN[st]+f,t0+k*d,.6,.45);setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));const g=$(sel+` .nd[data-k="${st}-${f}"]`);if(g)g.classList.add('pl')},(t0-ctx.currentTime+k*d)*1000)});
+ seq.forEach(([st,f],k)=>{note(OPEN[st]+f,t0+k*d,.6,.45);setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));const g=$(sel+` .nd[data-k="${st}-${f}"]`);if(g)g.classList.add('pl');document.querySelectorAll('#sptab .tn').forEach((e,i)=>e.classList.toggle('cur',i===k))},(t0-ctx.currentTime+k*d)*1000)});
  const dur=(t0-ctx.currentTime+seq.length*d+.3)*1000;SP.mute=performance.now()+dur+600;SP.pend=null;
  setTimeout(()=>{document.querySelectorAll(sel+' .nd.pl').forEach(g=>g.classList.remove('pl'));if(sel==='#lneckT'&&SP.seq.length&&LS.step==='c')spRender()},dur);
 }
@@ -2566,22 +2566,31 @@ function stepC(){
   <div class="row"><button data-act="lstop">Parar la base</button><button class="pri" data-act="limpok">Ya he improvisado</button></div></div>`;
   drawLNeck('#lneckT');return;
  }
- SP.host=null;SP.seq=lesSeq(L);SP.k=0;SP.miss=0;SP.msg='';
- $('#lst-c').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 3 · Toca</p><p class="qtext" id="spst"></p><p class="lsub2" id="spsub"></p>
+ SP.host=null;SP.seq=lesSeq(L);SP.k=0;SP.miss=0;SP.msg='';SP.mal=new Set();
+ const pie='<p class="hint" id="spcount"></p>',mastil='<div class="sneckw"><div class="lneckS" id="lneckT"></div></div>';
+ $('#lst-c').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">${LS.steps.indexOf('c')===1?'Paso 2 · Toca':'Paso 3 · Toca'}</p><p class="qtext" id="spst"></p><p class="lsub2" id="spsub"></p>
  <div class="row"><button class="pri" data-act="smic" ${mic?'hidden':''}>Activar micrófono</button><button data-act="sdemo">Escuchar cómo suena</button><button data-act="sskip">Saltar esta nota</button><button data-act="sreset">Empezar de nuevo</button></div><div id="spmsg"></div></div></div>
- <div class="wrap body"><div class="lleg"><span><i class="tg"></i>Nota que toca ahora</span>${L.sc?`<span><i class="rt"></i>Tónica (${nm(L.r)})</span>`:''}<span><i class="ok"></i>Ya tocada</span></div><div class="sneckw"><div class="lneckS" id="lneckT"></div></div><p class="hint" id="spcount"></p>
+ <div class="wrap body">${L.tab?`<div class="sgtab" id="sptab"></div><p class="ebm n" id="sperr"></p>${pie}<details class="tips"><summary>Ver la nota en el mástil</summary>${mastil}</details>`:`<div class="lleg"><span><i class="tg"></i>Nota que toca ahora</span>${L.sc?`<span><i class="rt"></i>Tónica (${nm(L.r)})</span>`:''}<span><i class="ok"></i>Ya tocada</span></div>${mastil}${pie}`}
  <details class="tips"><summary>Consejos para que te reconozca bien</summary><ul><li>Toca cada nota limpia y déjala sonar un momento antes de la siguiente.</li><li>Ve despacio: aquí no cuenta la velocidad, solo que las notas sean las buenas.</li><li>Si una nota no la reconoce varias veces, pulsa "Saltar esta nota" (no cuenta como fallo).</li><li>La guitarra tiene que estar afinada.</li></ul></details></div>`;
  drawLNeck('#lneckT',true);spRender();if(mic)spStart();
 }
-const SP={seq:[],k:0,miss:0,raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:'',pend:null,hit:[]};
+const SP={seq:[],k:0,miss:0,mal:new Set(),raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:'',pend:null,hit:[]};
+/* Lecciones que se tocan leyendo la tablatura (L.tab): 1, con el nombre de cada nota debajo; 2, el nombre sale al tocarla */
+function spTab(L){
+ const T=SP.seq,por=innerWidth<640?8:16,filas=[];for(let i=0;i<T.length;i+=por)filas.push(T.slice(i,i+por).map((c,j)=>[...c,i+j]));
+ $('#sptab').innerHTML=filas.map(F=>{const x=j=>(100*(j+.5)/Math.min(por,T.length)).toFixed(1),k=i=>i===SP.k?' cur':i<SP.k?SP.mal.has(i)?' mal':' ok':'';
+  return `<div class="tbr"><div class="tb"><div class="tl">${F.map(([s,f,i],j)=>`<span class="tn${k(i)}" data-i="${i}" style="left:${x(j)}%;top:calc(var(--sp)*${5-s})">${f}</span>`).join('')}</div><div class="tnm">${F.map(([s,f,i],j)=>`<span class="${k(i).trim()}" style="left:${x(j)}%">${L.tab===1||i<SP.k?nm((OPEN[s]+f)%12):''}</span>`).join('')}</div></div></div>`}).join('');
+ const n=SP.k<T.length&&$(`#sptab .tn[data-i="${SP.k}"]`);if(n&&mic&&SP.raf){const f=n.closest('.tbr'),b=f.getBoundingClientRect();if(b.bottom>innerHeight-10||b.top<$('.lhead').getBoundingClientRect().bottom)f.scrollIntoView({behavior:'smooth',block:'center'})}
+}
 function spRender(){
  if(SP.host)return SP.host.render();
- const L=curL();if(!$('#lneckT'))return;
+ const L=curL();if(!$('#lneckT'))return;if(L.tab)spTab(L);
  document.querySelectorAll('#lneckT .nd').forEach(g=>g.classList.remove('pl','ok'));
  SP.seq.slice(0,SP.k).forEach(([s,f])=>{const g=$(`#lneckT .nd[data-k="${s}-${f}"]`);if(g)g.classList.add('ok')});
  if(SP.k<SP.seq.length){const[s,f]=SP.seq[SP.k],g=$(`#lneckT .nd[data-k="${s}-${f}"]`);if(g){g.classList.remove('ok');g.classList.add('pl')}
   $('#spst').textContent=mic?'Toca '+nm((OPEN[s]+f)%12)+': cuerda '+(6-s)+'ª, '+(f?'traste '+f:'al aire'):L.sc?'Toca la escala nota a nota':'Toca las notas una a una';
-  $('#spsub').textContent=mic?(SP.msg||'La nota que toca ahora es la azul que parpadea. Ve despacio.'):'La app te escucha y va marcando cada nota que aciertas. Pulsa "Activar micrófono".'}
+  if(L.tab){$('#spst').textContent=(mic?'Toca la nota marcada en la tablatura':'Toca leyendo la tablatura');$('#sperr').textContent=mic?SP.msg:'';$('#spsub').textContent=mic?'La línea te dice la cuerda y el número, el traste. Ve despacio.':'La app te escucha y va marcando cada nota que aciertas. Pulsa "Activar micrófono".'}
+  else $('#spsub').textContent=mic?(SP.msg||'La nota que toca ahora es la azul que parpadea. Ve despacio.'):'La app te escucha y va marcando cada nota que aciertas. Pulsa "Activar micrófono".'}
  $('#spcount').textContent=`Nota ${Math.min(SP.k+1,SP.seq.length)} de ${SP.seq.length} · ${SP.miss} ${SP.miss===1?'fallo':'fallos'}`;
  lesBar();
 }
@@ -2596,7 +2605,7 @@ function spLoop(now){
  const r=tuneStep(SP.buf,sr,now);
  // un fallo solo cuenta si la nota equivocada se mantiene un momento y no llega la buena
  if(SP.pend){const P=SP.pend;if(r&&tuM!=null&&Math.abs(tuM-P.m)<.5)P.n++;
-  if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+'. Busca la nota azul que parpadea.';spRender()}}}
+  if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.mal.add(SP.k);SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+(curL().tab?'. Mira la nota marcada en la tablatura.':'. Busca la nota azul que parpadea.');spRender()}}}
  if(!r||tuM==null)return;
  const m=tuM,igual=SP.lastM!=null&&Math.abs(m-SP.lastM)<=.6;if(igual&&(tuOn-SP.lastOn<120||now-tuOn<70))return; // 70 ms: que ya no quede sonido de antes del golpe
  SP.lastOn=tuOn;SP.lastM=m;spNote(m,now);
@@ -2615,7 +2624,7 @@ function spDone(){
  if(SP.host)return SP.host.done();
  spStop();const L=curL(),st=SP.miss===0?3:SP.miss<=2?2:1,C=CRS[LS.c],prev=C.prog[LS.i]||0;
  if(st>prev){C.prog[LS.i]=st;csave(C)}LS.done.c=true;
- lesShowEnd(st,`${SP.seq.length} notas con ${SP.miss} ${SP.miss===1?'fallo':'fallos'}.`,SP.miss?'Repítela hasta hacerla sin fallos: así se te queda la posición en los dedos.':'¡Sin un solo fallo!',[]);
+ lesShowEnd(st,`${SP.seq.length} notas con ${SP.miss} ${SP.miss===1?'fallo':'fallos'}.`,SP.miss?'Repítela hasta hacerla sin fallos: así se te queda la posición en los dedos.':'¡Sin un solo fallo!',[],L.tab?`<h3 class="grp">Nota a nota</h3><div class="sgtab">${$('#sptab').innerHTML}</div>`:'');
 }
 /* Final */
 function lesShowEnd(st,line,msg,err,det,lbl){
@@ -2659,7 +2668,7 @@ $('#v-leccion').addEventListener('click',e=>{
  else if(a==='ebnext')ebNew();
  else if(a==='smic'){pideMic().then(ok=>{if(ok===null)return;if(ok){b.hidden=true;spStart();spRender()}else $('#spmsg').innerHTML=micHelp()})}
  else if(a==='sskip'){if(SP.k<SP.seq.length){SP.k++;SP.msg='';SP.pend=null;spRender();if(SP.k>=SP.seq.length)spDone()}}
- else if(a==='sreset'){SP.k=0;SP.miss=0;SP.msg='';SP.pend=null;SP.hit=[];spRender()}
+ else if(a==='sreset'){SP.k=0;SP.miss=0;SP.mal.clear();SP.msg='';SP.pend=null;SP.hit=[];spRender()}
  else if(a==='limp'){const L=curL();esc.id=L.sc;esc.rr[L.sc]=L.r;btStart(+b.dataset.t);document.querySelectorAll('[data-act="limp"]').forEach(x=>x.classList.toggle('pri',x===b));$('#limst').textContent='Improvisa: '+b.textContent}
  else if(a==='lstop')btStop();
  else if(a==='limpok'){btStop();const C=CRS.e;if((C.prog[LS.i]||0)<3){C.prog[LS.i]=3;csave(C)}LS.done.c=true;lesShowEnd(3,'¡Has improvisado!','Cuanto más lo hagas, más ideas te saldrán. Vuelve a esta lección cuando quieras o prueba otras bases en la sección Escalas.',[])}
