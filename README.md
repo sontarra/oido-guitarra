@@ -40,6 +40,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - 24 canciones tradicionales y de dominio público, sin letra: acordes por compases, base con batería, bajo, guitarra y melodía, tempo ajustable y modo micro que puntúa compás a compás.
 - **Sácala de oído**: en cada canción se pueden ocultar los acordes y elegir el de cada compás escuchando; al comprobar, marca aciertos y fallos.
 - **Melodía nota a nota**: en 21 de las 24 canciones, la melodía en tablatura (primera posición, trastes 0 a 4) con el nombre de cada nota debajo; al escucharla se marca la nota que suena. Con el micro la app espera a que toques cada nota. En su modo **Sácala de oído** las notas se ocultan y se buscan en un mástil en pantalla (o tocándolas con el micro), con pistas de si la buena es más aguda o más grave.
+- **Canciones completas** (`#bandas`): dos canciones enteras con batería, bajo y guitarras grabadas («Luz de tarde», original, y «En la gruta del rey de la montaña», de Grieg). Cada una tiene tres guitarras para aprender, de fácil a difícil, y se aprende por partes: tablatura que avanza con la música, tres velocidades, repetir un trozo o unos compases, callar la guitarra propia y volumen de cada instrumento. **Paso a paso** usa el micro y espera a que suene cada nota o acorde. Estrellas: 1 con el micro o al 60 %, 2 al 80 % y 3 al 100 %.
 - **Sacar canciones de oído**: curso de 8 lecciones en 3 unidades (la tónica, los acordes y canciones de verdad), con ejemplos que suenan y preguntas de oído.
 
 ### Herramientas
@@ -61,6 +62,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `fonts.css`, `fonts/`: tipografía (Plus Jakarta Sans) alojada en la propia web.
 - `privacidad.html`: política de privacidad.
 - `cuenta.js`: cuenta opcional (entrar con Google o con un código por correo, y sincronizar el progreso con Supabase). Arriba del archivo, `google` y `correo` activan cada forma de entrar; con las dos en `false` la cuenta no aparece en la app.
+- `banda.js`, `banda.css` y `banda/<canción>/`: canciones completas. Solo se bajan al abrir una. `datos.json` lleva la tablatura, los trozos y los consejos, y hay un mp3 por instrumento y velocidad (unos 7 a 11 MB por velocidad). La ficha de cada canción está en `BANDAS`, en `index.html`. Los mp3 quedan guardados en el dispositivo para tocar sin conexión: si se cambia uno, hay que subir el número `v` de `datos.json` y el principio de su nombre. La batería (Naked Drums, de Wilkinson Audio, CC BY 4.0) obliga a citar a su autor: la cita está en la página de cada canción y en Ajustes.
 - `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido», «Resumen compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
 - `supabase/avisos.sql` y `supabase/functions/recordatorio/`: recordatorio diario de práctica (Ajustes → Práctica). Cada 10 minutos la base de datos mira a quién le toca y la función envía el aviso; no avisa si ese día ya se ha cumplido el objetivo. Estos dos archivos no se publican al fusionar: hay que aplicarlos en Supabase. En iPhone solo funciona con la app instalada.
 - `supabase/retos.sql`: sumas anónimas de los resultados de los retos. No se publica al fusionar: hay que aplicarlo en Supabase. Mientras no esté, la app funciona igual y no enseña el puesto.
@@ -195,3 +197,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] La voz, los silbidos, los ruidos y las cuerdas sueltas ya no cuentan como el acorde que se pide (25 dic)
 - [x] Sonido con el iPhone en silencio o vibración (iOS 17 o posterior) y más margen de sonido en Android para que no cruja (25 dic)
 - [ ] Comprobar en un iPhone en vibración y en el Android donde crujía el reto
+- [x] Canciones completas con banda, por partes y con micro: «Luz de tarde» y «En la gruta del rey de la montaña» (25 dic)
+- [ ] Probar las canciones completas en un iPhone y con guitarra de verdad, sobre todo «Paso a paso» y el arpegio con las cuerdas sonando

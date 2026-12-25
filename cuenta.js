@@ -11,7 +11,7 @@ const LS=localStorage,rd=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e
 const $c=s=>document.querySelector(s);
 
 /* ---------- Qué se guarda y cómo se combina ---------- */
-const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM']; /* mejor resultado por lección o canción */
+const STARS=['og-lec2','og-lecE','og-lecM','og-lecP','og-lecO','og-canc','og-sacar','og-cancM','og-sacarM','og-banda']; /* mejor resultado por lección o canción */
 const COUNT=['og-stats','og-tocar','og-fallos'];                                     /* contadores */
 const RETO=['og-reto','og-retoA'];                                                             /* reto del día: intentos de cada día (1 a 5; 6 = sin acertar), y los jugados después, desde el archivo */
 const KEYS=[...STARS,...COUNT,'og-racha','og-perfil',...RETO];
