@@ -191,3 +191,7 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Resumen de la semana con el puesto entre todos los jugadores (24 dic)
 - [ ] Probar los retos nuevos en el móvil: que las melodías y las ayudas se oigan bien
 - [ ] Cuando haya más jugadores: comparar tu resultado con el de los demás
+- [x] Primeros pasos (25 dic): en las lecciones de melodía se toca leyendo la tablatura, con corrección nota a nota
+- [x] La voz, los silbidos, los ruidos y las cuerdas sueltas ya no cuentan como el acorde que se pide (25 dic)
+- [x] Sonido con el iPhone en silencio o vibración (iOS 17 o posterior) y más margen de sonido en Android para que no cruja (25 dic)
+- [ ] Comprobar en un iPhone en vibración y en el Android donde crujía el reto
