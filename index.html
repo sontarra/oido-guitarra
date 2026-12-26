@@ -1911,7 +1911,7 @@ const esAcorde=(acc,s,fr)=>{ // sin fr (canciones y cambios) se pide menos: el m
 
 let lastHeard=null;
 const MINRMS=.0022; // nivel mínimo para empezar a escuchar un rasgueo (más bajo = se puede tocar más suave)
-let an3k=1,an3b=null;
+let an4,fd4,an3k=1,an3b=null;
 let usoT=0,mic=null,micT=0,an,an2,an3,td,fd,floor=.005,tune=0,fbass=null,mstate='off',cap=null,armT=null,nextT=null;
 /* TikTok, Instagram y otras abren los enlaces en su propio navegador. En algunas el micrófono funciona (Instagram en iPhone, probado el 23 dic),
    así que no se avisa de antemano: solo si falla, con un botón para llevarse el enlace a Safari o Chrome.
@@ -1921,7 +1921,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copi
 function micHelp(){return `<p>El navegador no me deja usar el micrófono. Permítelo para esta página en los ajustes del navegador y vuelve a intentarlo. Si has abierto Acordora desde otra aplicación, como Instagram o WhatsApp, ábrela en Safari o Chrome.</p>${enOtraApp?'<button data-copia>Copiar enlace</button>':''}`}
 /* El sistema puede cortar el micrófono (llamada, permiso retirado, otro aparato): se suelta para poder activarlo otra vez */
 function micOff(){
- if(!mic)return;clearInterval(micT);mic=null;tuBg=null;tuBg0=0;sesion();mstate='off';clearTimeout(armT);clearTimeout(nextT);document.documentElement.classList.remove('mic');
+ if(!mic)return;clearInterval(micT);mic=null;tuBg=tuBc=null;tuBg0=0;sesion();mstate='off';clearTimeout(armT);clearTimeout(nextT);document.documentElement.classList.remove('mic');
  tuneStop();$('#tunego').hidden=false;$('#tustat').textContent='Activa el micrófono y toca una cuerda al aire';$('#tgo').textContent='Activar micrófono y empezar';setStat('Activa el micrófono','Toca cerca del dispositivo, rasguea una vez y deja que suene.');
 }
 /* El permiso puede tardar: dos pulsaciones comparten la misma petición, y si al llegar ya se ha cambiado de pantalla no se empieza nada (null) */
@@ -1940,6 +1940,7 @@ async function abreMic(){
   an=ctx.createAnalyser();an.fftSize=Math.min(32768,16384*k);an.smoothingTimeConstant=0;src.connect(an);
   an2=ctx.createAnalyser();an2.fftSize=2048;src.connect(an2);
   an3=ctx.createAnalyser();an3.fftSize=4096*k;an3k=k;an3b=new Float32Array(4096*k);src.connect(an3);
+  an4=ctx.createAnalyser();an4.fftSize=an.fftSize/2;an4.smoothingTimeConstant=0;src.connect(an4);fd4=new Float32Array(an4.frequencyBinCount); // el corto del afinador
   td=new Float32Array(2048);fd=new Float32Array(an.frequencyBinCount);
   mstate='idle';micT=setInterval(tick,40);s.getTracks().forEach(t=>t.onended=micOff);$('#tmsg').innerHTML='';medir('Micrófono activado',true);
   return true;
@@ -2961,11 +2962,11 @@ function tuneStep(b,sr,now){ // devuelve el estado a mostrar, o null si no hay n
  const oc=fit(tuS);
  return{m:tuM-oc,s:tuS};
 }
-/* Afinador. No usa tuneStep (que sigue melodías y tiene que ser rápido): mira el espectro de los últimos 0,34 s, busca la nota cuyos armónicos
+/* Afinador. No usa tuneStep (que sigue melodías y tiene que ser rápido): mira el espectro (los últimos 0,17 s al tocar o girar la clavija, para responder rápido, y 0,34 s después, para que la aguja no baile), busca la nota cuyos armónicos
    explican mejor lo que suena y la mide con ellos. Así aguanta cuerdas muy flojas y micros que apenas captan los graves, y la aguja no baila. */
-let tuBg=null,tuBg0=0; // lo que ya sonaba antes de tocar (zumbidos de la luz, un frigorífico): cada frecuencia baja enseguida y sube 1 dB por segundo
+let tuBg=null,tuBg0=0,tuBc=null; // lo que ya sonaba antes de tocar (zumbidos de la luz, un frigorífico): cada frecuencia baja enseguida y sube 1 dB por segundo
 const TUP=[1,1,.9,.8,.6,.5,.35,.3];
-function tuLee(fd,bw,pista){ // devuelve la nota (MIDI con decimales) o null. pista: la que ya se estaba siguiendo
+function tuLee(fd,bw,tuBg,pista,min=3.8){ // devuelve la nota (MIDI con decimales) o null. pista: la que ya se estaba siguiendo
  const med=(a,b)=>{const v=Array.from(fd.subarray(Math.floor(a/bw),Math.ceil(b/bw))).sort((x,y)=>x-y);return v[v.length>>1]};
  const R=[[150,med(55,150)],[400,med(150,400)],[1000,med(400,1000)],[1e9,med(1000,2600)]],pk=[]; // ruido de fondo de cada zona
  for(let i=Math.ceil(55/bw),z=Math.floor(2600/bw);i<z;i++){
@@ -2990,33 +2991,41 @@ function tuLee(fd,bw,pista){ // devuelve la nota (MIDI con decimales) o null. pi
   if(d<2.5)sc+=.35*(1-d/2.5);if(pista!=null&&Math.abs(m-pista)<.6)sc+=.3;
   if(!best||sc>best.sc)best={sc,m};
  }
- return best&&best.sc>3.8?best.m:null;
+ return best&&best.sc>min?best.m:null;
 }
-let tuPiso=null,tuH=[],tuV=null,tuP=0;
+let tuPiso=null,tuH=[],tuV=null,tuP=0,tuGi=0,tuFlo=0,tuAnt=[];
 function tuGolpe(b,sr,now){ // cuerda recién tocada: el volumen de los últimos 10 ms sube de golpe por encima del ruido de la habitación
  const k=Math.round(sr*.01);let e=0;for(let i=b.length-k;i<b.length;i++)e+=b[i]*b[i];e=Math.sqrt(e/k);
  const prev=tuE.length?Math.min(...tuE):e;tuE.push(e);if(tuE.length>6)tuE.shift();
  tuPiso=tuPiso==null||e<tuPiso?e:tuPiso*1.002;
- if(e>Math.max(.0009,Math.min(.004,5*tuPiso))&&e>prev*2.2)tuOn=now;
+ if(e>Math.max(.0009,Math.min(.004,5*tuPiso))&&e>prev*2.2){tuOn=now;tuFlo=0}
 }
-function tuFondo(fd,bw,now){ // false mientras el micro no da sonido y durante el primer medio segundo, en el que aprende el fondo
- const z=Math.ceil(2700/bw);let mx=-1e9;for(let i=Math.floor(55/bw);i<z;i++)if(fd[i]>mx)mx=fd[i];const mudo=!(mx>-120);
- if(!tuBg){tuBg0=tuBg0||now;if(now-tuBg0<450)return false;tuBg=mudo?new Float32Array(z).fill(-120):fd.slice(0,z)} // algunos móviles dan silencio total entre notas
- if(mudo)return false;
- for(let i=0;i<z;i++)tuBg[i]=fd[i]<tuBg[i]?fd[i]:tuBg[i]+.04;
- return true;
+function tuFondo(bg,fd,bw){ // aprende el fondo de cada frecuencia
+ const z=Math.ceil(2700/bw);if(!bg)return fd.slice(0,z).map(v=>Math.max(v,-120)); // algunos móviles dan silencio total entre notas
+ for(let i=0;i<z;i++)bg[i]=fd[i]<bg[i]?Math.max(fd[i],-120):bg[i]+.04;
+ return bg;
 }
-function tuPaso(fd,bw,now){ // una lectura cada 40 ms; devuelve lo que se enseña, o null si no hay nada nuevo
- if(!tuFondo(fd,bw,now))return null;
- if(now-tuOn<140){tuH=[];return null} // el golpe y lo que sonaba antes aún pesan en el espectro
- const m=tuLee(fd,bw,tuM!=null&&now-tuT<900?tuM:null);if(m==null)return null;
+function tuNueva(f,a,bw){ // ¿han aparecido de golpe varios armónicos que hace 0,1 s no estaban?
+ let n=0;for(let i=Math.ceil(70/bw);i<tuBc.length-2;i++)if(f[i]>f[i-1]&&f[i]>=f[i+1]&&f[i]>f[i-2]&&f[i]>=f[i+2]&&f[i]>tuBc[i]+12&&f[i]>Math.max(a[i-1],a[i],a[i+1])+12)n++;
+ return n>=3;
+}
+function tuPaso(fd,bw,fc,bc,now){ // una lectura cada 40 ms, 20 al principio (fd: espectro largo, fc: corto); devuelve lo que se enseña, o null si no hay nada nuevo
+ if(!tuBg){tuBg0=tuBg0||now;if(now-tuBg0<450)return null}
+ tuBg=tuFondo(tuBg,fd,bw);tuBc=tuFondo(tuBc,fc,bc);
+ tuAnt.push([now,fc.slice(0,tuBc.length)]);while(now-tuAnt[0][0]>130)tuAnt.shift();
+ if(now-tuOn>250&&now-tuAnt[0][0]>60&&tuNueva(fc,tuAnt[0][1],bc)){tuOn=now-70;tuFlo=1} // cuerda floja, o tocada con otra aún sonando: el volumen apenas sube
+ const t=now-tuOn;if(t<40){tuH=[];return null} // el golpe y lo que sonaba antes aún pesan en el espectro
+ const pista=tuM!=null&&now-tuT<900?tuM:null,corto=t<450||now<tuGi;
+ let m=corto?tuLee(fc,bc,tuBc,pista,4.2):null;if(m==null&&t>=140)m=tuLee(fd,bw,tuBg,pista);if(m==null)return null;
  if(tuH.length&&Math.abs(m-tuH[tuH.length-1])>.5)tuH=[]; // otra nota: empieza de cero
  tuH.push(m);if(tuH.length>15)tuH.shift();
  const sigue=tuM!=null&&now-tuT<2500;
- if(tuH.length<(sigue&&Math.abs(m-tuM)<.5?2:sigue&&now-tuOn>700?10:3))return null; // sin golpe nuevo, para cambiar de nota pide más confirmación
- const med=v=>{const o=[...v].sort((a,b)=>a-b);return(o[(o.length-1)>>1]+o[o.length>>1])/2},md5=med(tuH.slice(-5)),md15=med(tuH);
- const gira=Math.abs(md5-md15)>.04,md=gira?md5:md15; // mediana de los últimos 0,6 s; mientras se gira la clavija, de los últimos 0,2, para seguirla de cerca
- if(tuM==null||Math.abs(md-tuM)>.5){tuM=md;tuV=null}else tuM+=(gira?.6:.3)*(md-tuM);
+ const igual=sigue&&Math.abs(m-tuM)<.5,arm=sigue&&tuFlo&&[12,19,24,28,31].some(d=>Math.abs(Math.abs(m-tuM)-d)<.6),firme=tuH.length>1&&Math.abs(m-tuH[tuH.length-2])<.05;
+ if(tuH.length<(igual||t<450&&firme&&!arm?2:sigue&&(t>700||arm)?10:t<450?4:3))return null; // sin golpe claro, o si puede ser un armónico de la misma cuerda, para cambiar de nota pide más confirmación
+ const med=v=>{const o=[...v].sort((a,b)=>a-b);return(o[(o.length-1)>>1]+o[o.length>>1])/2},md3=med(tuH.slice(-3)),md15=med(tuH);
+ if(tuH.length>5&&Math.abs(med(tuH.slice(-5))-md15)>.04)tuGi=now+200;
+ const gira=now<tuGi,md=gira?md3:md15; // mediana de los últimos 0,6 s; mientras se gira la clavija, de las 3 últimas lecturas, para seguirla de cerca
+ if(tuM==null||Math.abs(md-tuM)>.5){tuM=md;tuV=null}else tuM+=(gira?.8:.3)*(md-tuM);
  tuT=now;if(tuV==null||Math.abs(tuM-tuV)>.012)tuV=tuM; // por debajo de 1 cent no se mueve
  // si solo llega la octava de una cuerda grave, vale esa cuerda
  const oc=x=>Math.abs(tuV-12-x.m)+.2<Math.abs(tuV-x.m)?12:0,cerca=x=>Math.abs(tuV-oc(x)-x.m)+(oc(x)?.2:0);
@@ -3029,8 +3038,8 @@ function tuneLoop(now){
  if(now-tuLast<15)return;tuLast=now;
  if(!tuBuf)tuBuf=new Float32Array(4096);
  tuGolpe(tuBuf,leeTono(tuBuf),now);
- if(now-tuP<40)return;tuP=now;an.getFloatFrequencyData(fd);
- const r=tuPaso(fd,ctx.sampleRate/an.fftSize,now),nd=$('#gneedle');
+ if(now-tuP<(now-tuOn<300?20:40))return;tuP=now;an.getFloatFrequencyData(fd);an4.getFloatFrequencyData(fd4);
+ const r=tuPaso(fd,ctx.sampleRate/an.fftSize,fd4,ctx.sampleRate/an4.fftSize,now),nd=$('#gneedle');
  if(!r){if(tuM!=null&&now-tuT>4000&&now-tuT<1e4){tuM=null;tuH=[];nd.classList.remove('on','ok')}return}
  const m=r.m,s=r.s,fm=440*2**((m-69)/12);
  const ce=Math.round((m-s.m)*100),ok=Math.abs(ce)<=(nd.classList.contains('ok')?7:5); // ya afinada, no se apaga por rozar el límite
