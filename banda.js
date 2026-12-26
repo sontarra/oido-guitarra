@@ -251,11 +251,11 @@ const PM={on:false,L:[],k:0,mal:0,msg:'',tm:0,H:[],ok:0,mudo:0,
    H.push([now,E]);while(H.length>1&&H[1][0]<=now-130)H.shift();
    if(rms>.0025&&(!gol||now-gol>120)&&A.golpe(buf,sr,90,5000)>.32)gol=now;
    this.sordo(now);if(H[0][0]>now-110||now-this.ok<150)return;
-   if(!on){const c=crece(E,H[0][1],sr);const g=gol&&now-gol<200;if(rms<.0025||c.r<(g?.1:.12)||!(g||c.r>.5||'hps'.includes(p.g||'-')))return;on={ref:H[0][1]};otra()}
-   const c=crece(E,on.ref,sr),q=p.m[0],x=c.R[0],mio=m=>(c.R.find(y=>y[0]===m)||[0,0])[1]>=([12,19,24].includes(Math.abs(m-x[0]))?.75:.9)*x[1]&&suya(c.D,m,sr,p.g==='b'?.08:.3);
+   if(!on){const c=crece(E,H[0][1],sr);const g=gol&&now-gol<200;if(rms<.0025||c.r<(g?.1:.12)||!(g||c.r>.22||'hps'.includes(p.g||'-')))return;on={ref:H[0][1]};otra()}
+   const c=crece(E,on.ref,sr),q=p.m[0],x=c.R[0],mio=m=>(c.R.find(y=>y[0]===m)||[0,0])[1]>=([12,19,24].includes(Math.abs(m-x[0]))?.6:.9)*x[1]&&suya(c.D,on.ref,m,sr,p.g==='b'?.08:.3);
    on.min=Math.min(on.min,c.s);if(c.s>2.5*on.min&&c.r>.1){otra();on.min=c.s} // la púa roza la cuerda antes de tocarla: lo que cuenta es el sonido fuerte
    on.pk=Math.max(on.pk,c.s);if(now-on.t<60)return;
-   on.k++;const claro=x[1]>(q<48?2:3)*c.R[24][1]&&c.r>.1&&c.s>.12*on.pk;
+   on.k++;const claro=x[1]>(q<48?2:3)*c.R[24][1]&&c.r>.05&&c.s>.12*on.pk;
    if(claro){if(mio(q)||p.g==='b'&&x[0]>q&&x[0]<=q+2&&mio(x[0]))on.n++;on.v[x[0]]=(on.v[x[0]]||0)+1}
    if(on.n>=4&&on.n>=(p.g==='b'?.35:.5)*on.k){if(this.fuerza(on.pk/RU.g)){this.oido=true;this.sig();return}on=null;return}
    if(now-on.t>(p.g==='b'?500:240)){const[m,n]=Object.entries(on.v).sort((a,b)=>b[1]-a[1])[0]||[0,0];on=null;gol=0;
@@ -308,12 +308,15 @@ function crece(a,b,sr){ // cuánto ha crecido el sonido y las notas que lo expli
  const R=[];for(let m=38;m<=86;m++){const f=440*2**((m-69)/12);let s=0,w=0;for(let h=1;h<=7;h++){const x=f*h*NF/sr;if(x>1096)break;const k=Math.round(x),v=Math.max(D[k-1],D[k],D[k+1]),p=1/Math.sqrt(h);s+=p*Math.sqrt(v);w+=p}R.push([m,s/Math.sqrt(w)])}
  return{r:sube/(antes+.6),s:sube,D,R:R.sort((x,y)=>y[1]-x[1])};
 }
-/* ¿Lo que ha aparecido es de verdad esa nota? Casi todo tiene que caer en sus armónicos, y no puede ser la misma nota una octava arriba o abajo */
-function suya(D,m,sr,min){
- const f=440*2**((m-69)/12)*NF/sr,a=x=>{const k=Math.round(x*f);return k<1099?Math.max(D[k-1],D[k],D[k+1]):0};let dentro=0,todo=0;
+/* ¿Lo que ha aparecido es de verdad esa nota? Casi todo tiene que caer en sus armónicos, y no puede ser la misma nota una octava o una doceava arriba o abajo.
+   En un arpegio, las cuerdas que ya sonaban tapan parte de los armónicos (B es el sonido de antes): uno tapado no cuenta como que falta,
+   y un vaivén pequeño de algo que ya sonaba no cuenta como nota nueva. */
+function suya(D,B,m,sr,min){
+ const f=440*2**((m-69)/12)*NF/sr,a=(x,X=D)=>{const k=Math.round(x*f);return k<1099?Math.max(X[k-1],X[k],X[k+1]):0};
+ const hay=(...H)=>H.reduce((s,h)=>s+a(h)+.4*a(h,B),0),otras=(...H)=>H.reduce((s,h)=>s+Math.max(0,a(h)-a(h,B)),0);let dentro=0,todo=0;
  for(let k=13;k<1100;k++){const h=k/f,d=Math.abs(h-Math.round(h))*f;todo+=D[k];if(h>.5&&d<=3.2)dentro+=D[k]}
- const non=a(1)+a(3)+a(5),par=a(2)+a(4)+a(6),med=a(.5)+a(1.5)+a(2.5),ter=a(3)+a(6);
- return dentro>min*todo&&non>.15*par&&med<.15*(non+par)&&a(1/3)+a(2/3)+a(4/3)+a(5/3)<.2*(non+par)&&non+par-ter>.2*ter;
+ const par=a(2)+a(4)+a(6),total=par+a(1)+a(3)+a(5),ter=a(3)+a(6);
+ return dentro>min*todo&&hay(1,3,5)>.15*par&&hay(1,2,4,5)>.2*ter&&otras(.5,1.5,2.5)<.07*total&&otras(1/3,2/3,4/3,5/3)<.2*total;
 }
 /* ¿Suena el acorde pedido? Compite con todos. Vale el mismo acorde sin las notas de adorno (Do en vez de Doadd9), y en los de quinta, cualquiera con esa tónica */
 function oido(c,p){
