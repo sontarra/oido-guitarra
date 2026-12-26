@@ -199,3 +199,4 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [ ] Comprobar en un iPhone en vibración y en el Android donde crujía el reto
 - [x] Canciones completas con banda, por partes y con micro: «Luz de tarde» y «En la gruta del rey de la montaña» (25 dic)
 - [ ] Probar las canciones completas en un iPhone y con guitarra de verdad, sobre todo «Paso a paso» con una eléctrica desenchufada (se adapta al ruido de la habitación) y el arpegio con las cuerdas sonando
+- [ ] Quitar `prueba-micro.html` antes de fusionar las canciones completas: es una página temporal para grabar una guitarra y ajustar el micro
