@@ -4530,7 +4530,7 @@ window.OG={reload(){
  if(PF.done&&OB&&!OB.re){OB=null;route()}else if(PF.done||v!=='inicio')renderInicio();if(v==='reto')rtOpen();if(v==='semana')smOpen();avHecho(); // con progreso recuperado, la bienvenida sobra
 }};
 /* Lo que banda.js usa de la app */
-window.OG.app={ac,ctx:()=>ctx,vol:()=>cfgS.vol,cn,nm,dia,note,starTxt,rAdd,medir,pideMic,micHelp,imGo,OPEN,ALL7,rank,esAcorde,golpe,leeTono,fft,
+window.OG.app={ac,ctx:()=>ctx,vol:()=>cfgS.vol,cn,nm,dia,note,starTxt,rAdd,medir,pideMic,micHelp,imGo,OPEN,ALL7,rank,esAcorde,nota1,golpe,leeTono,fft,
  croma:()=>{const c=frameChroma(true);return{c,b:fbass}},
  calla(){mStop();stopAll()},
  // con el micrófono abierto, el móvil baja o estropea el sonido: se suelta antes de que toque la banda

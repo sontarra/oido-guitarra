@@ -233,7 +233,7 @@ const PM={on:false,L:[],k:0,mal:0,msg:'',tm:0,H:[],ok:0,mudo:0,
  async entra(){
   if(SRC||quiere)para();hoja();const b0=pos,ok=await A.pideMic();if(!jug)return;if(!ok){if(ok===false)hoja('av',A.micHelp());return}
   const L=D.niv[niv],Q=[];EV.forEach((e,i)=>{if(e[0]<ini()-1e-6||e[0]>=fin()-1e-6)return;const u=e[2].length>1,a=u?acEn(e[0])[2]:'';if(L.ac&&Q.length&&Q.at(-1).a===a)return;Q.push({i,q:e[0],a,m:e[2].map(([c,f])=>A.OPEN[6-c]+f),n:e[2],g:e[3]})});
-  this.L=Q;this.on=true;this.mal=0;this.H.length=0;this.ok=this.ini=performance.now();this.oido=false;RU.v=0;RU.n.fill(0);this.msg='';this.k=Math.max(0,Q.findIndex(p=>p.q>=Math.floor(b0/4)*4-1e-6));$('.bmic').setAttribute('aria-pressed','true');$('.bman').hidden=true;$('.bman').style.display='none';$('.bpas').hidden=false;A.calla();this.oye();
+  this.L=Q;this.on=true;this.mal=0;this.H.length=0;this.ok=this.ini=performance.now();this.oido=false;this.niv=[];this.flojo=0;RU.v=0;RU.n.fill(0);this.msg='';this.k=Math.max(0,Q.findIndex(p=>p.q>=Math.floor(b0/4)*4-1e-6));$('.bmic').setAttribute('aria-pressed','true');$('.bman').hidden=true;$('.bman').style.display='none';$('.bpas').hidden=false;A.calla();this.oye();
  },
  sale(){if(!this.on)return;this.calla();const p=this.paso();this.on=false;if(p)pos=ancla=Math.floor(p.q/4)*4;if(jug){hoja();$('.bmic').setAttribute('aria-pressed','false');$('.bman').hidden=false;$('.bman').style.display='';$('.bpas').hidden=true;pinta(true)}},
  calla(){clearInterval(this.tm);this.tm=0},
@@ -244,35 +244,40 @@ const PM={on:false,L:[],k:0,mal:0,msg:'',tm:0,H:[],ok:0,mudo:0,
  },
  sig(){this.ok=performance.now();this.k++;this.msg='';this.oye()},
  nota(){ // al sonar un golpe se guarda cómo sonaba todo justo antes y, durante dos décimas, se mira qué nota ha aparecido y si se mantiene
-  const buf=new Float32Array(4096),H=this.H;let gol=0,on=null;
+  const buf=new Float32Array(4096),H=this.H;let gol=0,on=null;const otra=()=>Object.assign(on,{t:performance.now(),n:0,k:0,pk:0,min:1/0,v:{}});
   this.tm=setInterval(()=>{
    const now=performance.now(),p=this.paso();if(!p)return;if(now<this.mudo){H.length=0;gol=0;on=null;return}
    const[sr,rms]=escucha(buf),E=espectro(buf);if(rms<RU.v*RU.g*1.6)for(let i=0;i<1100;i++)RU.n[i]+=.1*(E[i]/RU.g-RU.n[i]);
    H.push([now,E]);while(H.length>1&&H[1][0]<=now-130)H.shift();
    if(rms>.0025&&(!gol||now-gol>120)&&A.golpe(buf,sr,90,5000)>.32)gol=now;
    this.sordo(now);if(H[0][0]>now-110||now-this.ok<150)return;
-   if(!on){const c=crece(E,H[0][1],sr);const g=gol&&now-gol<200;if(rms<.0025||c.r<(g?.1:.12)||!(g||c.r>.5||'hps'.includes(p.g||'-')))return;on={t:now,ref:H[0][1],n:0,k:0,pk:0,v:{}}}
-   const c=crece(E,on.ref,sr),q=p.m[0],x=c.R[0],mio=m=>(c.R.find(y=>y[0]===m)||[0,0])[1]>=(Math.abs(m-x[0])===12?.8:.9)*x[1]&&suya(c.D,m,sr,p.g==='b'?.08:.3);
+   if(!on){const c=crece(E,H[0][1],sr);const g=gol&&now-gol<200;if(rms<.0025||c.r<(g?.1:.12)||!(g||c.r>.5||'hps'.includes(p.g||'-')))return;on={ref:H[0][1]};otra()}
+   const c=crece(E,on.ref,sr),q=p.m[0],x=c.R[0],mio=m=>(c.R.find(y=>y[0]===m)||[0,0])[1]>=([12,19,24].includes(Math.abs(m-x[0]))?.75:.9)*x[1]&&suya(c.D,m,sr,p.g==='b'?.08:.3);
+   on.min=Math.min(on.min,c.s);if(c.s>2.5*on.min&&c.r>.1){otra();on.min=c.s} // la púa roza la cuerda antes de tocarla: lo que cuenta es el sonido fuerte
    on.pk=Math.max(on.pk,c.s);if(now-on.t<60)return;
    on.k++;const claro=x[1]>(q<48?2:3)*c.R[24][1]&&c.r>.1&&c.s>.12*on.pk;
    if(claro){if(mio(q)||p.g==='b'&&x[0]>q&&x[0]<=q+2&&mio(x[0]))on.n++;on.v[x[0]]=(on.v[x[0]]||0)+1}
-   if(on.n>=4&&on.n>=(p.g==='b'?.35:.5)*on.k){this.sig();return}
-   if(now-on.t>(p.g==='b'?500:240)){const[m,n]=Object.entries(on.v).sort((a,b)=>b[1]-a[1])[0]||[0,0];on=null;gol=0;H.length=0;
+   if(on.n>=4&&on.n>=(p.g==='b'?.35:.5)*on.k){if(this.fuerza(on.pk/RU.g)){this.oido=true;this.sig();return}on=null;return}
+   if(now-on.t>(p.g==='b'?500:240)){const[m,n]=Object.entries(on.v).sort((a,b)=>b[1]-a[1])[0]||[0,0];on=null;gol=0;
     if(n>=6&&(m-q)%12){this.oido=true;this.mal++;this.msg='Has tocado '+A.nm(m%12)+'. Mira la nota marcada.';this.dibuja()}}
   },20);
  },
+ /* Lo fuerte que suena esta guitarra: se aprende de las notas acertadas. Lo que llega muchísimo más flojo no se da por tocado, salvo que se repita (se ha pasado a tocar más suave) */
+ fuerza(v){const N=this.niv,m=N.length>2?[...N].sort((a,b)=>a-b)[N.length>>1]:0;if(v<.06*m&&++this.flojo<2)return false;if(this.flojo>1)N.length=0;this.flojo=0;N.push(v);if(N.length>9)N.shift();return true},
  sordo(now){if(!this.oido&&!this.msg&&now-this.ini>8000){this.msg='No oigo la guitarra. Acerca el móvil a las cuerdas.';this.dibuja()}},
  acorde(){ // un rasgueo: se junta lo que suena tras el golpe y se compara con todos los acordes
-  const buf=new Float32Array(4096),c={acc:null,bv:null,nb:0,t:0,q:0,ult:performance.now()+350};
+  const buf=new Float32Array(4096),c={acc:null,ult:performance.now()+350,fin:1/0},
+   otra=t=>Object.assign(c,{t,fr:[],pk:0,min:1/0,acc:new Array(12).fill(0),bv:new Array(12).fill(0),nb:0});
   this.tm=setInterval(()=>{
-   const now=performance.now(),p=this.paso();if(!p||now<this.mudo){c.acc=null;c.ult=now+150;return}
+   const now=performance.now(),p=this.paso();if(!p||now<this.mudo){c.acc=null;c.ult=now+150;c.fin=1/0;return}
    const[sr,rms]=escucha(buf),g=A.golpe(buf,sr,90,5000);
-   if(now>c.ult&&!c.acc&&rms>.004&&g>.35){c.fr=[];c.pk=0;c.acc=new Array(12).fill(0);c.bv=new Array(12).fill(0);c.nb=0;c.t=now}
-   this.sordo(now);if(!c.acc)return;c.pk=Math.max(c.pk,rms);if(now-c.t<190)return;
+   // Se abre con cada golpe. Si lo de antes era solo la púa apoyándose en las cuerdas, el rasgueo de verdad empieza de nuevo
+   if(rms>.004&&g>.35&&(c.acc?rms>2.5*c.min&&rms>.5*c.pk:now>c.ult||rms>2.5*c.fin))otra(now);
+   this.sordo(now);if(!c.acc)return;c.pk=Math.max(c.pk,rms);c.min=Math.min(c.min,rms);if(now-c.t<190)return;
    const ch=A.croma();ch.c.forEach((v,i)=>c.acc[i]+=v);c.fr.push(ch.c);if(ch.b!=null){c.bv[ch.b]++;c.nb++}
    const dt=now-c.t;if(dt<420)return;const r=rms>.12*c.pk?oido(c,p):{ok:false};
-   if(r.ok){c.acc=null;this.sig();return}
-   if(dt>1150){c.acc=null;c.ult=now+250;if(r.h){this.oido=true;this.mal++;this.msg='He oído '+r.h+'. Prueba otra vez.'}else this.msg='No lo he oído claro. Rasguea otra vez y deja que suene.';this.dibuja()}
+   if(r.ok){c.acc=null;c.fin=1/0;this.oido=true;this.sig();return}
+   if(dt>1150){c.acc=null;c.ult=now+250;c.fin=rms;if(r.h){this.oido=true;this.mal++;this.msg='He oído '+r.h+'. Prueba otra vez.'}else this.msg='No lo he oído claro. Rasguea otra vez y deja que suene.';this.dibuja()}
   },40);
  },
  dibuja(){
@@ -307,14 +312,14 @@ function crece(a,b,sr){ // cuánto ha crecido el sonido y las notas que lo expli
 function suya(D,m,sr,min){
  const f=440*2**((m-69)/12)*NF/sr,a=x=>{const k=Math.round(x*f);return k<1099?Math.max(D[k-1],D[k],D[k+1]):0};let dentro=0,todo=0;
  for(let k=13;k<1100;k++){const h=k/f,d=Math.abs(h-Math.round(h))*f;todo+=D[k];if(h>.5&&d<=3.2)dentro+=D[k]}
- const non=a(1)+a(3)+a(5),par=a(2)+a(4)+a(6),med=a(.5)+a(1.5)+a(2.5);
- return dentro>min*todo&&non>.15*par&&med<.4*(non+par);
+ const non=a(1)+a(3)+a(5),par=a(2)+a(4)+a(6),med=a(.5)+a(1.5)+a(2.5),ter=a(3)+a(6);
+ return dentro>min*todo&&non>.15*par&&med<.15*(non+par)&&a(1/3)+a(2/3)+a(4/3)+a(5/3)<.2*(non+par)&&non+par-ter>.2*ter;
 }
 /* ¿Suena el acorde pedido? Compite con todos. Vale el mismo acorde sin las notas de adorno (Do en vez de Doadd9), y en los de quinta, cualquiera con esa tónica */
 function oido(c,p){
  const e={r:+p.a.split(':')[0],q:p.a.split(':')[1]};if(c.acc.reduce((a,b)=>a+b,0)<=1e-6)return{ok:false};
  const bm=Math.max(...c.bv),bass=c.nb&&bm>=.4*c.nb?c.bv.indexOf(bm):null,all=A.ALL7.some(x=>x.r===e.r&&x.q===e.q)?A.ALL7:A.ALL7.concat(e),r=A.rank(c.acc,all,bass);
- if(!A.esAcorde(c.acc,r[0].s,c.fr))return{ok:false};
+ if(!A.esAcorde(c.acc,r[0].s,c.fr)||r[0].s-A.nota1(c.acc)<(e.q==='5'?.06:.13))return{ok:false};
  const men=q=>q==='min'||q==='m7',ig=x=>x.r===e.r&&(e.q==='5'||men(x.q)===men(e.q)),s=Math.max(...r.filter(x=>ig(x.c)).map(x=>x.s));
  return s>=r[0].s-.05?{ok:true}:{ok:false,h:A.cn(r[0].c.r,r[0].c.q)};
 }
