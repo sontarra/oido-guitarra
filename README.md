@@ -200,4 +200,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Detector: reconoce también sus2, sus4, maj7, dim, aug, 6, 9 y otros; antes solo conocía mayores, menores, 7 y m7. Solo ganan si encajan claramente mejor que un acorde básico (`rankDet`) (26 dic)
 - [x] Melodía nota a nota (canciones y lecciones): al acabar dice en qué notas has fallado y qué has tocado (`spFallos`) (26 dic)
 - [x] Grábate y compara: lo descargado suena igual de alto que en la app; se baja en WAV con el volumen ya subido (`grWav`) (26 dic)
+- [x] Lecciones: las preguntas de escucha ya no se repiten; en los cambios de acorde preguntaban siempre lo mismo (`reparte`, `ebCola`) (26 dic)
 - [ ] Comprobarlo en el Android con la eléctrica sin enchufar

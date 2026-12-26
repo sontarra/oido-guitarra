@@ -2281,6 +2281,13 @@ const LESP=[];UNITS_P.forEach((U,u)=>U.les.forEach(L=>{L.u=u;LESP.push(L)}));
 /* ---------- Curso "Sacar canciones de oído" ---------- */
 const OKEYS=[0,2,4,7,9],MKEYS=[9,4,2];
 const rpick=a=>a[Math.floor(Math.random()*a.length)];
+/* n preguntas repartidas: todas las respuestas salen lo mismo (o casi) y no se repite la misma seguida; con solo dos posibles, como mucho dos veces seguidas */
+function reparte(a,n){
+ const L=[];while(L.length<n)L.push(...shuf(a));L.length=n;let x=L;
+ const mal=x=>x.some((v,i)=>i&&v===x[i-1]&&(a.length>2||v===x[i-2]));
+ for(let g=0;g<200&&a.length>1;g++){x=shuf(L);if(!mal(x))break}
+ return x;
+}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const MAJ={I:[0,'maj'],ii:[2,'min'],IV:[5,'maj'],V:[7,'maj'],vi:[9,'min']},MIN={i:[0,'min'],iv:[5,'min'],v:[7,'min'],VI:[8,'maj'],VII:[10,'maj']};
 const dg=(r,D,x)=>{const[d,q]=D[x];return (r+d)%12+':'+q};
@@ -2312,7 +2319,7 @@ const oG={
   return{q:'Suenan cuatro compases y el primero es la tónica. ¿En qué compás cambia el acorde por primera vez?',o:['En el 2','En el 3','En el 4'],a:c-2,fix:1,play:()=>oChords(seq,2,4,true)}}),
  grado:()=>shuf(['IV','IV','IV','V','V','V']).map(x=>{const r=rpick(OKEYS);
   return{q:'Suena la tónica y después otro acorde. ¿Es el IV o el V?',o:['El IV: se aleja tranquilo','El V: tenso, pide volver a casa'],a:x==='IV'?0:1,fix:1,play:()=>oChords([dg(r,MAJ,'I'),dg(r,MAJ,'I'),dg(r,MAJ,x),dg(r,MAJ,x)],.9)}}),
- prog:()=>[0,1,2,3,4].map(()=>{const r=rpick([0,7,2,9]),ps=shuf(OPR).slice(0,3),lab=ps.map(p=>p.map(x=>kn(dg(r,MAJ,x))).join(' · '));
+ prog:()=>shuf(OPR).slice(0,5).map(p0=>{const r=rpick([0,7,2,9]),ps=[p0,...shuf(OPR.filter(p=>p!==p0)).slice(0,2)],lab=ps.map(p=>p.map(x=>kn(dg(r,MAJ,x))).join(' · '));
   return{q:'Cuatro acordes con I, IV y V. ¿Cuál has oído?',o:lab,a:0,play:()=>oChords(ps[0].map(x=>dg(r,MAJ,x)),1.5)}}),
  cancion:()=>{const c=[];SONGS.filter(s=>s.me&&s.id!=='martinillo').forEach(s=>{sgPrep(s);const one=s.ch.split('|').length;for(let b=1;b<one;b++){if(s.bars[b-1].length===1&&s.bars[b].length===1)c.push({s,b})}});
   return shuf(c).slice(0,6).map(({s,b})=>{const o=s.keys.map(kn),P={s,b0:b-1,b1:b+1,ev:s.mel.filter(e=>e.p>=(b-1)*s.m&&e.p<(b+1)*s.m)};
@@ -2344,7 +2351,7 @@ const UNITS_O=[
  {n:'Canciones de verdad',d:'Con melodía y base, como cuando sacas una canción que te gusta.',les:[
   {n:'Saca acordes de canciones',d:'Escucha dos compases de una canción y elige el acorde del segundo.',k:'q',gen:oG.cancion,
    html:()=>`<ul class="plist"><li>Escucha el bajo y la melodía. La nota que más se repite o en la que cae el compás suele ser del acorde.</li><li>Si dudas entre dos acordes, tócalos los dos encima y quédate con el que no choca.</li></ul>`},
-  {n:'Reto: de todo un poco',d:'Tónica, mayor o menor y acordes de canciones, mezclados.',k:'q',gen:()=>shuf([...oG.tonica().slice(0,2),...oG.modo().slice(0,2),...oG.cancion().slice(0,2)]),
+  {n:'Reto: de todo un poco',d:'Tónica, mayor o menor y acordes de canciones, mezclados.',k:'q',gen:()=>{const dos=q=>[0,1].map(a=>q.find(x=>x.a===a));return shuf([...dos(oG.tonica()),...dos(oG.modo()),...oG.cancion().slice(0,2)])},
    html:()=>`<p>El método completo para sacar una canción:</p><ol class="plist"><li>Busca la tónica tarareando el final.</li><li>Decide si es mayor o menor.</li><li>Cuenta los compases y escucha cuándo cambia el bajo.</li><li>Prueba primero el I, el IV y el V; si nada encaja, el vi (en Sol, Mi menor).</li><li>Toca encima y corrige lo que choque.</li></ol><p>Después practícalo con canciones enteras: en cada canción tienes el botón "Sácala de oído".</p><div class="row"><a class="lnk" href="#canciones">Ir a las canciones</a></div>`}]}
 ];
 const LESO=[];UNITS_O.forEach((U,u)=>U.les.forEach(L=>{L.u=u;LESO.push(L)}));
@@ -2453,7 +2460,7 @@ function startLes(i,c){location.hash='#leccion/'+(c||'a')+'/'+i}
 /* ---------- Pantalla de lección: Aprende · Escucha · Toca ---------- */
 const CTIP={'4:maj':'Dedos 2 y 3 en el traste 2 de las cuerdas 5ª y 4ª, y el 1 en el traste 1 de la 3ª. Suenan las seis cuerdas.','9:maj':'Tres dedos en el traste 2 de las cuerdas 4ª, 3ª y 2ª. No toques la 6ª.','2:maj':'Forma de triángulo en las tres cuerdas agudas. Toca solo desde la 4ª cuerda.','0:maj':'Escalera: traste 3 de la 5ª, 2 de la 4ª y 1 de la 2ª. No toques la 6ª.','7:maj':'Traste 3 de las cuerdas 6ª y 1ª, y 2 de la 5ª. Que suene fuerte el bajo.','9:min':'Como Mi mayor, pero una cuerda más abajo. Sin la 6ª.','4:min':'El más fácil: dos dedos en el traste 2 de las cuerdas 5ª y 4ª.','2:min':'Como Re mayor, con la 1ª cuerda en el traste 1. Solo desde la 4ª.','5:maj':'Cejilla en el traste 1 con forma de Mi. Si cuesta, empieza tocando solo las cuatro cuerdas agudas.','11:min':'Cejilla en el traste 2 con forma de La menor. Sin la 6ª cuerda.','11:maj':'Cejilla en el traste 2 con forma de La. Sin la 6ª cuerda.','10:maj':'Cejilla en el traste 1 con forma de La. Sin la 6ª cuerda.','6:min':'Cejilla en el traste 2 con forma de Mi menor.','1:min':'Cejilla en el traste 4 con forma de La menor.','4:7':'Mi mayor quitando el dedo de la 4ª cuerda: queda al aire.','9:7':'La mayor quitando el dedo de la 3ª cuerda.','2:7':'Triángulo al revés en las tres cuerdas agudas.','7:7':'Como Sol, pero la 1ª cuerda en el traste 1.','0:7':'Do mayor añadiendo el meñique en el traste 3 de la 3ª cuerda.','11:7':'Traste 2 de la 5ª, 1 de la 4ª, 2 de la 3ª y 2 de la 1ª; la 2ª al aire. No toques la 6ª.','2:sus2':'Re mayor quitando el dedo de la 1ª cuerda: queda al aire.','2:sus4':'Re mayor con el meñique en el traste 3 de la 1ª cuerda.','9:sus2':'La mayor quitando el dedo de la 2ª cuerda: queda al aire.','9:sus4':'La mayor con el meñique en el traste 3 de la 2ª cuerda.'};
 const ctip=(r,q)=>{const t=(VOV&&VOV[r+':'+q]&&VOV[r+':'+q].tip)||CTIP[r+':'+q];if(t)return t;const v=voicing(r,q);return v.barre?`Cejilla en el traste ${v.barre.f} con forma de ${snm(v.barre.st?9:4)}${q==='min'?' menor':''}.`:QI[q].feel};
-const LS={c:null,i:-1,step:'a',done:{}};
+const LS={c:null,i:-1,step:'a',done:{},cola:[]}; // cola: los acordes que quedan por preguntar en este paso
 const curL=()=>LS.c==='x'?CRS.x.list[0]:CRS[LS.c].list[LS.i];
 let TOC=null;
 function moveToca(inL){
@@ -2487,7 +2494,7 @@ function lesBar(){
  $('#lbar').style.width=(LS.step==='end'?100:100*(Math.max(0,k)+Math.min(1,f))/n)+'%';
 }
 function showStep(s){
- const prev=LS.step;LS.step=s;if(prev&&prev!==s)stopAll(); // lo que sonaba era del paso anterior
+ const prev=LS.step;LS.step=s;LS.cola=[];if(prev&&prev!==s)stopAll(); // lo que sonaba era del paso anterior
  if(prev==='c'&&s!=='c'){spStop();ryStop();btStop();clearTimeout(armT);clearTimeout(nextT);if(mstate!=='off')mstate='idle'}
  ['a','b','c','end'].forEach(x=>$('#lst-'+x).hidden=x!==s);
  window.scrollTo(0,0);
@@ -2551,7 +2558,7 @@ function lesDemo(sel){
 }
 /* Paso 2: Escucha */
 const EB={n:0,ok:0,N:5,q:null,ans:false,first:true};
-function stepB(){EB.n=0;EB.ok=0;EB.q=null;const L=curL();if(L.gen)L.qs=L.gen();EB.N=QC(LS.c)?L.qs.length:5;ebNew()}
+function stepB(){EB.n=0;EB.ok=0;EB.q=null;const L=curL();if(L.gen)L.qs=L.gen();EB.N=QC(LS.c)?L.qs.length:5;EB.cola=LS.c==='m'?ebCola(L):LS.c==='e'?reparte(lesCells(L),EB.N):null;ebNew()}
 function ebNew(){
  const L=curL();EB.ans=false;EB.first=true;
  if(EB.n>=EB.N){ebEnd();return}
@@ -2566,7 +2573,7 @@ function ebNew(){
   $('#lst-b').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 2 · Escucha · pregunta ${EB.n+1} de ${EB.N}</p><p class="qtext">¿Qué acorde ha sonado?</p><p class="lsub2">Sin guitarra: solo escucha y elige. Puedes repetirlo las veces que quieras.</p><div class="row"><button class="pri" data-act="ebplay">Escuchar otra vez</button></div></div></div>
   <div class="wrap body"><div class="eqopts" id="ebopts">${q.opts.map((c,k)=>`<button data-act="eba" data-k="${k}">${cn(c.r,c.q)}</button>`).join('')}</div><div id="ebfb"></div></div>`;
  }else{
-  const c=lesCells(L),t=c[Math.floor(Math.random()*c.length)],rm=c.map(([s,f])=>OPEN[s]+f).filter(m=>((m-L.r)%12+12)%12===0);
+  const c=lesCells(L),t=EB.cola[EB.n],rm=c.map(([s,f])=>OPEN[s]+f).filter(m=>((m-L.r)%12+12)%12===0);
   EB.q={t,ref:rm.length?Math.min(...rm):null};
   $('#lst-b').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 2 · Escucha · pregunta ${EB.n+1} de ${EB.N}</p><p class="qtext">¿Qué nota ha sonado?</p><p class="lsub2">Primero suena la tónica (${nm(L.r)}) y después otra nota. Toca en el mástil la que creas que es.</p><div class="row"><button class="pri" data-act="ebplay">Escuchar otra vez</button></div></div></div>
   <div class="wrap body"><div class="sneckw"><div class="lneckS tap" id="lneckB"></div></div><div id="ebfb"></div></div>`;
@@ -2690,7 +2697,8 @@ function lesShowEnd(st,line,msg,err,det,lbl){
  showStep('end');
 }
 function lesQ(){
- const L=lesObj||LES[les],all=lchords(L),t=pick(all),nd=!!L.nodia;
+ const L=lesObj||LES[les],all=lchords(L),nd=!!L.nodia;if(!LS.cola.length)LS.cola=reparte(all,LS.step==='b'?EB.N:LN);
+ const t=LS.cola.shift();
  if(L.pair)return{opts:(L.pair===1?['maj','min']:L.pair===2?['maj','7']:L.pair===4?['maj','sus2','sus4']:['maj','min','7']).map(q=>({r:t.r,q})),target:t,nodia:nd};
  if(!L.o)return{target:t,pool:all};
  const rest=all.filter(c=>!same(c,t)).sort(()=>Math.random()-.5).slice(0,L.o-1);
@@ -2862,15 +2870,26 @@ function stepAm(L){
  <div class="row"><button data-act="rydemo">Escuchar cómo suena, con metrónomo</button></div>
  <div class="row lnav">${nextBtn('a')}</div></div>`;
 }
+/* Las cinco preguntas del paso Escucha en Ritmo y cambios, sin repetir ninguna */
+function ebCola(L){
+ if(L.k==='r')return reparte([L.pat,L.pat,...shuf(Object.keys(PAT).filter(p=>p!==L.pat)).slice(0,3)],EB.N); // el de la lección, dos veces, y otros tres
+ const P=L.prog,A=[...new Set(P)],igual=(x,y)=>x.join()===y.join(),nuevas=(L,x)=>L.some(y=>igual(x,y))?L:[...L,x];
+ if(A.length===2){ // dos acordes: primero un solo cambio, en un sentido y en el otro; después, tres compases
+  const[a,b]=A;return[...shuf([[a,b],[b,a]]),...shuf([[a,a,b],[a,b,a],[a,b,b],[b,a,a],[b,a,b],[b,b,a]]).slice(0,3)];
+ }
+ if(P.length>4)return shuf(P.slice(3).map((_,i)=>P.slice(i,i+4)).reduce(nuevas,[])).slice(0,EB.N); // trozos de una progresión larga
+ let R=[P];for(let g=0;g<200&&R.length<EB.N;g++){const x=shuf(P);if(!x.some((k,i)=>i&&k===x[i-1]))R=nuevas(R,x)} // la de la lección y los mismos acordes en otro orden
+ return shuf(R);
+}
 function ebNewM(L){
- let q;
- if(L.k==='r'){const others=Object.keys(PAT).filter(p=>p!==L.pat).sort(()=>Math.random()-.5).slice(0,2),opts=[L.pat,...others].sort(()=>Math.random()-.5),pat=opts[Math.floor(Math.random()*opts.length)];
-  q={pat,seq:[L.ch,L.ch],ai:opts.indexOf(pat),lab:opts.map(p=>PAT[p].n),html:opts.map(p=>patHTML(p))};
- }else{
-  const P=L.prog,n=Math.min(4,P.length),st=Math.floor(Math.random()*(P.length-n+1)),seg=P.slice(st,st+n),pool=[...new Set(P)],vars=[seg.join()];
-  const mk=()=>{const v=seg.slice();if(Math.random()<.5&&n>1){const i=Math.floor(Math.random()*(n-1));[v[i],v[i+1]]=[v[i+1],v[i]]}else{const i=Math.floor(Math.random()*n),alt=pool.concat(['4:min','9:min','2:maj','7:maj','0:maj']).filter(k=>k!==v[i]);v[i]=alt[Math.floor(Math.random()*alt.length)]}return v};
-  const opts=[seg];let g=0;while(opts.length<3&&g++<50){const v=mk();if(!vars.includes(v.join())){vars.push(v.join());opts.push(v)}}
-  opts.sort(()=>Math.random()-.5);q={pat:L.pat,seq:seg,ai:opts.findIndex(o=>o.join()===seg.join()),lab:opts.map(o=>o.map(kn).join(' → ')),html:opts.map(o=>o.map(kn).join(' → '))};
+ let q;const t=EB.cola[EB.n];
+ if(L.k==='r'){const opts=shuf([...new Set([t,L.pat,...shuf(Object.keys(PAT))])].slice(0,3));
+  q={pat:t,seq:[L.ch,L.ch],ai:opts.indexOf(t),lab:opts.map(p=>PAT[p].n),html:opts.map(p=>patHTML(p))};
+ }else{ // las otras opciones usan los mismos acordes: hay que oír el orden
+  const A=[...new Set(L.prog)],n=t.length,O=[t],mete=v=>{if(O.length<3&&!O.some(o=>o.join()===v.join()))O.push(v)};
+  if(n===L.prog.length)mete(L.prog);
+  for(let g=0;g<200&&O.length<3;g++){const v=t.slice(),i=rnd(n);if(Math.random()<.5&&n>1){const j=(i+1)%n;[v[i],v[j]]=[v[j],v[i]]}else v[i]=rpick(A);mete(v)}
+  const opts=shuf(O),lab=opts.map(o=>o.map(kn).join(' → '));q={pat:L.pat,seq:t,ai:opts.indexOf(t),lab,html:lab};
  }
  EB.q=q;
  $('#lst-b').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">Paso 2 · Escucha · pregunta ${EB.n+1} de ${EB.N}</p><p class="qtext">${L.k==='r'?'¿Qué rasgueo ha sonado?':'¿Qué acordes han sonado, en orden?'}</p><p class="lsub2">Sin guitarra: escucha y elige. Puedes repetirlo las veces que quieras.</p><div class="row"><button class="pri" data-act="ebplay">Escuchar otra vez</button></div></div></div>
