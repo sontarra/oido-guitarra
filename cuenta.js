@@ -106,6 +106,43 @@ async function run(){
 const refresh=()=>{if(window.OG)window.OG.reload()};
 const dirty=()=>ses&&canon(local())!==seen;
 
+/* ---------- Grabaciones de «Grábate y compara» (supabase/grabaciones.sql) ----------
+   El sonido va a un cubo privado (<persona>/<id>) y sus datos a la tabla «grabaciones». Qué se sube y cuándo lo decide index.html. */
+const tokenDe=uid=>lock(async()=>{ses=rd('og-sesion',null);if(!ses||ses.uid!==uid)throw new Err(401,'otra cuenta');return token()});
+async function nube(path,at,{method='GET',body,type}={}){
+ const r=await fetch(CFG.url+'/storage/v1/object'+path,{method,signal:AbortSignal.timeout?AbortSignal.timeout(120000):undefined,headers:Object.assign({apikey:CFG.key,Authorization:'Bearer '+at},type?{'Content-Type':type}:{}),body});
+ if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Err(+j.statusCode||r.status,j.message||j.error)} /* Storage responde 400 y pone el código de verdad dentro */
+ return r;
+}
+const GT='/rest/v1/grabaciones';
+const Grab={
+ uid:()=>ses?ses.uid:null,
+ async list(uid){return call(GT+'?select=id,datos,lista,borrada&user_id=eq.'+uid,{token:await tokenDe(uid)})},
+ async put(uid,id,datos,buf,type){
+  const at=await tokenDe(uid);
+  await call(GT+'?on_conflict=user_id,id',{method:'POST',token:at,headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:{user_id:uid,id,datos}});
+  try{await nube('/grabaciones/'+uid+'/'+id,at,{method:'POST',body:buf,type})}catch(e){if(e.status!==409)throw e} /* ya estaba subida */
+  await call(GT+'?user_id=eq.'+uid+'&id=eq.'+id,{method:'PATCH',token:at,headers:{Prefer:'return=minimal'},body:{lista:true}});
+ },
+ async get(uid,id){return (await nube('/authenticated/grabaciones/'+uid+'/'+id,await tokenDe(uid))).arrayBuffer()},
+ async del(uid,id){
+  const at=await tokenDe(uid);
+  try{await nube('/grabaciones/'+uid+'/'+id,at,{method:'DELETE'})}catch(e){if(e.status!==404)throw e}
+  await call(GT+'?user_id=eq.'+uid+'&id=eq.'+id,{method:'PATCH',token:at,headers:{Prefer:'return=minimal'},body:{datos:{},borrada:true}});
+ }
+};
+/* Antes de borrar la cuenta: fuera todos sus sonidos (la base de datos se niega si queda alguno) */
+async function vaciaNube(uid,at){
+ for(let i=0;i<30;i++){
+  const l=await (await nube('/list/grabaciones',at,{method:'POST',type:'application/json',body:JSON.stringify({prefix:uid,limit:100})})).json();
+  if(!l.length)return;
+  await nube('/grabaciones',at,{method:'DELETE',type:'application/json',body:JSON.stringify({prefixes:l.map(x=>uid+'/'+x.name)})});
+ }
+}
+/* avisa a la app cuando se entra, se sale o se borra la cuenta */
+let uidV=ses&&ses.uid||null;
+const avisa=gone=>{const u=ses&&ses.uid||null;if(u===uidV&&!gone)return;uidV=u;dispatchEvent(new CustomEvent('og-cuenta',{detail:{gone}}))};
+
 /* ---------- Entrar, salir y borrar ---------- */
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const here=()=>location.origin+location.pathname.replace(/index\.html$/,'');
@@ -142,9 +179,10 @@ async function logout(){
 }
 async function remove(){
  await (busy||0);
- try{await lock(async()=>{await call('/rest/v1/rpc/borrar_cuenta',{method:'POST',token:await token(),body:{}})})}
+ const uid=ses.uid;
+ try{await lock(async()=>{const at=await token();await vaciaNube(uid,at);await call('/rest/v1/rpc/borrar_cuenta',{method:'POST',token:at,body:{}})})}
  catch(e){state=state==='exp'?'exp':'nodel';paint();return}
- dropSes();try{LS.removeItem('og-cuenta')}catch(e){}state='gone';paint();refresh();
+ dropSes();try{LS.removeItem('og-cuenta')}catch(e){}state='gone';avisa(uid);paint();refresh();
 }
 
 /* ---------- Pantalla (en Ajustes) ---------- */
@@ -153,7 +191,7 @@ const MSG={sync:'Guardando...',ok:'Tu progreso está guardado en tu cuenta.',off
  exp:'Tu sesión ha caducado. Vuelve a entrar para seguir guardando tu progreso.',fail:'No se ha podido entrar. Inténtalo otra vez.',gone:'Cuenta borrada. Tu progreso sigue en este dispositivo.',code:'Te hemos enviado un código por correo. Escríbelo aquí.',badcode:'El código no es correcto o ha caducado.',wait:'Ahora no podemos enviarte otro código. Entra con Google o inténtalo más tarde.',nomail:'No se ha podido conectar. Inténtalo otra vez.',nodel:'No se ha podido borrar la cuenta. Comprueba tu conexión e inténtalo otra vez.'};
 let box=null,delT=0;
 function paint(){
- if(!box)return;
+ avisa();if(!box)return;
  const f=ses?'in':mail?'code':'out';
  if(box.dataset.f!==f){
   box.dataset.f=f;clearTimeout(delT);delT=0;
@@ -226,7 +264,7 @@ function start(){
  addEventListener('online',()=>{if(ses&&!busy)sync()});
  addEventListener('storage',e=>{if(e.key==='og-sesion'){ses=rd('og-sesion',null);if(!ses)state='';paint()}});
 }
-window.Cuenta={merge,clean,sync,open,
+window.Cuenta={grab:ON?Grab:null,merge,clean,sync,open,
  /* para ofrecerla en Inicio: está activada y no se ha entrado */
  offer:()=>ON&&!ses,
  /* "Borrar mi progreso" también vale para la copia de la cuenta */

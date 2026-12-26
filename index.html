@@ -594,6 +594,7 @@ html.trw body{opacity:0}
 #grt{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;color:var(--bink)}
 .grlv{flex:1 1 100%;height:6px;border-radius:3px;background:var(--bpanel);overflow:hidden}.grlv i{display:block;height:100%;width:0;background:var(--acc)}
 #grmsg p{margin:12px 0 0;background:var(--bpanel);border-radius:10px;padding:12px;color:var(--bink)}#grmsg button{margin-top:8px}
+#grnu{margin-top:18px}#grnu label{display:flex;align-items:center;gap:12px;margin:0;color:var(--bink);cursor:pointer}#grnu input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--acc)}#grnu p{margin:6px 0 0;font-size:14px;color:var(--bink2)}#grnu .txt{padding:0}
 #grl{max-width:712px;padding-bottom:40px}
 #grl h3{font-size:22px;margin:0 0 12px;overflow-wrap:anywhere}#grl h4{margin:26px 0 4px;font-size:16px}
 .grcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -621,6 +622,7 @@ html.trw body{opacity:0}
 <input id="grtxt" maxlength="60" autocomplete="off" placeholder="Escribe un nombre" aria-label="Escribe un nombre" hidden>
 <div class="grm"><button id="grgo" class="pri"><i aria-hidden="true"></i><span>Grabar</span></button><span id="grt" role="timer" hidden>0:00</span><button id="grno" class="txt" hidden>Descartar</button><div class="grlv" hidden><i></i></div></div>
 <div id="grmsg" role="status"></div>
+<div id="grnu"></div>
 </div></div></div>
 <div class="wrap body" id="grl"></div>
 </section>
@@ -3880,7 +3882,7 @@ $('#mtap').onclick=()=>{const n=performance.now();met.taps=met.taps.filter(x=>n-
  if(met.taps.length>=2){const d=met.taps.slice(-5),iv=(d[d.length-1]-d[0])/(d.length-1);mSet(60000/iv)}};
 
 /* ---------- Grábate y compara ----------
-   Las grabaciones se quedan en este dispositivo (IndexedDB «acordora»): no van a la cuenta ni a ningún servidor.
+   Las grabaciones se guardan en este dispositivo (IndexedDB «acordora») y, si la persona lo activa, también en su cuenta (grNube).
    «tomas» guarda los datos de cada una y «audio» su sonido, para no cargar todo el sonido al pintar la lista.
    Lo que se toca (p) es '@libre', '@' + id de una canción de la app, o el nombre que escribe la persona. */
 const GB={rec:null,play:null,list:[],p:null,a:0,b:0,pos:{},buf:new Map(),perd:null},GRMAX=300; // segundos por grabación
@@ -3917,7 +3919,7 @@ async function grGo(){
  if(GB.rec)return;
  const R={p,ya,ch:[],t:performance.now(),lv:0};
  try{
-  const f=grTipo().find(x=>MediaRecorder.isTypeSupported(x));R.r=new MediaRecorder(mic,{...(f?{mimeType:f}:{}),audioBitsPerSecond:128000});
+  const f=grTipo().find(x=>MediaRecorder.isTypeSupported(x));R.r=new MediaRecorder(mic,{...(f?{mimeType:f}:{}),audioBitsPerSecond:64000});
   R.r.ondataavailable=e=>{if(e.data.size)R.ch.push(e.data)};R.r.onstop=()=>grGuarda(R);R.r.start();
  }catch(e){grSuelta(R);grDi('Este navegador no puede grabar. Actualízalo o prueba con otro.');return}
  GB.rec=R;R.iv=setInterval(()=>{
@@ -3941,7 +3943,7 @@ async function grGuarda(R){ // también llega aquí si el sistema corta el micr�
  try{await grTx('readwrite',(t,a)=>{t.put(T);a.put(b,T.id)})}
  catch(e){GB.perd={T,b};$('#grmsg').innerHTML='<p>No se ha podido guardar en este dispositivo. Puede que no quede espacio. Descárgala para no perderla.</p><button data-gperd>Descargar</button>';return}
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // pide al navegador que no la borre si falta espacio
- GB.p=T.p;GB.a=GB.b=0;grDi(T.bajo?'Guardada, pero casi no se oye. Acerca el dispositivo a la guitarra.':'Guardada.');await grLee();
+ grNube();GB.p=T.p;GB.a=GB.b=0;grDi(T.bajo?'Guardada, pero casi no se oye. Acerca el dispositivo a la guitarra.':'Guardada.');await grLee();
 }
 /* decodeAudioData se queda con los datos que recibe: se le da una copia */
 const grDec=b=>{ac();return new Promise((ok,no)=>{const q=ctx.decodeAudioData(b.slice(0),ok,no);if(q&&q.catch)q.catch(no)})};
@@ -3959,9 +3961,9 @@ async function grToca(id,luego){
  grPara();stopAll();ac();const P=GB.play={id,luego},T=GB.list.find(t=>t.id===id);grPinta();
  let B=GB.buf.get(id);
  try{
-  if(!B){B=await grDec(await grTx('readonly',(t,a)=>a.get(id)));GB.buf.set(id,B);if(GB.buf.size>2)GB.buf.delete(GB.buf.keys().next().value)} // solo las dos últimas en memoria
+  if(!B){B=await grDec(await grAudio(T));GB.buf.set(id,B);if(GB.buf.size>2)GB.buf.delete(GB.buf.keys().next().value)} // solo las dos últimas en memoria
   if(ctx.state!=='running')await ctx.resume();
- }catch(e){if(GB.play===P){GB.play=null;grPinta();grDi('No se puede reproducir esta grabación.')}return}
+ }catch(e){if(GB.play===P){GB.play=null;grPinta();grDi(grNoVa(T))}return}
  if(GB.play!==P)return;
  const g=ctx.createGain(),s0=T.s0||0,at=Math.min(GB.pos[id]||0,Math.max(0,T.d-.1));g.gain.value=(T.g||1)*cfgS.vol/70;
  P.s=ctx.createBufferSource();P.s.buffer=B;P.s.connect(g).connect(outL);P.t=ctx.currentTime-at;P.s.start(0,s0+at);
@@ -3983,12 +3985,13 @@ function grOnda(t){
 
 /* Pantalla */
 async function grLee(){
- try{GB.list=(await grTx('readonly',t=>t.getAll())).sort((x,y)=>x.id-y.id)}catch(e){GB.list=[];grDi('Este navegador no deja guardar grabaciones. En modo privado no funcionan.')}
+ try{const u=grU();GB.list=(await grTx('readonly',t=>t.getAll())).filter(t=>u?!t.n||t.n===u:!t.f).sort((x,y)=>x.id-y.id)}catch(e){GB.list=[];grDi('Este navegador no deja guardar grabaciones. En modo privado no funcionan.')}
  if(location.hash.startsWith('#grabar'))grVe();
 }
-function grAbre(){grBotones();grLee()}
+function grAbre(){grBotones();grLee();grNube()}
 function grSal(){grPara();GB.buf.clear();if(GB.rec)grFin()} // al salir de la pantalla se guarda lo grabado
 function grVe(){
+ grNuVe();const on=grOn(grU());
  const hechas=[...new Set([...GB.list].reverse().map(t=>t.p))];if(GB.p==null)GB.p=hechas[0]||'@libre';
  const op=p=>`<option value="${hx(p)}" translate="no"${p===GB.p?' selected':''}>${hx(grN(p))}${hechas.includes(p)?' ('+grDe(p).length+')':''}</option>`,gt=(t,h)=>h?`<optgroup label="${trT(t)||t}">${h}</optgroup>`:'';
  $('#grsel').innerHTML=(hechas.includes('@libre')?'':op('@libre'))+gt('Ya grabado',hechas.map(op).join(''))+gt('Canciones de la app',SONGS.map(s=>'@'+s.id).filter(p=>!hechas.includes(p)).map(op).join(''))+`<option value="+"${GB.p==='+'?' selected':''}>Otra cosa…</option>`;
@@ -4001,17 +4004,91 @@ function grVe(){
   h+=`<div class="grcs">${[['a','Antes',A],['b','Ahora',B]].map(([k,n,t])=>`<div class="grc"><label><span>${n}</span><select data-gc="${k}">${L.map(x=>`<option value="${x.id}" translate="no"${x===t?' selected':''}>${grFecha(x)}</option>`).join('')}</select></label>${grOnda(t)}</div>`).join('')}</div>
   <div class="grs"><button class="pri" data-gab>Escuchar una tras otra</button>${n?`<span>${n===1?'1 día entre las dos':n+' días entre las dos'}</span>`:''}</div><h4>Todas las grabaciones</h4>`;
  }
- h+=`<ul class="rows">${[...L].reverse().map(t=>`<li><button class="playb" data-gp="${t.id}"></button><div class="rt"><b translate="no">${grFecha(t)}</b><small translate="no">${grMin(t.d)}</small></div><button class="ib" data-gd="${t.id}" aria-label="Descargar" title="Descargar">${GRI.baja}</button><button class="ib" data-gx="${t.id}" aria-label="Borrar" title="Borrar">${GRI.borra}</button></li>`).join('')}</ul>`;
+ h+=`<ul class="rows">${[...L].reverse().map(t=>`<li><button class="playb" data-gp="${t.id}"></button><div class="rt"><b translate="no">${grFecha(t)}</b><small><span translate="no">${grMin(t.d)}</span>${on&&!t.n?' · <span>Solo en este dispositivo</span>':''}</small></div><button class="ib" data-gd="${t.id}" aria-label="Descargar" title="Descargar">${GRI.baja}</button><button class="ib" data-gx="${t.id}" aria-label="Borrar" title="Borrar">${GRI.borra}</button></li>`).join('')}</ul>`;
  if(L.length===1)h+='<p class="hint">Vuelve a grabarlo dentro de unas semanas y aquí podrás comparar.</p>';
  el.innerHTML=h+grNota();grPinta();
 }
 /* Safari borra lo guardado por una web tras siete días de uso sin abrirla, salvo si está instalada */
-const grNota=()=>'<p class="hint">Las grabaciones se guardan solo en este dispositivo. Descarga las que no quieras perder.</p>'+((navigator.vendor||'').startsWith('Apple')&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches?'<p class="hint">El navegador puede borrarlas si pasas una semana sin abrir Acordora. Para evitarlo, instala la app y graba desde ella.</p>':'');
+const grNota=()=>grOn(grU())?'':'<p class="hint">Las grabaciones se guardan solo en este dispositivo. Descarga las que no quieras perder.</p>'+((navigator.vendor||'').startsWith('Apple')&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches?'<p class="hint">El navegador puede borrarlas si pasas una semana sin abrir Acordora. Para evitarlo, instala la app y graba desde ella.</p>':'');
 async function grBaja(T,b){
  const d=new Date(T.id),z=x=>String(x).padStart(2,'0'),n=(grN(T.p).replace(/[\\/:*?"<>|.¿¡]+/g,'').trim()||'Acordora')+` ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}.${z(d.getMinutes())}`,tp=T.tp.split(';')[0],f=new File([b],n+(/mp4/.test(tp)?'.m4a':/ogg/.test(tp)?'.ogg':'.webm'),{type:tp});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
 }
+/* ---- Copia en la cuenta ----
+   t.n = cuenta en la que está guardada; t.f = aquí solo están sus datos: el sonido se baja de la cuenta al escucharla.
+   'og-nube' = {cuenta: 1 o 0} si se ha tocado el interruptor; 'og-nubeX' = [[cuenta, id]] por borrar de la cuenta. */
+const grU=()=>window.Cuenta&&Cuenta.grab?Cuenta.grab.uid():null;
+const grLs=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},grLsP=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const grOn=u=>{if(!u)return false;const v=grLs('og-nube',{})[u];return v!=null?!!v:GB.hay===u}; // sin tocarlo, activada si la cuenta ya tiene grabaciones
+const grNoVa=T=>T.f?'No se ha podido traer de tu cuenta. Comprueba tu conexión.':'No se puede reproducir esta grabación.';
+async function grAudio(T){
+ const b=await grTx('readonly',(t,a)=>a.get(T.id));if(b)return b;
+ if(!T.n||T.n!==grU())throw new Error('sin sonido');
+ const c=await Cuenta.grab.get(T.n,T.id);
+ delete T.f;await grTx('readwrite',(t,a)=>{const q=t.get(T.id);q.onsuccess=()=>{if(q.result){delete q.result.f;t.put(q.result);a.put(c,T.id)}}}).catch(()=>{}); // la próxima vez ya está aquí
+ return c;
+}
+async function grQuita(T){
+ if(!T)return;const u=grU();
+ try{
+  if(T.n&&!u){await grTx('readwrite',(t,a)=>{t.put({...T,f:1});a.delete(T.id)});return} // sin sesión solo se quita de aquí: la copia de la cuenta sigue
+  if(T.n)grLsP('og-nubeX',[...grLs('og-nubeX',[]),[u,T.id]]);
+  await grTx('readwrite',(t,a)=>{t.delete(T.id);a.delete(T.id)});
+ }catch(e){}
+}
+/* Datos que llegan de la cuenta: solo con la forma esperada */
+function grSano(s,u){
+ const d=s.datos||{},z=(x,m,e)=>Number.isFinite(x)?Math.max(0,Math.min(m,x)):e;
+ if(typeof d.p!=='string'||!d.p||!/^audio\/(webm|mp4|ogg)/.test(d.tp))return null;
+ return{id:+s.id,p:d.p.slice(0,60),d:z(d.d,600,1),tp:d.tp,s0:z(d.s0,600,0),g:z(d.g,25,1),w:Array.isArray(d.w)?d.w.slice(0,60).map(x=>z(x,100,0)):undefined,n:u,f:1};
+}
+let grNuP=null,grNuR=false;
+/* una sola a la vez; si se pide otra mientras tanto, se repite al acabar */
+function grNube(){if(grNuP){grNuR=true;return grNuP}return grNuP=grNubeYa().finally(()=>{grNuP=null;if(grNuR){grNuR=false;grNube()}})}
+async function grNubeYa(){
+ const u=grU();if(!u)return;const C=Cuenta.grab,sigue=()=>grU()===u;let st='ok';
+ GB.nu='sync';grNuVe();
+ try{
+  for(const[c,id]of grLs('og-nubeX',[]).filter(x=>x[0]===u)){await C.del(c,id);grLsP('og-nubeX',grLs('og-nubeX',[]).filter(x=>x[0]!==c||x[1]!==id))}
+  const S=await C.list(u),X=new Set(grLs('og-nubeX',[]).filter(x=>x[0]===u).map(x=>x[1])),L=new Map((await grTx('readonly',t=>t.getAll())).map(t=>[t.id,t]));
+  if(!sigue())return;
+  if(S.some(s=>s.lista&&!s.borrada))GB.hay=u;
+  for(const s of S){const t=L.get(+s.id);
+   if(s.borrada){if(t&&t.n===u){L.delete(t.id);GB.buf.delete(t.id);if(GB.play&&GB.play.id===t.id)grPara();await grTx('readwrite',(q,a)=>{q.delete(t.id);a.delete(t.id)})}}
+   else if(s.lista&&!t&&!X.has(+s.id)){const v=grSano(s,u);if(v)await grTx('readwrite',q=>q.add(v))}
+   else if(s.lista&&t&&!t.n){t.n=u;await grTx('readwrite',q=>q.put(t))}
+  }
+  await grLee();
+  if(grOn(u))for(const t of[...L.values()].filter(t=>!t.n).sort((a,b)=>a.id-b.id)){
+   if(!sigue()||!grOn(u))break;
+   const b=await grTx('readonly',(q,a)=>a.get(t.id));if(!b)continue;
+   const{id,n,f,bajo,...d}=t;
+   try{await C.put(u,id,d,b,t.tp.split(';')[0])}
+   catch(e){if(/^(tope|lleno)$/.test(e.message)){st=e.message;break}if(!e.status||e.status===401||e.status>=500)throw e;st='off';continue}
+   GB.hay=u;let esta=false;
+   await grTx('readwrite',q=>{const r=q.get(id);r.onsuccess=()=>{if(r.result){esta=true;q.put({...r.result,n:u})}}});
+   if(!esta)grLsP('og-nubeX',[...grLs('og-nubeX',[]),[u,id]]),grNuR=true; // se borró mientras subía
+   else await grLee();
+  }
+ }catch(e){st='off'}
+ if(sigue()){GB.nu=st;if(location.hash.startsWith('#grabar'))grVe()}
+}
+const GRNU={sync:'Guardando...',ok:'Tus grabaciones están guardadas en tu cuenta.',tope:'Tu cuenta guarda hasta 20 grabaciones. Las demás se quedan solo en este dispositivo: borra alguna para hacer sitio.',lleno:'Ahora no queda espacio para más grabaciones en las cuentas. Las nuevas se quedan solo en este dispositivo.',off:'Ahora no hay conexión con tu cuenta. Tus grabaciones siguen en este dispositivo y se subirán más tarde.'};
+function grNuVe(){
+ const e=$('#grnu'),u=grU(),on=grOn(u),k=u?(on?1:0)+(GB.nu||''):window.Cuenta&&Cuenta.offer()?'fuera':'';if(e.dataset.k===k)return;e.dataset.k=k;
+ if(!u){e.innerHTML=k?'<button class="txt" data-gnc>Guardarlas también en una cuenta (opcional)</button>':'';return}
+ if(!e.querySelector('input'))e.innerHTML='<label><input type="checkbox" role="switch"><span>Guardar en mi cuenta</span></label><p role="status"></p>';
+ e.querySelector('input').checked=on;e.querySelector('p').textContent=on?GRNU[GB.nu]||'':'Actívalo para tenerlas también en tus otros dispositivos. Si no, se quedan solo en este.';
+}
+$('#grnu').addEventListener('change',e=>{const u=grU();if(!u)return;grLsP('og-nube',{...grLs('og-nube',{}),[u]:e.target.checked?1:0});if(e.target.checked)GB.nu='sync';grVe();grNube()});
+$('#grnu').addEventListener('click',e=>{if(e.target.closest('[data-gnc]'))Cuenta.open()});
+addEventListener('og-cuenta',async e=>{
+ const g=e.detail.gone;grPara();GB.nu='';
+ if(g)try{await grTx('readwrite',(t,a)=>{const q=t.getAll();q.onsuccess=()=>{for(const x of q.result)if(x.n===g){if(x.f)t.delete(x.id);else{delete x.n;t.put(x)}}}})}catch(x){} // cuenta borrada: lo que hay en el dispositivo se queda
+ if(location.hash.startsWith('#grabar')){await grLee();grNube()}
+});
+addEventListener('online',()=>{if(location.hash.startsWith('#grabar'))grNube()});
 $('#grgo').onclick=grGo;
 $('#grno').onclick=()=>grFin(true);
 $('#grsel').onchange=e=>{grPara();grDi('');GB.p=e.target.value;GB.a=GB.b=0;grVe();if(GB.p==='+')$('#grtxt').focus()};
@@ -4023,10 +4100,10 @@ $('#grl').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||GB.rec)return;const d=b.dataset;
  if(d.gp){const id=+d.gp;if(GB.play&&GB.play.id===id)grPara();else{if(GB.pos[id]>=(GB.list.find(t=>t.id===id).d-.2))GB.pos[id]=0;grToca(id)}}
  else if('gab' in d){GB.pos[GB.a]=GB.pos[GB.b]=0;grToca(GB.a,GB.b!==GB.a?GB.b:0)}
- else if(d.gd){const T=GB.list.find(t=>t.id===+d.gd);try{grBaja(T,await grTx('readonly',(t,a)=>a.get(T.id)))}catch(x){grDi('No se puede reproducir esta grabación.')}}
+ else if(d.gd){const T=GB.list.find(t=>t.id===+d.gd);try{await grBaja(T,await grAudio(T))}catch(x){grDi(grNoVa(T))}}
  else if(d.gx){
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='¿Borrar?';b.setAttribute('aria-label','¿Borrar?');setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=GRI.borra;b.setAttribute('aria-label','Borrar')}},4000);return}
-  const id=+d.gx;grPara();GB.buf.delete(id);try{await grTx('readwrite',(t,a)=>{t.delete(id);a.delete(id)})}catch(x){}grDi('');grLee();
+  const id=+d.gx;grPara();GB.buf.delete(id);await grQuita(GB.list.find(t=>t.id===id));grDi('');grLee();grNube();
  }
 });
 
