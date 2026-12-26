@@ -55,7 +55,8 @@ html[data-jug]{overflow:hidden}html[data-jug] #mpill{display:none!important}
 .bl>*{position:absolute;left:calc(var(--x0) + (100% - var(--xf))*var(--f))}
 .bl b{transform:translate(-50%,-50%);min-width:17px;height:19px;line-height:19px;padding:0 2px;border-radius:7px;text-align:center;background:var(--card);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;z-index:1}
 .bl b.ya{opacity:.5}.bl b.on{background:var(--acc);color:var(--accink);min-width:25px;height:25px;line-height:25px;border-radius:9px;z-index:2;opacity:1}
-.bl b.mal{color:var(--bad)}
+.bl b.ok{background:var(--ok);color:var(--accink)}.bl b.mal{background:var(--bad);color:var(--accink)}.bl b.nada{box-shadow:inset 0 0 0 1.5px var(--bad);color:var(--bad)}
+.bg svg.ok{color:var(--ok)}.bg svg.mal{color:var(--bad)}.bg svg.nada{color:var(--bad);opacity:.5}
 .bl em{font-style:normal;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
 .bl span,.bl svg{pointer-events:none}.bl svg,.bley svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bley svg{stroke-width:2;color:var(--ink)}
 .lig{width:calc((100% - var(--xf))*var(--d));height:9px;z-index:1}.lig svg{display:block;width:100%;height:100%}.lig path{vector-effect:non-scaling-stroke}.lig em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:-3px;background:var(--card);padding:0 1px}
@@ -98,5 +99,6 @@ html[data-modo=noche] .bman button small{color:var(--bink2)}.bman button b svg{w
 @media(min-width:700px){.bb{--sp:18px}}
 /* Móvil tumbado: todo en una línea para dejar sitio a la tablatura */
 @media(max-height:480px){.bb:not(.ra){--sp:14px;padding:52px 0 29px}.bb:not(.ra)::after{top:52px}html[data-jug] .top{display:none}html[data-jug] #v-banda{position:relative;z-index:5}html[data-jug] .crumb{padding-top:env(safe-area-inset-top)}.btit{position:absolute;right:0;top:-48px;z-index:6}.btit .cen>div,.bpul{display:none}.bjug{padding-top:4px}.bmic{min-height:40px}.bah div{display:flex;align-items:baseline;gap:10px}.bacs .cd{display:none}.bah{padding:6px 14px}.bah b{font-size:22px!important}.bacs{padding-bottom:6px}.bdk{padding-top:0;padding-bottom:4px}.bman button{min-height:46px}.bman .bplay{width:48px;height:48px}.bbar button{min-height:22px}.bcon{padding-bottom:8px}.bsh{max-height:calc(100dvh - 130px);overflow:auto}}
+@media(max-height:480px){.bpas{padding:2px 0 0}.bpas p b,.bpas p small{display:inline;font-size:15px;margin-right:10px}}
 @media(prefers-reduced-motion:reduce){.bsh{animation:none}}
 @media(max-width:360px){.bl b{font-size:13px;min-width:0;padding:0}}
