@@ -196,4 +196,5 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] Sonido con el iPhone en silencio o vibración (iOS 17 o posterior) y más margen de sonido en Android para que no cruja (25 dic)
 - [ ] Comprobar en un iPhone en vibración y en el Android donde crujía el reto
 - [x] Afinador: oye cuerdas más flojas y ya no confunde una cuerda con otra cuando el micro apenas capta los graves (25 dic)
+- [x] Afinador: aguja estable aunque la cuerda suene muy floja; mide con los armónicos de la nota en los últimos 0,34 s e ignora los zumbidos fijos (26 dic)
 - [ ] Comprobarlo en el Android con la eléctrica sin enchufar
