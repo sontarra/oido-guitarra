@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Página temporal: graba una prueba guiada para ajustar el micro de «Paso a paso». Quitarla antes de fusionar. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba de micro · Acordora</title><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#f1e9da;color:#1b2622;font:500 17px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;display:grid;place-items:center;padding:24px 18px}
+main{width:100%;max-width:520px}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}p{margin:0 0 16px}ul{margin:0 0 22px;padding-left:20px}li{margin:4px 0}
+button,a.b{display:block;width:100%;border:0;border-radius:16px;background:#17644e;color:#fff;font:inherit;font-weight:700;font-size:18px;line-height:1;padding:19px;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px}button.s{background:#0001;color:inherit}button:focus-visible,a.b:focus-visible{outline:3px solid #b98a2e;outline-offset:2px}
+.t{background:#fffaf0;border-radius:22px;padding:30px 22px;text-align:center}.t small{color:#5d6a63;font-weight:600}.t b{display:block;font-size:34px;line-height:1.15;margin:8px 0 22px;min-height:2.3em;letter-spacing:-.02em}
+.r{height:10px;border-radius:5px;background:#0001;overflow:hidden}.r i{display:block;height:100%;width:0;background:#17644e}.n{margin-top:26px;text-align:left}.n .r i{background:#b98a2e}[hidden]{display:none!important}
+</style></head><body><main>
+<section id="a"><h1>Graba tu guitarra para ajustar el micro</h1><p>Dura un minuto y medio. La página te dice qué tocar y pasa sola a lo siguiente.</p><ul><li>Afina la guitarra antes de empezar.</li><li>Pon el aparato donde lo tienes siempre al tocar.</li><li>Toca cada cosa una vez, con tu fuerza normal, y deja que suene.</li><li>Si te equivocas, sigue adelante.</li></ul><button id="go">Empezar a grabar</button><p id="e" role="alert" style="margin-top:14px"></p></section>
+<section id="g" hidden><div class="t"><small id="k"></small><b id="q" aria-live="assertive"></b><div class="r"><i id="p"></i></div><div class="n"><small>Sonido que llega</small><div class="r"><i id="v"></i></div></div></div><button class="s" id="x">Cancelar</button></section>
+<section id="f" hidden><h1>Grabación lista</h1><p id="m"></p><p>Descarga el archivo y mándalo en la conversación. Solo está en tu aparato: la página no envía nada. Lleva el sonido y el tipo de navegador.</p><a class="b" id="d">Descargar</a><button id="c" hidden>Compartir</button><button class="s" id="o">Repetir</button></section>
+</main><script>
+const $=i=>document.getElementById(i),N=(c,f)=>({t:`${c}ª cuerda, ${f?'traste '+f:'al aire'}`,m:[64,59,55,50,45,40][c-1]+f,s:f?4:6}),
+P=[{t:'No toques nada',s:5},...[[6,0],[5,0],[4,0],[3,0],[2,0],[1,0],[6,3],[5,3],[4,2],[3,2],[2,3],[1,3],[1,10],[2,10],[3,12]].map(x=>N(...x)),{t:'Rasguea Mi menor (Em)',a:'Em',s:4},{t:'Rasguea Sol (G)',a:'G',s:4},{t:'Rasguea Re (D)',a:'D',s:4},{t:'Di en voz alta: uno, dos, tres',voz:1,s:5}];
+let C,S,nodo,B=[],n=0,on=false,marcas=[],raf,url;
+const ver=i=>{for(const x of 'agf')$(x).hidden=x!==i};
+function fin(){on=false;cancelAnimationFrame(raf);if(nodo){nodo.disconnect();nodo.onaudioprocess=null}if(S)S.getTracks().forEach(t=>t.stop());if(C)C.close();C=S=nodo=null}
+$('go').onclick=async()=>{
+ $('e').textContent='';$('go').disabled=true;
+ try{
+  C=new(window.AudioContext||window.webkitAudioContext)();C.resume();S=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await C.resume();
+  const src=C.createMediaStreamSource(S);B=[];n=0;marcas=[];nodo=C.createScriptProcessor(4096,1,1);const mudo=C.createGain();mudo.gain.value=0;let niv=0;
+  nodo.onaudioprocess=e=>{if(!on)return;const b=new Float32Array(e.inputBuffer.getChannelData(0));B.push(b);n+=b.length;let s=0;for(const x of b)s+=x*x;niv=Math.max(Math.sqrt(s/b.length),niv*.8)};
+  src.connect(nodo).connect(mudo).connect(C.destination);
+  const sr=C.sampleRate,aj=S.getAudioTracks()[0].getSettings?S.getAudioTracks()[0].getSettings():{};let i=-1,hasta=0;on=true;ver('g');
+  S.getAudioTracks()[0].onended=()=>{if(on){fin();ver('a');$('e').textContent='El micrófono se ha cortado. Vuelve a empezar.'}};
+  const paso=()=>{if(!on)return;const t=n/sr;if(t>=hasta){i++;if(i>=P.length){guarda(sr,aj);return}const x=P[i];marcas.push({ini:+t.toFixed(3),...x});hasta=t+x.s;$('q').textContent=x.t;$('k').textContent=`${i+1} de ${P.length}`}
+   $('p').style.width=Math.min(100,100*(1-(hasta-t)/P[i].s))+'%';$('v').style.width=Math.max(0,Math.min(100,(20*Math.log10(niv+1e-6)+80)*1.6))+'%';raf=requestAnimationFrame(paso)};paso();
+ }catch(e){fin();ver('a');$('e').textContent='No puedo usar el micrófono. Dale permiso a esta página en el navegador y prueba otra vez.'}
+ $('go').disabled=false};
+function guarda(sr,aj){
+ fin();const x=new Float32Array(n);let o=0;for(const b of B){x.set(b,o);o+=b.length}B=[];let pico=0;for(const v of x)pico=Math.max(pico,Math.abs(v));
+ const g=pico?.98/pico:1,{sampleRate,channelCount,echoCancellation,noiseSuppression,autoGainControl}=aj,J=new TextEncoder().encode(JSON.stringify({ganancia:g,sr,ajustes:{sampleRate,channelCount,echoCancellation,noiseSuppression,autoGainControl},ua:navigator.userAgent,marcas})),jl=J.length+J.length%2,W=new DataView(new ArrayBuffer(44+n*2+8+jl)),s=(p,t)=>{for(let i=0;i<4;i++)W.setUint8(p+i,t.charCodeAt(i))};
+ s(0,'RIFF');W.setUint32(4,W.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');W.setUint32(16,16,true);W.setUint16(20,1,true);W.setUint16(22,1,true);W.setUint32(24,sr,true);W.setUint32(28,sr*2,true);W.setUint16(32,2,true);W.setUint16(34,16,true);s(36,'data');W.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)W.setInt16(44+i*2,Math.round(x[i]*g*32767),true);const q=44+n*2;s(q,'acor');W.setUint32(q+4,J.length,true);J.forEach((v,i)=>W.setUint8(q+8+i,v));
+ const f=new File([W.buffer],'prueba-micro.wav',{type:'audio/wav'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('d').href=url;$('d').download=f.name;
+ $('m').textContent=pico<.0005?'Casi no ha llegado sonido. Comprueba qué micrófono usa el navegador y repite.':'';
+ const c=navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches;$('c').hidden=!c;$('c').onclick=()=>navigator.share({files:[f]}).catch(()=>{});ver('f')}
+$('x').onclick=()=>{fin();ver('a')};$('o').onclick=()=>ver('a');
+</script></body></html>
