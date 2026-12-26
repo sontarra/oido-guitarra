@@ -46,7 +46,7 @@ La app tiene 4 secciones (abajo en el móvil, arriba en el ordenador). Cada una 
 - **Afinador**: por micrófono, automático o cuerda a cuerda, con sonido de referencia y 8 afinaciones (estándar, medio tono y un tono abajo, Drop D, Drop C, Open G, Open D y DADGAD).
 - **Afinaciones**: qué es cada una, cómo suena y botón para afinar así.
 - **Metrónomo**: 40–220 bpm, compases 2/4, 3/4, 4/4 y 6/8, marcar el tempo tocando; sigue sonando en otras pantallas (con botón para pararlo).
-- **Grábate y compara**: grabas lo que tocas (una canción, práctica libre o lo que escribas) y comparas dos grabaciones de fechas distintas, al mismo volumen. Hasta 5 minutos cada una. Se guardan solo en el dispositivo (IndexedDB `acordora`), no en la cuenta, y se pueden descargar.
+- **Grábate y compara**: grabas lo que tocas (una canción, práctica libre o lo que escribas) y comparas dos grabaciones de fechas distintas, al mismo volumen. Hasta 5 minutos cada una. Se guardan en el dispositivo (IndexedDB `acordora`) y se pueden descargar. Quien tiene cuenta puede activar «Guardar en mi cuenta» para tenerlas en sus otros dispositivos (hasta 20).
 
 - **Ajustes** (⚙︎), por grupos: apariencia (modo automático, día o noche; texto grande; idioma), guitarra (cuerdas de acero o nylon, volumen, Do Re Mi o C D E, zurdo), progreso (nivel y objetivo, copiar, pegar y borrar) y aplicación (instalar, compartir, enviar una opinión y privacidad).
 
@@ -64,6 +64,7 @@ En local: abre `index.html` en Chrome, Edge o Firefox y da permiso al micrófono
 - `medir.js`: contador de visitas anónimo (Umami, sin cookies). Solo cuenta en acordora.com. Apunta cada pantalla y estas acciones: «Lección abierta», «Lección terminada», «Canción abierta», «Canción terminada», «Micrófono activado», «Micrófono sin permiso», «Reto terminado», «Reto compartido», «Resumen compartido» y «Recordatorio activado». Para saber qué vídeo trae gente, su enlace lleva etiquetas: `https://acordora.com/?utm_source=tiktok&utm_campaign=nombre-del-video`.
 - `supabase/avisos.sql` y `supabase/functions/recordatorio/`: recordatorio diario de práctica (Ajustes → Práctica). Cada 10 minutos la base de datos mira a quién le toca y la función envía el aviso; no avisa si ese día ya se ha cumplido el objetivo. Estos dos archivos no se publican al fusionar: hay que aplicarlos en Supabase. En iPhone solo funciona con la app instalada.
 - `supabase/retos.sql`: sumas anónimas de los resultados de los retos. No se publica al fusionar: hay que aplicarlo en Supabase. Mientras no esté, la app funciona igual y no enseña el puesto.
+- `supabase/grabaciones.sql`: tabla, espacio privado de Storage, permisos y límites de las grabaciones guardadas en la cuenta (20 por cuenta, 6 MB cada una y 800 MB en total, para no pasar de 1 GB gratuito). Va después de `cuentas.sql`.
 - `supabase/cuentas.sql`: tabla, permisos y borrado de cuenta de la base de datos.
 - `guias/`: páginas en español para que la gente encuentre la app desde Google (una carpeta por guía, con su sonido y sus ejercicios). Se generan con `node herramientas/guias.mjs`: para cambiar un texto o añadir una guía se edita ese archivo, no el HTML.
 - `sitemap.xml`, `robots.txt`: lista de páginas para los buscadores. `sitemap.xml` también lo genera `herramientas/guias.mjs`.
@@ -178,6 +179,8 @@ Los cambios se publican con un pull request en GitHub: al fusionarlo en `main`, 
 - [x] 14 lecciones más para principiantes (24 dic): 9 en Primeros pasos y 5 en Ritmo y cambios
 - [ ] Probar con guitarra las canciones y lecciones nuevas
 - [x] Grábate y compara, en Herramientas (24 dic)
+- [x] Grabaciones de Grábate y compara en la cuenta, si se activa (26 dic)
+- [ ] Vigilar en Supabase el espacio de Storage: al acercarse a 800 MB no se suben más grabaciones
 - [ ] Probar Grábate y compara con guitarra en iPhone y en Android: que se oiga bien y que la descarga funcione
 - [x] Pasar acordora.com de GitHub Pages a Cloudflare (23 dic)
 - [x] Reto del día: cuatro acordes de oído, los mismos para todos, con resultado para compartir (24 dic)
