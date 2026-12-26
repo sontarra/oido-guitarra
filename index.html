@@ -1853,7 +1853,7 @@ $('#reset').onclick=()=>{st[mode]={ok:0,n:0,s:0,b:0};save();renderStats()};
 
 /* ---------- Tocar con micrófono ---------- */
 const LV=[
- {id:0,n:'Detector',d:'Toca cualquier acorde mayor, menor o de séptima y te digo cuál he oído. Úsalo para comprobar que el micrófono te escucha bien.'},
+ {id:0,n:'Detector',d:'Toca un acorde y te digo cuál he oído. Con los menos habituales, como sus4 o maj7, acierto menos. Úsalo para comprobar que el micrófono te escucha bien.'},
  {id:1,n:'Entre 2',d:'Suena uno de estos dos acordes. Tócalo en la guitarra y te digo si aciertas.'},
  {id:2,n:'Entre 4',d:'Cuatro acordes de la misma tonalidad (I, IV, V y vi). Escucha cuál suena y tócalo.'},
  {id:3,n:'Tonalidad',d:'Te digo la tonalidad y suena su acorde I como referencia. Después suena otro acorde de esa tonalidad: búscalo sin opciones.'},
@@ -1862,6 +1862,7 @@ const LV=[
 const KEYS=[0,7,2,9,4];
 const MM=[];for(let r=0;r<12;r++)MM.push({r,q:'maj'},{r,q:'min'});
 const ALL7=MM.concat(NO.map((_,r)=>({r,q:'7'})),NO.map((_,r)=>({r,q:'m7'})));
+const RAROS=Q.filter(q=>q.id!=='5'&&!ALL7.some(c=>c.q===q.id)).flatMap(q=>NO.map((_,r)=>({r,q:q.id})));
 const chd=(k,d)=>({r:(k+DOF[d])%12,q:DQ[d]});
 const same=(a,b)=>a.r===b.r&&a.q===b.q;
 let lv=1,tq=null,tst={};
@@ -1899,6 +1900,14 @@ function corr(a,b){
  return da&&db?n/Math.sqrt(da*db):0;
 }
 const rank=(c,pool,bass)=>pool.map(x=>({c:x,s:score(c,x,bass)})).sort((a,b)=>b.s-a.s);
+/* Solo para el detector: también los acordes menos habituales (sus, maj7, dim…). Se parecen mucho a los básicos, así que solo ganan si encajan bastante mejor.
+   Las quintas quedan fuera: sus armónicos llevan la tercera y no se distinguen del mayor */
+const RMARG=q=>q==='add9'||q==='9'||q==='6'?.07:.04;
+function rankDet(acc,bass){
+ const b=rank(acc,ALL7,bass),x=rank(acc,RAROS,bass),raro=x.find(z=>z.s>b[0].s+RMARG(z.c.q)&&z.s>.85),r=raro?[raro,b[0],x.find(z=>z!==raro)]:[b[0],...[b[1],b[2],x[0]].sort((p,q)=>q.s-p.s)];
+ r.claro=raro?raro.s-b[0].s>.1:b[0].s-b[1].s>.06&&x[0].s<b[0].s+.02; // para decidir antes de tiempo
+ return r;
+}
 /* ¿Suena un acorde o es una voz, un silbido, un ruido o una cuerda suelta? Una sola nota lleva dentro, en sus armónicos, la tercera y la quinta,
    y así se cuela como acorde: se compara también con las 12 notas sueltas. Además, un rasgueo suena igual de principio a fin y una voz cambia
    (fr: los cromagramas de cada instante, si los hay). Medido con acordes grabados: s de .86 a 1, por encima de la nota suelta y estabilidad de .94 o más. */
@@ -1999,8 +2008,8 @@ function tick(){
   if(dt>120){cap.fr.push(c);for(let i=0;i<12;i++)cap.acc[i]+=c[i];if(fbass!=null){cap.bv[fbass]++;cap.nb++}}
   const bm=Math.max(...cap.bv),bass=cap.nb&&bm>=.4*cap.nb?cap.bv.indexOf(bm):null;
   if(dt>360&&dt<=1100){ // decisión temprana: si el mismo acorde gana claramente varias veces seguidas, no esperamos más
-   const r=rank(cap.acc,tq&&tq.pool?ALL7.concat(tq.pool):ALL7,bass);
-   if(r[0].s>.6&&r[0].s-r[1].s>.06){if(cap.lead&&same(cap.lead,r[0].c))cap.k++;else{cap.lead=r[0].c;cap.k=1}}else cap.k=0;
+   const det=lv===0&&les==null,r=det?rankDet(cap.acc,bass):rank(cap.acc,tq&&tq.pool?ALL7.concat(tq.pool):ALL7,bass);
+   if(r[0].s>.6&&(det?r.claro:r[0].s-r[1].s>.06)){if(cap.lead&&same(cap.lead,r[0].c))cap.k++;else{cap.lead=r[0].c;cap.k=1}}else cap.k=0;
    if(cap.k>=3){mstate='idle';judge(cap.acc,bass,cap.fr);return}
   }
   if(dt>1100){mstate='idle';judge(cap.acc,bass,cap.fr)}
@@ -2048,7 +2057,7 @@ function playT(){
 function judge(acc,bass,fr){
  const tot=acc.reduce((a,b)=>a+b,0);
  if(lv===0&&les==null){
-  const r=rank(acc,ALL7,bass);
+  const r=rankDet(acc,bass);
   if(!tot||!esAcorde(acc,r[0].s,fr)){setStat('No lo he oído claro','Prueba otra vez, un poco más fuerte.');armT=setTimeout(arm,600);return}
   lastHeard=r[0].c;setStat('He oído '+cn(r[0].c.r,r[0].c.q),'También se parece a: '+r.slice(1,3).map(x=>cn(x.c.r,x.c.q)).join(', ')+'. Toca otro cuando quieras.');
   $('#tfb').innerHTML=`<div class="fbbox"><div>${dia(voicing(r[0].c.r,r[0].c.q),'Diagrama')}</div><div><h4>${cn(r[0].c.r,r[0].c.q)}</h4><p>Coincidencia: ${Math.min(100,Math.round(r[0].s*100))}%</p></div></div>`;
@@ -2601,7 +2610,7 @@ function stepC(){
   <div class="row"><button data-act="lstop">Parar la base</button><button class="pri" data-act="limpok">Ya he improvisado</button></div></div>`;
   drawLNeck('#lneckT');return;
  }
- SP.host=null;SP.seq=lesSeq(L);SP.k=0;SP.miss=0;SP.msg='';SP.mal=new Set();
+ SP.host=null;SP.seq=lesSeq(L);SP.k=0;SP.miss=0;SP.msg='';SP.mal=new Map();
  const pie='<p class="hint" id="spcount"></p>',mastil='<div class="sneckw"><div class="lneckS" id="lneckT"></div></div>';
  $('#lst-c').innerHTML=`<div class="band lband"><div class="wrap"><p class="eyebrow">${LS.steps.indexOf('c')===1?'Paso 2 · Toca':'Paso 3 · Toca'}</p><p class="qtext" id="spst"></p><p class="lsub2" id="spsub"></p>
  <div class="row"><button class="pri" data-act="smic" ${mic?'hidden':''}>Activar micrófono</button><button data-act="sdemo">Escuchar cómo suena</button><button data-act="sskip">Saltar esta nota</button><button data-act="sreset">Empezar de nuevo</button></div><div id="spmsg"></div></div></div>
@@ -2609,7 +2618,7 @@ function stepC(){
  <details class="tips"><summary>Consejos para que te reconozca bien</summary><ul><li>Toca cada nota limpia y déjala sonar un momento antes de la siguiente.</li><li>Ve despacio: aquí no cuenta la velocidad, solo que las notas sean las buenas.</li><li>Si una nota no la reconoce varias veces, pulsa "Saltar esta nota" (no cuenta como fallo).</li><li>La guitarra tiene que estar afinada.</li></ul></details></div>`;
  drawLNeck('#lneckT',true);spRender();if(mic)spStart();
 }
-const SP={seq:[],k:0,miss:0,mal:new Set(),raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:'',pend:null,hit:[]};
+const SP={seq:[],k:0,miss:0,mal:new Map(),raf:0,t:0,buf:null,lastOn:-1e9,lastM:null,msg:'',pend:null,hit:[]};
 /* Lecciones que se tocan leyendo la tablatura (L.tab): 1, con el nombre de cada nota debajo; 2, el nombre sale al tocarla */
 function spTab(L){
  const T=SP.seq,por=innerWidth<640?8:16,filas=[];for(let i=0;i<T.length;i+=por)filas.push(T.slice(i,i+por).map((c,j)=>[...c,i+j]));
@@ -2631,6 +2640,12 @@ function spRender(){
 }
 function spStart(){tuHist=[];tuM=null;tuR=null;tuE=[];tuOn=-1e9;SP.lastOn=performance.now();SP.lastM=null;SP.pend=null;SP.hit=[];if(!SP.raf)SP.raf=requestAnimationFrame(spLoop)}
 function spStop(){cancelAnimationFrame(SP.raf);SP.raf=0}
+function spMal(m){SP.miss++;const a=SP.mal.get(SP.k)||[];SP.mal.set(SP.k,a);if(m!=null){const n=nm(((Math.round(m)%12)+12)%12);if(!a.includes(n))a.push(n)}} // fallo en la nota SP.k; m: lo que ha sonado
+/* Al acabar: en qué notas ha fallado y qué ha tocado en su lugar */
+function spFallos(don,nom){
+ const E=[...SP.mal].sort((a,b)=>a[0]-b[0]),X=10;if(!E.length)return'';
+ return `<h3 class="grp">Dónde has fallado</h3><ul class="rows spfal">${E.slice(0,X).map(([i,t])=>{const[s,f]=SP.seq[i];return `<li><div class="rt"><b>${don(i)}</b><small><span>Era ${nom(i)}.</span> <span>${6-s}ª cuerda, ${f?'traste '+f:'al aire'}</span>${t.length?` · <span>Has tocado ${t.join(', ')}.</span>`:''}</small></div></li>`}).join('')}</ul>${E.length>X?`<p class="hint">Y ${E.length-X} más.</p>`:''}`;
+}
 function spLoop(now){
  SP.raf=requestAnimationFrame(spLoop);if(now-SP.t<15||!an3)return;SP.t=now;
  if(!SP.buf)SP.buf=new Float32Array(4096);const sr=leeTono(SP.buf);
@@ -2640,7 +2655,7 @@ function spLoop(now){
  const r=tuneStep(SP.buf,sr,now);
  // un fallo solo cuenta si la nota equivocada se mantiene un momento y no llega la buena
  if(SP.pend){const P=SP.pend;if(r&&tuM!=null&&Math.abs(tuM-P.m)<.5)P.n++;
-  if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){SP.miss++;SP.mal.add(SP.k);SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+(curL().tab?'. Mira la nota marcada en la tablatura.':'. Busca la nota azul que parpadea.');spRender()}}}
+  if(now-P.t>650){SP.pend=null;if(P.n>=4&&P.k===SP.k){spMal(P.m);SP.msg=SP.host?SP.host.miss(P.m):'Has tocado '+nm(((Math.round(P.m)%12)+12)%12)+(curL().tab?'. Mira la nota marcada en la tablatura.':'. Busca la nota azul que parpadea.');spRender()}}}
  if(!r||tuM==null)return;
  const m=tuM,igual=SP.lastM!=null&&Math.abs(m-SP.lastM)<=.6;if(igual&&(tuOn-SP.lastOn<120||now-tuOn<70))return; // 70 ms: que ya no quede sonido de antes del golpe
  SP.lastOn=tuOn;SP.lastM=m;spNote(m,now);
@@ -2659,7 +2674,7 @@ function spDone(){
  if(SP.host)return SP.host.done();
  spStop();const L=curL(),st=SP.miss===0?3:SP.miss<=2?2:1,C=CRS[LS.c],prev=C.prog[LS.i]||0;
  if(st>prev){C.prog[LS.i]=st;csave(C)}LS.done.c=true;
- lesShowEnd(st,`${SP.seq.length} notas con ${SP.miss} ${SP.miss===1?'fallo':'fallos'}.`,SP.miss?'Repítela hasta hacerla sin fallos: así se te queda la posición en los dedos.':'¡Sin un solo fallo!',[],L.tab?`<h3 class="grp">Nota a nota</h3><div class="sgtab">${$('#sptab').innerHTML}</div>`:'');
+ lesShowEnd(st,`${SP.seq.length} notas con ${SP.miss} ${SP.miss===1?'fallo':'fallos'}.`,SP.miss?'Repítela hasta hacerla sin fallos: así se te queda la posición en los dedos.':'¡Sin un solo fallo!',[],spFallos(i=>`Nota ${i+1} de ${SP.seq.length}`,i=>nm((OPEN[SP.seq[i][0]]+SP.seq[i][1])%12))+(L.tab?`<h3 class="grp">Nota a nota</h3><div class="sgtab">${$('#sptab').innerHTML}</div>`:''));
 }
 /* Final */
 function lesShowEnd(st,line,msg,err,det,lbl){
@@ -3667,7 +3682,7 @@ function mmTabHTML(){
  const S=SGI[sgCur],T=S.tab,one=sgOne(S),up=S.up||0,per=ML.per=innerWidth<640?2:4,cells=[];
  if(up)cells.push({b:-1,st:-up,bt:up});for(let b=0;b<one;b++)cells.push({b,st:b*S.m,bt:S.m});
  const cell=c=>{let a='',z='';T.forEach((n,i)=>{if(n.p<c.st-1e-6||n.p>=c.st+c.bt-1e-6)return;
-   const x=(6+(n.p-c.st)/c.bt*88).toFixed(1),done=ML.act&&i<SP.k,cur=ML.act&&i===SP.k,hid=ML.ear&&i>=SP.k,k=cur?' cur':done?' ok':'';
+   const x=(6+(n.p-c.st)/c.bt*88).toFixed(1),done=ML.act&&i<SP.k,cur=ML.act&&i===SP.k,hid=ML.ear&&i>=SP.k,k=cur?' cur':done?SP.mal.has(i)?' mal':' ok':'';
    a+=`<span class="tn${k}${hid?' hid':''}" data-i="${i}" style="left:${x}%;top:calc(var(--sp)*${5-n.s})">${hid?(cur?'?':'·'):n.f}</span>`;
    z+=`<span class="${k.trim()}" data-i="${i}" style="left:${x}%">${hid?(cur?'?':''):mmN(n)}</span>`});
   /* figuras: plica corta = blanca, con barra = corchea, punto = puntillo */
@@ -3704,7 +3719,7 @@ function mmFB(){ // mástil de 6 cuerdas y trastes 0 a 5 para buscar las notas
  for(let s=5;s>=0;s--){h+=`<i class="sl">${6-s}</i>`;for(let f=0;f<=5;f++)h+=`<button class="${f?'':'f0'}" data-s="${s}" data-f="${f}" aria-label="${6-s}ª cuerda, ${f?'traste '+f:'al aire'}"><b></b></button>`}
  $('#sgfb').innerHTML=h;
 }
-function mmReset(){const T=SGI[sgCur].tab;SP.seq=T.map(n=>[n.s,n.f]);SP.k=ML.ear?1:0;SP.miss=0;SP.msg='';SP.pend=null;SP.hit=[];$('#sgres').innerHTML=''}
+function mmReset(){const T=SGI[sgCur].tab;SP.seq=T.map(n=>[n.s,n.f]);SP.k=ML.ear?1:0;SP.miss=0;SP.mal.clear();SP.msg='';SP.pend=null;SP.hit=[];$('#sgres').innerHTML=''}
 function mmStop(){if(ML.lis)spStop();if(SP.host===MMH)SP.host=null;ML.lis=ML.ear=ML.act=false;ML.hl=-1;$('#sgmp').hidden=true}
 function mmMode(on){
  if(SG)sgStop();mmStop();if(SA.on){SA.on=false;SA.picks=[];SA.sel=1;SA.chk=false;saRender()}
@@ -3729,7 +3744,7 @@ function mmDone(){
  spStop();ML.lis=false;const S=SGI[sgCur],N=SP.seq.length-(ML.ear?1:0),mi=SP.miss,r=mi/Math.max(1,N);
  const st=ML.ear?(r<=.1?3:r<=.25?2:1):(mi<=Math.max(0,Math.floor(N*.02))?3:mi<=Math.max(2,Math.round(N*.08))?2:1);
  const P=ML.ear?saM:melP;if(P[sgCur]==null||st>P[sgCur]){P[sgCur]=st;mmSave()}rAdd();medir('Canción terminada');mmRender();
- $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ML.ear?`${N} notas sacadas de oído con ${mi} ${mi===1?'fallo':'fallos'}.`:`${N} notas con ${mi} ${mi===1?'fallo':'fallos'}.`}</p><p>${ML.ear?(st===3?'¡La has sacado de oído! Ahora tócala en tu guitarra con el micro.':'Para la próxima, antes de probar en el mástil decide si la nota sube o baja y si el salto es pequeño o grande.'):(st===3?'¡Melodía completa! Ahora prueba con la base: pulsa Escuchar y toca a la vez.':'Repite las partes donde fallas, despacio. Mira el nombre de la nota bajo la tablatura.')}</p></div>`;
+ $('#sgres').innerHTML=`<div class="sgend"><div class="bigstars" aria-label="${st} de 3 estrellas">${starTxt(st)}</div><p class="qtext">${ML.ear?`${N} notas sacadas de oído con ${mi} ${mi===1?'fallo':'fallos'}.`:`${N} notas con ${mi} ${mi===1?'fallo':'fallos'}.`}</p><p>${ML.ear?(st===3?'¡La has sacado de oído! Ahora tócala en tu guitarra con el micro.':'Para la próxima, antes de probar en el mástil decide si la nota sube o baja y si el salto es pequeño o grande.'):(st===3?'¡Melodía completa! Ahora prueba con la base: pulsa Escuchar y toca a la vez.':'Repite las partes donde fallas, despacio. Mira el nombre de la nota bajo la tablatura.')}</p></div>${spFallos(i=>{const b=Math.floor(S.tab[i].p/S.m+1e-6);return b<0?'Antes del compás 1':'Compás '+(b+1)},i=>mmN(S.tab[i]))}${SP.mal.size?'<p class="hint">En la tablatura están en rojo.</p>':''}`;
  $('#sgres').scrollIntoView({behavior:'smooth',block:'center'});
 }
 const MMH={render:mmRender,done:mmDone,miss:m=>'Has tocado '+nm(((Math.round(m)%12)+12)%12)+'. '+(ML.ear?'Prueba otra nota.':'Mira la nota marcada en la tablatura.')};
@@ -3756,13 +3771,13 @@ $('#sgmpb').addEventListener('click',e=>{const b=e.target.closest('button[data-m
  if(!n)return;
  if(a==='one')mmPlay([n]);
  else if(a==='bar'){const S=SGI[sgCur],b0=Math.floor(n.p/S.m)*S.m,lst=T.filter(x=>x.p>=b0-1e-6&&x.p<b0+S.m-1e-6);mmPlay(lst.length?lst:[n])}
- else if(a==='skip'||a==='show'){if(a==='show'){SP.miss++;mmPlay([n])}SP.k++;SP.msg='';SP.pend=null;if(SP.k>=SP.seq.length)mmDone();else mmRender()}
+ else if(a==='skip'||a==='show'){if(a==='show'){spMal();mmPlay([n])}SP.k++;SP.msg='';SP.pend=null;if(SP.k>=SP.seq.length)mmDone();else mmRender()}
 });
 $('#sgfb').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||!ML.ear)return;const T=SGI[sgCur].tab,n=T[SP.k];if(!n)return;
  const m=OPEN[+b.dataset.s]+ +b.dataset.f,ok=m===n.m||Math.abs(m-n.m)===12;mmPlay([{m,p:0,d:1.4}]);
  b.classList.remove('y','n');b.classList.add(ok?'y':'n');b.querySelector('b').textContent=ok?mmN(n):nm(m%12);clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('y','n');b.querySelector('b').textContent=''},ok?600:900);
  if(ok){SP.k++;SP.msg='';if(SP.k>=SP.seq.length)mmDone();else mmRender()}
- else{SP.miss++;SP.msg=`Es ${nm(m%12)}. La que buscas es más ${m<n.m?'aguda':'grave'}.`;mmRender()}
+ else{spMal(m);SP.msg=`Es ${nm(m%12)}. La que buscas es más ${m<n.m?'aguda':'grave'}.`;mmRender()}
 });
 addEventListener('resize',()=>{if(ML.on&&sgCur&&ML.per!==(innerWidth<640?2:4))mmRender()});
 mmFB();
